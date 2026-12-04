@@ -20,7 +20,7 @@ flowchart TD
 
   CB --> STAGE["stage member: slurp FILE (glob: first_match)<br/>catalog name = basename"]
   STAGE --> MINS{"size &lt;= 256 ?"}
-  MINS -->|yes| TOOSMALL["&quot;too small&quot; message, no archive"]
+  MINS -->|yes| TOOSMALL["'too small' message, no archive"]
   MINS -->|no| CAT["build catalog text:<br/>0x00 name 0x00 size:LE24<br/>cat_len = len(name)+5"]
   CAT --> HDR["write 3-byte header:<br/>b0 = cat_len &amp; 0xff<br/>b1 = 0x80 | ((cat_len&gt;&gt;8) &amp; 0x7f)<br/>b2 = (1&lt;&lt;3) | ((cat_len&gt;&gt;15) &amp; 7)"]
   HDR --> ENCSESS["engine session (R1) acb_core_encode_stream_at<br/>input = cat_len + file_size bytes, ONE range-coded pass"]

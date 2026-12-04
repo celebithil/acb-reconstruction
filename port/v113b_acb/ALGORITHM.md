@@ -28,7 +28,7 @@ flowchart TD
 
   CB --> STAGE["stage member; catalog name = basename"]
   STAGE --> MINS{"size &lt;= 256 ?"}
-  MINS -->|yes| TOOSMALL["&quot;too small&quot;, no archive"]
+  MINS -->|yes| TOOSMALL["'too small', no archive"]
   MINS -->|no| STAMP["mtime -&gt; pack_113b_stamp(date,time,fat_attr)<br/>P = attr:4 | year-1980:6 | month:4 | day:5 | hour:5 | minute:6<br/>(seconds not stored)"]
   STAMP --> CAT["catalog text 0x00 name 0x00 size:LE24 P:LE32<br/>cat_len = len(name)+9"]
   CAT --> HDR["header b1 = 0x80, b2 = (13&lt;&lt;3) = 0x68"]

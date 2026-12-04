@@ -41,7 +41,7 @@ flowchart TD
     V113B["1.13b — 8.22.1995<br/>gate 13<br/>EXE 48e39381… · 70289 B<br/>port/v113b_acb"]
     V117A["1.17a — 2.15.1996<br/>gate 18<br/>EXE bf36f564… · 71041 B<br/>port/v117a_acb"]
     V123C["1.23c — 6.23.1996<br/>gate 24<br/>EXE 80518b49… · 72577 B<br/>port/v123c_acb"]
-    V129B["1.29b — 11.30.1996<br/>gate 30 (the &quot;+1&quot; anomaly)<br/>EXE b8a8a87d… · 71817 B<br/>port/v129b_acb"]
+    V129B["1.29b — 11.30.1996<br/>gate 30 (the '+1' anomaly)<br/>EXE b8a8a87d… · 71817 B<br/>port/v129b_acb"]
     V200C["2.00c — 4.25.1997<br/>gate 1<br/>EXE 277af972… · 71849 B<br/>port/v200c_acb"]
     AC --> V101A --> V102C --> V108B --> V113B --> V117A --> V123C --> V129B --> V200C
 ```

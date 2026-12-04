@@ -14,9 +14,9 @@ measured native delta map; the Ghidra/r2 disagreement is recorded there).
 
 ```mermaid
 flowchart TD
- A["argv: acb &lt;key&gt; &lt;archive[&quot;context]&gt; &lt;file|dir&gt;"] --> PK["acb_parse_key()<br/>key = b | bf | bN | r | l | p[PSW] | c[PSW] | d[PSW]"]
- PK --> TC{"'&quot;' in the archive word?"}
- TC -->|yes| CTX["split ARCH&quot;CTX -&gt; archive + context name<br/>(taught channel, TC-mode)"]
+ A["argv: acb &lt;key&gt; &lt;archive[context]&gt; &lt;file|dir&gt;"] --> PK["acb_parse_key()<br/>key = b | bf | bN | r | l | p[PSW] | c[PSW] | d[PSW]"]
+ PK --> TC{"a double quote in the archive word?"}
+ TC -->|yes| CTX["split on the double quote: archive + context name<br/>(taught channel, TC-mode)"]
  TC -->|no| NOC["plain archive"]
  CTX --> DISP
  NOC --> DISP
@@ -28,7 +28,7 @@ flowchart TD
 
  CB --> STAGE["stage member, catalog name = basename"]
  STAGE --> MINS{"size &lt;= 256 ?"}
- MINS -->|yes| TOOSMALL["&quot;too small&quot;, no archive"]
+ MINS -->|yes| TOOSMALL["'too small', no archive"]
  MINS -->|no| CAT["catalog text 0x00 name 0x00 size:LE24 stamp:LE32<br/>cat_len = len(name)+9 (16 B record)"]
  CAT --> HDR["header b1 = 0x80, b2 = (8&lt;&lt;3) = 0x40"]
  HDR --> ENCSESS["engine session (R1): ONE range-coded pass"]

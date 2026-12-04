@@ -21,7 +21,7 @@ flowchart TD
 
   CB --> STAGE["stage member, catalog name = basename"]
   STAGE --> MINS{"size &lt;= 256 ?"}
-  MINS -->|yes| TOOSMALL["&quot;too small&quot;, no archive"]
+  MINS -->|yes| TOOSMALL["'too small', no archive"]
   MINS -->|no| CAT["catalog text 0x00 name 0x00 size:LE24<br/>cat_len = len(name)+5"]
   CAT --> HDR["header: b1 = 0x80, b2 = (2&lt;&lt;3) = 0x10"]
   HDR --> ENCSESS["engine session (R1): ONE range-coded pass"]
