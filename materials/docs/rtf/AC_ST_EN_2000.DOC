@@ -1,0 +1,649 @@
+{\rtf1\ansi\ansicpg1251\uc1 \deff0\deflang1033\deflangfe1049{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f1\fswiss\fcharset0\fprq2{\*\panose 020b0604020202020204}Arial;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}{\f3\froman\fcharset2\fprq2{\*\panose 05050102010706020507}Symbol;}{\f4\froman\fcharset0\fprq2{\*\panose 00000000000000000000}Times;}{\f5\fswiss\fcharset0\fprq2{\*\panose 00000000000000000000}Helvetica;}{\f6\froman\fcharset204\fprq1{\*\panose 00000000000000000000}Courier;}{\f7\fswiss\fcharset0\fprq2{\*\panose 00000000000000000000}Geneva;}{\f8\froman\fcharset0\fprq2{\*\panose 00000000000000000000}Tms Rmn;}{\f9\fswiss\fcharset0\fprq2{\*\panose 00000000000000000000}Helv;}{\f10\froman\fcharset204\fprq2{\*\panose 00000000000000000000}MS Serif;}{\f11\fswiss\fcharset204\fprq2{\*\panose 00000000000000000000}MS Sans Serif;}{\f12\froman\fcharset0\fprq2{\*\panose 00000000000000000000}New York;}{\f13\fswiss\fcharset204\fprq2{\*\panose 00000000000000000000}System;}{\f14\fnil\fcharset2\fprq2{\*\panose 05000000000000000000}Wingdings;}{\f15\fswiss\fcharset0\fprq2{\*\panose 020b0604030504040204}Tahoma;}{\f16\fnil\fcharset0\fprq0{\*\panose 00000000000000000000}Script{\*\falt Courier New};}{\f17\fswiss\fcharset204\fprq1{\*\panose 00000000000000000000}Fixedsys;}{\f18\fswiss\fcharset204\fprq1{\*\panose 00000000000000000000}Terminal;}{\f19\fswiss\fcharset204\fprq2{\*\panose 00000000000000000000}Small Fonts;}{\f20\fnil\fcharset2\fprq2{\*\panose 00000000000000000000}Marlett;}{\f21\fmodern\fcharset0\fprq1{\*\panose 020b0609040504020204}Lucida Console;}{\f22\fswiss\fcharset0\fprq2{\*\panose 020b0a04020102020204}Arial Black;}{\f23\fscript\fcharset0\fprq2{\*\panose 030f0702030302020204}Comic Sans MS;}{\f24\fswiss\fcharset0\fprq2{\*\panose 020b0806030902050204}Impact;}{\f25\fswiss\fcharset0\fprq2{\*\panose 020b0604030504040204}Verdana;}{\f26\froman\fcharset2\fprq2{\*\panose 05030102010509060703}Webdings;}{\f27\fswiss\fcharset0\fprq2{\*\panose 020b0506020202030204}Arial Narrow;}{\f28\froman\fcharset0\fprq2{\*\panose 02050604050505020204}Bookman Old Style;}{\f29\froman\fcharset0\fprq2{\*\panose 02020404030301010803}Garamond;}{\f30\fnil\fcharset0\fprq0{\*\panose 00000000000000000000}NTHarmonica{\*\falt Times New Roman};}{\f31\fnil\fcharset0\fprq0{\*\panose 00000000000000000000}Courier New Cyr{\*\falt Lucida Console};}{\f32\fnil\fcharset0\fprq0{\*\panose 00000000000000000000}HelvDL{\*\falt Times New Roman};}{\f33\froman\fcharset238\fprq2 Times New Roman CE;}{\f34\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f36\froman\fcharset161\fprq2 Times New Roman Greek;}{\f37\froman\fcharset162\fprq2 Times New Roman Tur;}{\f38\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f39\fswiss\fcharset238\fprq2 Arial CE;}{\f40\fswiss\fcharset204\fprq2 Arial Cyr;}{\f42\fswiss\fcharset161\fprq2 Arial Greek;}{\f43\fswiss\fcharset162\fprq2 Arial Tur;}{\f44\fswiss\fcharset186\fprq2 Arial Baltic;}{\f45\fmodern\fcharset238\fprq1 Courier New CE;}{\f46\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f48\fmodern\fcharset161\fprq1 Courier New Greek;}{\f49\fmodern\fcharset162\fprq1 Courier New Tur;}{\f50\fmodern\fcharset186\fprq1 Courier New Baltic;}{\f123\fswiss\fcharset238\fprq2 Tahoma CE;}{\f124\fswiss\fcharset204\fprq2 Tahoma Cyr;}{\f126\fswiss\fcharset161\fprq2 Tahoma Greek;}{\f127\fswiss\fcharset162\fprq2 Tahoma Tur;}{\f128\fswiss\fcharset186\fprq2 Tahoma Baltic;}{\f159\fmodern\fcharset238\fprq1 Lucida Console CE;}{\f160\fmodern\fcharset204\fprq1 Lucida Console Cyr;}{\f162\fmodern\fcharset161\fprq1 Lucida Console Greek;}{\f163\fmodern\fcharset162\fprq1 Lucida Console Tur;}{\f165\fswiss\fcharset238\fprq2 Arial Black CE;}{\f166\fswiss\fcharset204\fprq2 Arial Black Cyr;}{\f168\fswiss\fcharset161\fprq2 Arial Black Greek;}{\f169\fswiss\fcharset162\fprq2 Arial Black Tur;}{\f170\fswiss\fcharset186\fprq2 Arial Black Baltic;}{\f171\fscript\fcharset238\fprq2 Comic Sans MS CE;}{\f172\fscript\fcharset204\fprq2 Comic Sans MS Cyr;}{\f174\fscript\fcharset161\fprq2 Comic Sans MS Greek;}{\f175\fscript\fcharset162\fprq2 Comic Sans MS Tur;}{\f176\fscript\fcharset186\fprq2 Comic Sans MS Baltic;}{\f177\fswiss\fcharset238\fprq2 Impact CE;}{\f178\fswiss\fcharset204\fprq2 Impact Cyr;}{\f180\fswiss\fcharset161\fprq2 Impact Greek;}{\f181\fswiss\fcharset162\fprq2 Impact Tur;}{\f182\fswiss\fcharset186\fprq2 Impact Baltic;}{\f183\fswiss\fcharset238\fprq2 Verdana CE;}{\f184\fswiss\fcharset204\fprq2 Verdana Cyr;}{\f186\fswiss\fcharset161\fprq2 Verdana Greek;}{\f187\fswiss\fcharset162\fprq2 Verdana Tur;}{\f188\fswiss\fcharset186\fprq2 Verdana Baltic;}{\f195\fswiss\fcharset238\fprq2 Arial Narrow CE;}{\f196\fswiss\fcharset204\fprq2 Arial Narrow Cyr;}{\f198\fswiss\fcharset161\fprq2 Arial Narrow Greek;}{\f199\fswiss\fcharset162\fprq2 Arial Narrow Tur;}{\f200\fswiss\fcharset186\fprq2 Arial Narrow Baltic;}{\f201\froman\fcharset238\fprq2 Bookman Old Style CE;}{\f202\froman\fcharset204\fprq2 Bookman Old Style Cyr;}{\f204\froman\fcharset161\fprq2 Bookman Old Style Greek;}{\f205\froman\fcharset162\fprq2 Bookman Old Style Tur;}{\f206\froman\fcharset186\fprq2 Bookman Old Style Baltic;}{\f207\froman\fcharset238\fprq2 Garamond CE;}{\f208\froman\fcharset204\fprq2 Garamond Cyr;}{\f210\froman\fcharset161\fprq2 Garamond Greek;}{\f211\froman\fcharset162\fprq2 Garamond Tur;}{\f212\froman\fcharset186\fprq2 Garamond Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\cgrid \snext0 Обычный;}{\s1\sb240\nowidctlpar\widctlpar\adjustright \b\f1\ul\cgrid \sbasedon0 \snext0 заголовок 1;}{\s2\sb120\nowidctlpar\widctlpar\adjustright \b\f1\cgrid \sbasedon0 \snext0 заголовок 2;}{\s3\li360\nowidctlpar\widctlpar\adjustright \b\cgrid \sbasedon0 \snext15 заголовок 3;}{\s4\li360\nowidctlpar\widctlpar\adjustright \ul\cgrid \sbasedon0 \snext15 заголовок 4;}{\s5\li720\nowidctlpar\widctlpar\adjustright \b\fs20\cgrid \sbasedon0 \snext15 заголовок 5;}{\s6\li720\nowidctlpar\widctlpar\adjustright \fs20\ul\cgrid \sbasedon0 \snext15 заголовок 6;}{\s7\li720\nowidctlpar\widctlpar\adjustright \i\fs20\cgrid \sbasedon0 \snext15 заголовок 7;}{\s8\li720\nowidctlpar\widctlpar\adjustright \i\fs20\cgrid \sbasedon0 \snext15 заголовок 8;}{\s9\li720\nowidctlpar\widctlpar\adjustright \i\fs20\cgrid \sbasedon0 \snext15 заголовок 9;}{\*\cs10 \additive Основной шрифт;}{\s15\li720\nowidctlpar\widctlpar\adjustright \fs20\cgrid \sbasedon0 \snext15 Обычный текст с отступом;}{\s16\nowidctlpar\widctlpar\tqc\tx4819\tqr\tx9071\adjustright \fs20\cgrid \sbasedon0 \snext16 Нижний колонтитул;}{\s17\nowidctlpar\widctlpar\tqc\tx4819\tqr\tx9071\adjustright \fs20\cgrid \sbasedon0 \snext17 Верхний колонтитул;}{\*\cs18 \additive \fs16\up6 \sbasedon10 знак сноски;}{\s19\nowidctlpar\widctlpar\adjustright \fs20\cgrid \sbasedon0 \snext19 текст сноски;}}{\info{\author i}{\operator Eugene D. Shelwien}{\creatim\yr2000\mo10\dy10\hr13\min54}{\revtim\yr2000\mo10\dy10\hr13\min54}{\version2}{\edmins0}{\nofpages7}{\nofwords3737}{\nofchars21301}{\*\company Shadow Research Center}{\nofcharsws26159}{\vern73}}\paperw11906\paperh16838 \widowctrl\ftnbj\aenddoc\noextrasprl\prcolbl\cvmme\sprsspbf\brkfrm\swpbdr\lytprtmet\hyphcaps0\formshade\fracwidth\viewkind4\viewscale118\viewzk2\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f1 \tab \tab RESEARCH METHOD OF PSEUDOSTOCHASTIC SYSTEMS
+\par \tab \tab \tab \tab \tab \tab \tab \tab Buyanovsky Georgii
+\par \tab \tab \tab \tab 1. INTRODUCTION
+\par 
+\par \tab This paper deals with the problem of the possibility of system behavior
+\par \tab prognosis without building the logical model of a system, but with
+\par \tab sufficient statistics as to integer phase space.
+\par \tab The suggested method is based on the effective organization of the
+\par \tab associative memory on von Neumann machine, with availability time
+\par \tab Log}{\f1\fs16\dn4 2}{\f1 (N). For illustration we analyze a variant of the algorithm of
+\par \tab data compression (see chapter 4.).
+\par \tab As to the aspect of practical applicability it is still questionable
+\par \tab if the coordinates, singled out by the expert, are optimal as far
+\par \tab as the  statistics' volume, sufficient for the effective method function,
+\par \tab is concerned. It's quite possible that there is another more effective
+\par \tab phase space, which with the help of a simple logical model can be
+\par \tab turned by the expert to the space, singled out by him. Factually,
+\par \tab the problem under discussion is the problem of effective coding as
+\par \tab far as the method effectiveness is concerned.
+\par \tab Accordingly, though we show in this paper the possibility of a system
+\par \tab prognosis without building its logical model, it is still necessary to
+\par \tab investigate the physical nature of the system in order to be able
+\par \tab to choose th effective coding.
+\par \tab Possible appendices:\tab 1) Correction of data errors.
+\par \tab \tab \tab \tab 2) Identification of a handwriting.
+\par \tab \tab \tab \tab 3) Recognition of manuscript and typescript text.
+\par \tab \tab \tab \tab 4) Data compression.
+\par \tab \tab \tab \tab 5) Recognition of speech.
+\par \tab \tab \tab \tab 6) Prognosis of stock exchange fluctuations.
+\par \tab \tab \tab \tab 7) Problems of controlling complex multifactor systems.
+\par \tab \tab \tab \tab .............................
+\par 
+\par \tab \tab \tab 2. TERMS AND LABELS
+\par 
+\par \tab TERMS:  RING\tab -the investigated data buffer, closed in the ring.
+\par \tab \tab     N\tab -ring size in letters.
+\par \tab \tab     K\tab -capacity in bits of one letter (digit).
+\par \tab     SUBSTRING\tab -string of contiguous letters on the ring
+\par \tab \tab \tab with the length less than or equal to N.
+\par 
+\par \tab     POINTER\tab -identifier of the letter position in the ring..
+\par 
+\par \tab       INDEX\tab -correspondence of the position in the ring to
+\par \tab \tab \tab the position in the table of the ranked pointers.
+\par 
+\par \tab UNIQUE SUBSTRING - if the set of all the substrings of the length Log}{\f1\fs14\dn4 2}{\f1 (N)
+\par \tab \tab \tab \tab is numbered, in the subsets of the same substrings,
+\par \tab \tab \tab \tab substrings having the least number are unique.
+\par 
+\par \tab FUNNEL OF ANALOGIES - in the ranked strings array, all the substrings, co-
+\par \tab \tab \tab \tab inciding with the beginning of the i-th string,
+\par \tab \tab \tab \tab make a funnel of analogies for the i-th string.
+\par 
+\par \tab RELIABILITY CRITERIA -  1)\tab square of the funnel of analogies:
+\par \tab \tab \tab \tab \tab number of letters (digits) that entered
+\par \tab \tab \tab \tab \tab the funnel of analogies,
+\par \tab \tab \tab \tab       2)\tab depth of the funnel of analogies:
+\par \tab \tab \tab \tab \tab the maximum length of a substring entering
+\par \tab \tab \tab \tab \tab a funnel of analogies.
+\par 
+\par \tab BOT / TOP\tab - bottom / top of the pointers sorted list.
+\par 
+\par 
+\par \tab AGREEMENTS:
+\par 
+\par \tab   1) Numbering of the ring letters from the right to the left N,N}{\f1\up2 -}{\f1 1,
+\par \tab \tab N-2,...,3,2,1.
+\par \tab   2) Increment ranking.
+\par \tab   3) Each letter of the ring has its own pointer.
+\par \tab   4) Each pointer is associated with a substring, in which serial num-
+\par \tab   \tab  bers of the letters decrement from the pointer.
+\par \tab   5) In lexicographic matching of the substrings a high-order digit has
+\par \tab       a higher serial number.
+\par 
+\par \tab LEMMAS:
+\par 
+\par Lemma 1.  The number of  pairwise coinciding on the maximum number of  bits of \tab 
+\par \tab \tab the ring substrings can not be larger than  2}{\f1\up8 k}{\f1 .
+\par  Lemma 2. If two substrings coincide up to the j-th letter, then the
+\par \tab \tab third substring which is less than the fist and larger than the
+\par \tab \tab second one (in the lexicographic order) coincides up to the
+\par \tab \tab j-th letter with framing substrings.
+\par  Lemma 3. In the ranked strings array i-th string coincides by the maximum
+\par \tab \tab number of letters either with the upper neighboring string, or
+\par \tab \tab with the lower neighboring one.
+\par 
+\par \tab \tab 3. RESEARCH METHOD OF PSEUDOSTOCHASTIC SYSTEMS
+\par 
+\par \tab As a model of pseudostochastic systems it is convenient to use
+\par \tab a binary vector X, closed in the ring (synonym of the term ring, see
+\par \tab APPENDIX_1 (examples 2,3)).
+\par \tab Informative weight of the  }{\f1\fs26 B}{\f16\fs38\dn6 i}{\f1  bit - a number of unique substrings of
+\par \tab the length Log}{\f1\fs14\dn4 2}{\f1 |X|, containing a weighted bit.
+\par \tab Example: see APPENDIX_1, example 2  -\tab weight of  8 bit - 2
+\par \tab \tab \tab \tab \tab \tab \tab weight of 14 bit- 1
+\par \tab Amount of information I(X) - a sum of informative weights.
+\par \tab \tab  }{\f1\expnd6\expndtw30\dn4 |X|
+\par }{\f1\fs26\up10 \tab I(x) =  }{\f3\fs60 \'53\'20}{\f1\fs26\up10 B}{\f16\fs38\up6 i}{\f1\fs26\up10 \tab (1.1)}{\f1\up6 
+\par }{\f1 \tab \tab }{\f1\up10  }{\f16\fs38\up10 i}{\f16\fs28\up10  =1}{\f1 
+\par \tab In the completely stochastic system I(X)=C}{\f1\dn6 *}{\f1 |X|}{\f1\dn6 *}{\f1 Log}{\f1\fs14\dn4 2}{\f1 |X|.\tab }{\f1\fs26 (1.2)}{\f1 \tab  then: 0 < C < 1
+\par \tab See APPENDIX_1 Example 3.
+\par \tab Measure of system determinism - D(X):\tab D(X) = }{\f1\up4  }{\f1\up16 I(X)}{\f1\fs34 /}{\f1 (|X|}{\f1\dn6 *}{\f1 Log}{\f1\fs16\dn6 2}{\f1 |X|)}{\f1\dn4 \tab }{\f1 (1.3)
+\par 
+\par \tab \tab \tab \tab \tab \tab \tab D(X) = ] 0 , ... ,  1 ]
+\par 
+\par \tab If  Lim(D(X)) = 0\tab converges - system is determined\tab (1.4)
+\par \tab     |X| }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 \tab \tab otherwise - system is stochastic.
+\par 
+\par \tab I(X) may be written differently :\tab I(X)=S(X)}{\f1\dn6 *}{\f1 Log}{\f1\fs14\dn4 2}{\f1 |X| where S(X) - a number of \tab \tab \tab \tab \tab \tab      unique substrings of vector X
+\par \tab then D(X) = }{\f1\up16 S(X)}{\f1\fs34 /}{\f1\dn6 |X|}{\f1 \tab \tab (1.5)
+\par 
+\par \tab Theorem 1.
+\par \tab \tab There exists a class of systems for which: Lim(D(X))>0
+\par \tab \tab \tab \tab \tab \tab \tab      |X| }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 
+\par \tab Proof:
+\par \tab \tab For  source  B  the  alphabet\tab A =\{  0 ,  1 \} is determined
+\par \tab \tab with distribution of probability\tab Pa=\{0.5,0.5\}.
+\par \tab \tab The source generates vector Xb.
+\par \tab \tab The vector length |Xb|=N
+\par \tab \tab Probability of appearing of substring i, given in advance,
+\par \tab \tab with length Log}{\f1\fs16\dn4 2}{\f1 (N)
+\par 
+\par \tab \tab }{\f1\dn4 Pi = }{\f1\fs28\dn6 2}{\f1\up12 -Log}{\f1\fs16\up6 2}{\f1\up12 (N) }{\f1 = }{\f1\up16 1}{\f1\fs34 /}{\f1\dn6 N}{\f1 
+\par \tab \tab Probability of not appearing of substring i in N experiments
+\par 
+\par \tab \tab P'ni = }{\f1\fs36 (}{\f1\up6 1 - }{\f1\up16 1}{\f1\fs34 /}{\f1\dn6 N}{\f1\fs36 )}{\f1\up16 N}{\f1 
+\par 
+\par \tab \tab Mathematical expectation of the number of not appearing
+\par \tab \tab substrings from all possible substrings with the length Log2(N)
+\par \tab \tab on vector Xb:
+\par 
+\par \tab \tab }{\f1\up4 M(Xb)' = N}{\f1 *}{\f1\fs36 (}{\f1\up6 1 - }{\f1\up16 1}{\f1\fs34 /}{\f1\dn6 N}{\f1\fs36 )}{\f1\up16 N}{\f1 
+\par 
+\par \tab \tab Mathematical expectation of appearing (not less than one time):
+\par 
+\par \tab \tab }{\f1\up6 M(Xb) = N-M(Xb)'  = N}{\f1\up8 -}{\f1\up4 N}{\f1 *}{\f1\fs36 (}{\f1\up6 1 - }{\f1\up16 1}{\f1\fs34 /}{\f1\dn6 N}{\f1\fs36 )}{\f1\up16 N }{\f1\up4 =}{\f1  }{\f1\up4 N}{\f1 *}{\f1\fs36 (}{\f1\up6 1 - }{\f1\fs36 (}{\f1\up6 1 - }{\f1\up16 1}{\f1\fs34 /}{\f1\dn6 N}{\f1\fs36 )}{\f1\up16 N}{\f1\fs36 )}{\f1 
+\par 
+\par \tab \tab }{\f1\up4 Then: D(Xb) = }{\f1\up16 M(Xb)}{\f1\fs34 /}{\f1\dn4 N}{\f1 
+\par 
+\par \tab \tab }{\f1\fs26 Lim}{\f1 (D(Xb)) =\tab }{\f1\fs24 Lim}{\f1\fs36 (}{\f1\up6 1 - }{\f1\fs36 (}{\f1\up6 1 - }{\f1\up16 1}{\f1\fs34 /}{\f1\dn6 N}{\f1\fs36 )}{\f1\up16 N}{\f1\fs36 ) }{\f1 = }{\f1\up6 1 - }{\f1\up16 1}{\f1\fs34 /}{\f1\dn6 e }{\f1  >  0
+\par \tab \tab N }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 \tab \tab N }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 
+\par \tab \tab \tab \tab \tab The theorem is proved.
+\par 
+\par \tab Lemma 2.1
+\par \tab \tab Vector X2, obtained by n multiple repetition X1, contains not
+\par \tab \tab more than |X1| unique substrings.
+\par \tab \tab 
+\par \tab \tab Indeed, any substring, placed in new double X1, will repeat a
+\par \tab \tab corresponding substring in initial X1.
+\par \tab Theorem 2.
+\par \tab \tab If a finite automaton generates binary vector X, then\tab }{\f1\fs26 Lim}{\f1 (D(X)) = 0
+\par \tab \tab \tab \tab \tab \tab \tab \tab \tab |X| }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 
+\par \tab Proof:
+\par \tab \tab Upper boundary of the number of states of the
+\par \tab \tab finite automaton 2}{\f1\up8 n}{\f1  when n- dimension of the automaton,
+\par \tab \tab vector X contains repeating successions with the constant
+\par \tab \tab period <= 2}{\f1\up8 n}{\f1 .
+\par \tab \tab According to Lemma 2.1 the equality is fulfilled:
+\par \tab \tab Lim(S(X))=Const\tab \tab where S(X)- a number of unique
+\par \tab \tab |X| }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 \tab \tab \tab substrings on vector X
+\par \tab \tab Lim(Const/|X|)=0
+\par \tab \tab |X| }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 
+\par \tab \tab \tab \tab \tab \tab The theorem is proved.
+\par \tab Theorem 3.
+\par \tab \tab A class of systems, on which the condition (1.4) is fulfilled,
+\par \tab \tab is wider than a class of finite automatons.
+\par 
+\par \tab Proof:
+\par 
+\par \tab Algorithm, generating vector X' = \{11010010001000010000010000001 .... \},
+\par \tab is not to be realized on the finite automaton with |X'| }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 ,
+\par \tab as it is plain that the requirements to the rankness of a meter of
+\par \tab "ones" and "zeroes" grows proportionally Log}{\f1\fs16\dn6 2}{\f1 (}{\f3\fs28\dn6 \'d6}{\f1 |X'|).
+\par \tab It is also obvious that S(X') grows not quicker than }{\f3\fs28\dn6 \'d6}{\f1 |X'| }{\f3 \'de}{\f1 
+\par \tab }{\f3 \'de}{\f1  \tab Lim(D(X')) = 0
+\par \tab \tab |X'| }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 
+\par \tab \tab \tab \tab \tab \tab The theorem is proved.
+\par 
+\par \tab (}{\f1\dn6 *}{\f1 ) From (1.5) }{\f3 \'de}{\f1  Condition (1.4) may be fulfilled only by the
+\par \tab gradually growing number of repetitions.
+\par 
+\par \tab Conclusion:
+\par \tab \tab While forecasting systems, for which under the hypothesis
+\par \tab \tab the condition (1.4) is fulfilled, the method for search of 
+\par \tab \tab analogy (taking into account (}{\f1\dn6 *}{\f1 ) with |X| }{\f1\up2 -}{\f1 >}{\field\flddirty{\*\fldinst {\f1\fs26 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1 ) guarantees an
+\par \tab \tab absolutely reliable forecast.
+\par }{\f30 
+\par 
+\par }{\f1 \tab \tab 4. ALGORITHM OF DATA COMPRESSION
+\par \tab \tab \tab (associative coder)
+\par 
+\par Before analyzing the algorithm, please see the examples of funnels of analogies in APPENDIX_1
+\par 
+\par }{\b\f1 4.0\tab Show the work of the algorithm on the example of coding a string from i-th step in a frame and further decoding.
+\par }{\f1 
+\par \tab \tab Condition:
+\par Data flow:
+\par 
+\par }{\f2 end |movement of coder<-|i-th bit\tab  (coded/decoded part)\tab beginning
+\par 0101..}{\f2\ul 01010011101011101 }{\f2 |xi...10001011110001001001011001001000..10101
+\par \\       packed string\tab \\__________________Ni_______________________/
+\par  \\__________________________N______________________________________/
+\par \tab \tab \tab \tab full frame
+\par }{\f1\fs18 
+\par 
+\par \tab Movement of coder from the right to the left (from the past to the future).
+\par \tab The situation for the coder and decoder to the right of i-th bit is identical namely :
+\par \tab  the right part from  xi-th bit including   is unpacked data.
+\par \tab Every bit of the frame has a prehistory (movement from the bit to the right)
+\par \tab \tab \tab \tab    and posthistory (movement from the bit to the left).
+\par \tab In building a funnel of analogies:
+\par \tab \tab 1) at prehistory - lexicographically high bit is situated to the left (sorting in the \tab \tab \tab \tab \tab \tab \tab \tab \tab \tab increasing order);
+\par \tab \tab 2) at posthistory - lexicographically high bit is situated to the right 
+\par \tab \tab \tab \tab \tab \tab \tab ( sorting in the increasing order).
+\par \tab Any operations with bit vectors are conducted with the help of pointers at them.
+\par \tab Stochastic component of S=Log}{\f1\fs18\dn4 2}{\f1\fs18 Ni bits cuts off the basis of the full funnel of analogies of \tab prehistory.
+\par \tab Determine the term "unique substring":
+\par "unique substring" - minimal length substring of the ring  when its unique nature is  remained.
+\par 
+\par \tab \tab \tab }{\b\f1\fs18 Ni step of coding
+\par }{\f1\fs18 \tab \tab \tab \tab \tab |..S.. stochastic component of S=Log}{\f1\fs18\dn4 2}{\f1\fs18 Ni bits
+\par }\pard \nowidctlpar\widctlpar\box\brdrs\brdrw30\brsp20 \pvpara\phpg\posx5661\posy233\absh4320\absw5167\dxfrtext180\dfrmtxtx180\dfrmtxty0\adjustright {\f1\fs18 p7....\tab 0..was not included into the funnel of analogies
+\par \tab Funnel of analogies of prehistory
+\par p6....\tab 10001010........
+\par p5......\tab 1000101110.......
+\par p4......\tab 10001011110000.......
+\par p3......\tab 10001011110001000.......
+\par p2......\tab 10001011110001001000.......
+\par p1......\tab 10001011110001001001010.......
+\par xi........\tab 10001011110001001001011001001000....
+\par p-1....\tab 100010111100010010010110010010010...
+\par p-2....\tab 100010111100010010010110010010011...
+\par p-3....\tab 100010111100010010010110011.......
+\par p-4....\tab 100010111100010010011.......
+\par p-5....\tab 100010111101.......
+\par p-6....\tab 1001.......
+\par p-7....\tab 101.......
+\par p-8....\tab 11.......
+\par 
+\par .........\tab 0.. was not included into the funnel of analogies
+\par }\pard \nowidctlpar\widctlpar\adjustright {\f1\fs18 string num.\tab posthistory\tab <---\tab |......\tab --->\tab prehistory
+\par }\pard \qr\nowidctlpar\widctlpar\box\brdrs\brdrw30\brsp20 \pvpara\phpg\posx1624\posy13\absh4320\absw3706\dxfrtext180\dfrmtxtx180\dfrmtxty0\adjustright {\f1\fs18 7.....................................................    1
+\par \tab \tab \tab \tab \tab 
+\par 6................................................ 01101
+\par 5..................................................     11
+\par 4.................................................      11
+\par 3................................................   0101
+\par 2.............................      111101011101
+\par 1\tab .....................          001011101
+\par 0   packed string }{\f1\fs18\ul 01010011101011101}{\f1\fs18 
+\par -1...................................       11011101
+\par -2...................     11010011101011101
+\par -3..............................      01101011101
+\par -4..........................................    111101
+\par -5.................................................       0
+\par -6.................................................       0
+\par -7................................................      11
+\par -8................................................        0
+\par \tab \tab 
+\par -9.................................................       1
+\par }\pard \nowidctlpar\widctlpar\adjustright {\f1\fs18 where:\tab xi - the last packed bit
+\par \tab the string from the xi bit to the right(xi......10001011110001001001011001001000.....)
+\par \tab - base of building a funnel of analogies of prehistory
+\par \tab string from xi bit to the left  "packed string-}{\f1\fs18\ul 01010011101011101 }{\f1\fs18 - the base of building a \tab funnel of analogies of posthistory.
+\par \tab All bits with the exception of the packed string are situated to the right - up to xi bit.
+\par }\pard \qr\nowidctlpar\widctlpar\box\brdrs\brdrw30\brsp20 \pvpara\phpg\posx1828\posy289\absh3549\absw3615\dxfrtext180\dfrmtxtx180\dfrmtxty0\adjustright {\f1\fs18 -8..................................................... 0
+\par -6...............................................       0
+\par -5..............................................        0
+\par 3.........................................        0101
+\par 6....................................           01101
+\par 1....................................   001011101
+\par -3...............................   01101011101
+\par 0  packed string }{\f1\fs18\ul 01010011101011101
+\par }{\f1\fs18 -2.................     11010011101011101
+\par 2............................     111101011101
+\par -1.................................       11011101
+\par -4.........................................   111101
+\par 5...............................................      11
+\par 4...............................................      11
+\par -7...............................................     11
+\par }\pard \nowidctlpar\widctlpar\adjustright {\f1\fs18 Funnel of analogies of posthistory
+\par }\pard \nowidctlpar\widctlpar\box\brdrs\brdrw30\brsp20 \pvpara\phpg\posx5986\posy27\absh3570\absw5177\dxfrtext180\dfrmtxtx180\dfrmtxty0\adjustright {\f1\fs18 p-8....\tab 11...
+\par p-6....\tab 1001...
+\par p-5....\tab 100010111101...
+\par p3......\tab 10001011110001000...
+\par p6......\tab 10001010...
+\par p1......\tab 10001011110001001001010...
+\par p-3....\tab 100010111100010010010110011...
+\par xi......\tab 10001011110001001001011001001000...
+\par p-2....\tab 100010111100010010010110010010011...
+\par p2......\tab 10001011110001001000...
+\par p-1....\tab 100010111100010010010110010010010...
+\par p-4....\tab 100010111100010010011...
+\par p5......\tab 1000101110...
+\par p4......\tab 10001011110000...
+\par p-7....\tab 101...
+\par }\pard \nowidctlpar\widctlpar\adjustright {\f1\fs18 
+\par The code of the packed string consists of three parts:
+\par \tab 1) numbers of the string maximally coinciding with the packed string ............\tab \tab -2
+\par \tab 2) bit of the lexicographical order ("bit of difference" - bit of the packed string making it 
+\par \tab \tab unique for the given funnel of analogies)\tab  .........................................\tab 0
+\par \tab 3) length of "extract" (see. 4.1) - number of ones/zeros in the packed string
+\par \tab    (in the given case ones) until the bit of difference which is to the left from the common 
+\par \tab \tab part of strings -2 and -3 without one .................................................\tab \tab 2
+\par }\pard \qr\nowidctlpar\widctlpar\adjustright {\f1 
+\par }{\f2 -3 ........................      0  1101011101 | p-3......
+\par \tab 0 packed string.......}{\f2\ul 0  10100  1  1101011101 }{\f2 | xi.......
+\par \tab -2 ................... 1  10100  1  1101011101 | p-2......
+\par }\pard \nowidctlpar\widctlpar\adjustright {\f1 
+\par }{\f1\fs18 Commentaries for each component of the code:
+\par  1) number of the string is recorded by any effective prefix code (Huffman, Shannon...)
+\par \tab The length of coinciding of the string with prehistory of the packed string without 
+\par \tab stochastic component S is taken as an equivalent of probability.
+\par 
+\par 
+\par 
+\par 
+\par  The probabilities distribution table for the given example is as follows:
+\par }{\f1 
+\par }{\f2  number of string: 0 -1 -2 -3  1 -4  2  3  4 -5  5  6 -6 -7 -8
+\par  equivalent\tab   
+\par  of probability:   C 31 31 26 22 20 19 16 13 11  9  7  3  2  1
+\par      where, C - mean value of the sum of probabilities multiplied by  installation coefficient;
+\par }{\f1 
+\par }{\f1\fs18 2) bit of the lexicographical order is necessary for determining the position
+\par     of the packed string because it determines the strings between which the packed string 
+\par     in the funnel of analogies of posthistory (in the given example between strings 2 and 3) is 
+\par     placed. This bit does not lead to additional abundance, that is in fact duplicate the bit of   
+\par     packed data (bit of difference).
+\par 
+\par 3) length of "extract"(see 4.1)  is recorded by any effective adaptable prefix coding.
+\par 
+\par }{\b\f1\fs18 Special cases }{\f1\fs18 not analyzed for the i-th step:
+\par \tab \'e0) depth of the funnel of analogies of prehistory is less than S, - as a code the next (left) \tab 
+\par \tab \tab after xi bit is recorded.
+\par \tab b) funnel of analogies of posthistory is empty - the code of the string number 0 (clause 1) 
+\par \tab \tab is recorded and the next (left) bit after xi.
+\par \tab \tab (in this case additional abundance of data is input.)
+\par }{\b\f1\fs18 
+\par \tab \tab \tab Ni step of decoding
+\par }{\f1\fs18 
+\par \tab The situation for decoder is identical as for the moment of packing with the exception that \tab }{\f1\fs18\ul “packed string”  is unknown.
+\par }{\f1\fs18 
+\par \tab 1) decode the number of the string of maximal coinciding ...........................  -2
+\par \tab 2) read "bit of difference"\tab .............................................................\tab 0
+\par \tab     (obtain information that the restored string is between  strings  -2 and -3)
+\par \tab 3) restore eleven bits (common part of strings -2 and -3 and
+\par \tab     one bit in string -2, making them different)   ..................\tab \tab }{\f1\fs18\ul 11101011101}{\f1\fs18 
+\par }{\f1 \tab }{\f1\fs18 4) decode the length of extract then restore the remaining 6 bits
+\par \tab    (operation of restoration by extract, see 4.1) ....................\tab }{\f1\fs18\ul 010100}{\f1\fs18 
+\par }{\f1 
+\par \tab \tab }{\b\f1 4.1  Operation "extract"
+\par }{\f1 
+\par \tab Information on lexicographical order of two substrings and on the number of zeros/ones in the coinciding part of these substrings is sufficient for restoring their common part if only one of the related substrings is present.
+\par \tab Note:\tab -lexicographically high bit - left,
+\par \tab \tab -restoring  - from the left to the right.
+\par Example :\tab S1 - string on which extract is made.
+\par \tab \tab S2 - string for which extract is made (packed string).
+\par 
+\par 1)  condition - S1 lexicographically less than S2.
+\par 
+\par }{\f2      S1 :\tab }{\f2\ul 010101000100011}{\f2  00 ...............
+\par \tab      |---------------|------------------------ common part
+\par      S2 :\tab }{\f2\ul 010101000100011}{\f2  11 ...............
+\par \tab \tab \tab \tab     ^----- bit of difference
+\par }{\f1 
+\par The length of extract is equal to the number of zero bits in the coinciding part
+\par of strings  S1 and S2, that is n = 9.
+\par 2)  condition - S1 greater lexicographically than  S2
+\par }{\f2      S2 : }{\f2\ul 010101000101100}{\f2  00 ............
+\par \tab \tab \tab         ^----- bit of difference
+\par      S1 : }{\f2\ul 010101000101100}{\f2  10 ............
+\par \tab    |---------------|----------------- common part
+\par }{\f1 The length of extract is the number of single bits in the coinciding part of strings S1 and S2, that is n = 6.
+\par 
+\par 
+\par 
+\par \tab    4.2 Restoration operation with  "extract".
+\par 
+\par \tab Note:\tab -lexicographically high bit - left,
+\par \tab \tab -restoration  - from the left to the right.
+\par 
+\par Example 1. Restored string is greater.
+\par It is known :
+\par         \'e0)  string S1;
+\par         b)  string S1 is lexicographically lower than the string S2  (bit of difference -1);
+\par         c)  number of zeros  n = 9 - length of extract.
+\par Restore S2  (restored string).
+\par 
+\par }{\f2        S1 : 01010100010001100 ......................
+\par        S2 : ...........................................???
+\par }{\f1 
+\par Restoration of string S2.
+\par 
+\par Copy string S1 into  S2 up to the ninth zero bit of the string S1 including.
+\par 
+\par }{\f2        S1 : }{\f2\ul 0101010001000}{\f2 1100...............
+\par        S2 : }{\f2\ul 0101010001000}{\f2  ....................
+\par \tab \tab \tab        ^-------- n = 9
+\par }{\f1      Copy the string S1 into S2 up to the next zero bit of the string S1.
+\par 
+\par }{\f2        S1 : }{\f2\ul 010101000100011}{\f2 00......................
+\par        S2 : }{\f2\ul 010101000100011}{\f2  ........................
+\par }{\f1 \tab 
+\par      Finish the string S2 with the bit of difference.
+\par 
+\par }{\f2        S1 : }{\f2\ul 0101010001000110}{\f2 0 ......................
+\par        S2 : }{\f2\ul 0101010001000111}{\f2  ........................
+\par }{\f1 \tab 
+\par     The string  S2 is restored.
+\par 
+\par Example 2. Restored string is lower.
+\par It is known:
+\par 1)  string S1;
+\par 2)  string S1 is lexicographically higher than the string S2  (bit of difference - 0);
+\par 3)  number of ones n = 6 - length of extract.
+\par Restore  S2  (restored string).
+\par 
+\par }{\f2        S2 : ..........................................???
+\par        S1 : 01010100010110010..................
+\par }{\f1 
+\par Restoration of the string S2.
+\par 
+\par Copy  the string S1 into S2 up to the sixth single bit of the string S1 including.
+\par 
+\par }{\f2        S2 : }{\f2\ul 0101010001011}{\f2  ................
+\par        S1 : }{\f2\ul 0101010001011}{\f2  0010........
+\par \tab \tab \tab        ^-------- n = 6
+\par }{\f1 Copy the string S1 into S2 up to the next single bit of the string S1:
+\par }{\f2        S2 : }{\f2\ul 010101000101100}{\f2  ......
+\par        S1 : }{\f2\ul 010101000101100}{\f2  10
+\par }{\f1 
+\par      Finish the string S2 with the bit of difference
+\par }{\f2        S2 : }{\f2\ul 0101010001011000}{\f2 ...............
+\par        S1 : }{\f2\ul 0101010001011001}{\f2  0............
+\par }{\f1 
+\par      The string S2 is restored.
+\par }{\b\f1 
+\par }{\b\f1\fs18 
+\par 
+\par 4.2\tab Commentaries on the program realization of the algorithm of associative coding
+\par }{\f1\fs18 
+\par \tab 1) The vector of pointers is sorted according to the lexicographic order
+\par \tab     of corresponding strings directed to prehistory.
+\par \tab 2) Two variants of organizing the vector of pointers are possible:
+\par \tab \tab \'e0) simple list
+\par \tab \tab  -advantages:\tab a quick search - T(o)=Log}{\f1\fs18\dn4 2}{\f1\fs18 Ni, is organized easily,
+\par \tab \tab \tab \tab request for memory - NLog}{\f1\fs18\dn4 2}{\f1\fs18 N bit,
+\par \tab \tab  -disadvantages: operation of increasing the list boils down to the shift of  the list,
+\par \tab \tab \tab \tab    full time complexity N}{\f1\fs18\up4 2}{\f1\fs18 /Log}{\f1\fs18\dn4 2}{\f1\fs18 N < T(o) < N}{\f1\fs18\up4 2}{\f1\fs18 
+\par \tab \tab b)  biconnected list:
+\par \tab \tab  -advantages: operation of increasing the list boils down to the writing at 
+\par \tab \tab \tab \tab the end of the list,
+\par \tab \tab  -disadvantages: complex organization of quick search - T(o)=(Log}{\f1\fs18\dn4 2}{\f1\fs18 Ni)}{\f1\fs18\up6 2}{\f1\fs18 ,
+\par \tab \tab \tab \tab    request for memory - 28NLog}{\f1\fs18\dn4 2}{\f1\fs18 N bits.
+\par \tab \tab \tab Note: possibly there exist algorithms providing less expenses,  for 
+\par \tab \tab \tab \tab organization of quick search on biconnected list.
+\par \tab 3) Build a funnel of analogies of posthistory is not obligatory. It is sufficient
+\par \tab     to find strings framing "the packed string".
+\par \tab 4) Operations on bit vectors can be organized with the usage of
+\par \tab     full capacity of the processor.
+\par }{\f1 
+\par }{\f1\fs18 Appendix_ 2 offers the program (See:  AC.C  and  AC_ASM.ASM) realizing the algorithm of 
+\par associative coding (byte version).}{\f1 
+\par }{\b\f1 
+\par 
+\par 4.3\tab On existence of universal  coder
+\par }{\f1 
+\par Determine a class of functions corresponding to one-to-one mappings f:E}{\field\fldedit{\*\fldinst {\f1\up8 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f3\fs24 \'db}{\f1 E}{\field\fldedit{\*\fldinst {\f1\up8 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1  of the set of binary words E}{\field\fldedit{\*\fldinst {\f1\up8 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1\up8   }{\f1 onto itself.
+\par }{\f31\fs24       (}{\f3\fs24 \'22}{\f31\fs24 w}{\f3\fs24 \'ce}{\f31\fs24 E}{\field\flddirty{\*\fldinst {\f3\fs24\up8 SYMBOL}}{\fldrslt }}{\f3\fs24 \'24\'21}{\f31\fs24 w'}{\f3\fs24 \'ce}{\f31\fs24 E}{\field\flddirty{\*\fldinst {\f3\fs24\up8 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f31\fs24 :f(w)=w')&(}{\f3\fs24 \'22}{\f31\fs24 w}{\f3\fs24 \'ce}{\f31\fs24 E}{\field\flddirty{\*\fldinst {\f3\fs24\up8 \\SYMBOL SYMBOL \\\'66\'20\'22\'53\'79\'6d\'62\'6f\'6c\'22}}{\fldrslt }}{\f3\fs24 \'24\'21}{\f31\fs24 w'}{\f3\fs24 \'ce}{\f31\fs24 E}{\field\flddirty{\*\fldinst {\f3\fs24\up8 SYMBOL}}{\fldrslt }}{\f31\fs24 :f}{\f31\fs24\up8 -1}{\f31\fs24 (w)=w').
+\par }{\f1 It is possible to identify several characteristics common for all functions of this type.
+\par Definition 4.1.\tab Mapping, corresponding to an arbitrary function of this type, divides  E}{\field\fldedit{\*\fldinst {\f1\up8 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f1\up8  
+\par }{\f1 into non-intersecting classes}{\f1\up8  }{\f1  }{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f1 , corresponding to the conditions:
+\par }{\f31\fs24      a) }{\f3\fs24 \'c8\'c2}{\f31\fs24\dn6 i}{\f31\fs24 =E}{\field\flddirty{\*\fldinst {\f3\fs24\up8 \\SYMBOL SYMBOL \\f "Symbol\'22}}{\fldrslt }}{\f31\fs24 ; }{\f3\fs24 \'22}{\f31\fs24 i,k(i}{\f3\fs24 \'b9}{\f31\fs24 k) (}{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f3\fs24 \'c7\'c2}{\f31\fs24\dn6 k}{\f31\fs24 =}{\f3\fs24 \'c6}{\f31\fs24 );
+\par      b) }{\f3\fs24 \'22}{\f31\fs24 w}{\f31\fs24\dn6 1}{\f31\fs24 ,w}{\f31\fs24\dn6 2}{\f31\fs24 (w}{\f31\fs24\dn6 1}{\f3\fs24 \'ce}{\f31\fs24 E}{\field\flddirty{\*\fldinst {\f3\fs24\up8 SYMBOL}}{\fldrslt }}{\f31\fs24 ,w}{\f31\fs24\dn6 2}{\f3\fs24 \'ce}{\f31\fs24 E}{\field\flddirty{\*\fldinst {\f3\fs24\up8 SYMBOL}}{\fldrslt }}{\f31\fs24 )}{\f3\fs24 \'24}{\f31\fs24 i:(w}{\f31\fs24\dn6 1}{\f3\fs24 \'ce\'c2}{\f31\fs24\dn6 i}{\f31\fs24 )&(w}{\f31\fs24\dn6 2}{\f3\fs24 \'ce\'c2}{\f31\fs24\dn6 i}{\f31\fs24 ) }{\f3\fs24 \'db}{\f31\fs24 
+\par          }{\f3\fs24 \'24}{\f31\fs24 (n>0):(f}{\f31\fs24\up6 n}{\f31\fs24 (w}{\f31\fs24\dn6 1}{\f31\fs24 )=w}{\f31\fs24\dn6 2}{\f31\fs24 )}{\f3\fs24 \'da\'28}{\f31\fs24 f}{\f31\fs24\up6 n}{\f31\fs24 (w}{\f31\fs24\dn6 2}{\f31\fs24 )=w}{\f31\fs24\dn6 1}{\f31\fs24 )). 
+\par }{\f1 Lemma 4.2. If l(}{\f3\fs24 \'c2}{\f32\fs24\dn6 i}{\f1 ) is the sum of the lengths of the words of the class }{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f1  and f(}{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f1 )- image of 
+\par the  class }{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f1 , then the following is true:
+\par }{\f31\fs24       a) }{\f3\fs24 \'22}{\f31\fs24 i:(}{\f3\fs24 \'f4\'c2}{\f31\fs24\dn6 i}{\f3\fs24 \'f4\'3c}{\field\flddirty{\*\fldinst {\f3\fs24 SYMBOL}}{\fldrslt }}{\f31\fs24 )(f(}{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f31\fs24 )=}{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f31\fs24 );
+\par       b) }{\f3\fs24 \'22}{\f31\fs24 i:(}{\f3\fs24 \'f4\'c2}{\f31\fs24\dn6 i}{\f3\fs24 \'f4\'3c}{\field\flddirty{\*\fldinst {\f3\fs24 SYMBOL}}{\fldrslt }}{\f31\fs24 )(l(f(}{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f31\fs24 ))=l(}{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f31\fs24 )).
+\par       c) }{\f3\fs24 \'22}{\f31\fs24 i(l(f(}{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f31\fs24 ))}{\field\flddirty{\*\fldinst {\f31\fs24 \\SYMBOL SYMBOL \\f "Symbol"}}{\fldrslt }}{\f31\fs24 l(}{\f3\fs24 \'c2}{\f31\fs24\dn6 i}{\f31\fs24 )).
+\par }{\f1 Let call a class nontrivial if it has more than one element. From lemma 4.2. we have the 
+\par following:
+\par Theorem 4. Every nontrivial class has the words transformed as a result of mapping into the  words of greater length.:}{\f31\fs24  }{\f3\fs24 \'22}{\f31\fs24 i:(}{\f3\fs24 \'f4\'c2}{\f31\fs24\dn6 i}{\f3\fs24 \'f4\'3e}{\f31\fs24 1)}{\f3\fs24 \'24}{\f31\fs24 w:(l(f(w))> l(w).
+\par }{\f1 Infinite class has an infinite set of such words.
+\par Corollary:  There is no one-to-one mappings reflection of the set of words of the given 
+\par alphabet  onto itself providing for nonincrement of the image length for an arbitrary prototype set.
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par \tab 
+\par 
+\par ------------------------ A P P E N D I X _ 1 ----------------------
+\par \tab Examples of the funnels of analogies
+\par 
+\par \tab Example 1:
+\par 
+\par \tab Number of the digit:\tab 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01 00
+\par \tab \tab Data ring  :\tab 07 09 19 56 34 19 56 77 09 19 56 00 33 17 07 09
+\par \tab \tab Pointers   :\tab 16 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01
+\par 
+\par \tab   Ranked pointers\tab Contents of the substrings, corresponding
+\par \tab \tab vector\tab \tab \tab to the pointers
+\par 
+\par \tab \tab 05\tab 00 33 17 07 09 07 09 19 56 34 19 56 77 09 19 56
+\par \tab \tab 02\tab 07 09 07 09 19 56 34 19 56 77 09 19 56 00 33 17
+\par \tab \tab 16\tab 07 09 19 56 34 19 56 77 09 19 56 00 33 17 07 09
+\par \tab \tab 01\tab 09 07 09 19 56 34 19 56 77 09 19 56 00 33 17 07
+\par \tab \tab 08\tab 09 19 56 00 33 17 07 09 07 09 19 56 34 19 56 77
+\par \tab \tab 15\tab 09 19 56 34 19 56 77 09 19 56 00 33 17 07 09 07
+\par \tab \tab 03\tab 17 07 09 07 09 19 56 34 19 56 77 09 19 56 00 33
+\par \tab \tab 07\tab 19 56 00 33 17 07 09 07 09 19 56 34 19 56 77 09
+\par \tab \tab 14\tab 19 56 34 19 56 77 09 19 56 00 33 17 07 09 07 09
+\par \tab \tab 11\tab 19 56 77 09 19 56 00 33 17 07 09 07 09 19 56 34
+\par \tab \tab 04\tab 33 17 07 09 07 09 19 56 34 19 56 77 09 19 56 00
+\par \tab \tab 12\tab 34 19 56 77 09 19 56 00 33 17 07 09 07 09 19 56
+\par \tab \tab 06\tab 56 00 33 17 07 09 07 09 19 56 34 19 56 77 09 19
+\par \tab \tab 13\tab 56 34 19 56 77 09 19 56 00 33 17 07 09 07 09 19
+\par \tab \tab 10\tab 56 77 09 19 56 00 33 17 07 09 07 09 19 56 34 19
+\par \tab \tab 09\tab 77 09 19 56 00 33 17 07 09 07 09 19 56 34 19 56
+\par 
+\par 
+\par \tab \tab \tab \tab \tab Pointer\tab | Funnel of\tab | Reliability
+\par \tab \tab \tab \tab \tab \tab |  analogies\tab | criteria:
+\par \tab For the pointer 01\tab \tab \tab |\tab \tab |square\tab | depth
+\par \tab funnel of analogies -\tab ------>\tab 01\tab   09\tab        
+\par \tab \tab \tab \tab \tab 08\tab   09\tab \tab    3\tab    1
+\par \tab \tab \tab \tab \tab 15\tab   09
+\par 
+\par \tab For the pointer 08
+\par \tab funnel of analogies - \tab \tab 01\tab   09
+\par \tab \tab \tab \tab ------>\tab 08\tab   09 19 56\tab    7\tab    3
+\par \tab \tab \tab \tab \tab 15\tab   09 19 56
+\par 
+\par 
+\par \tab For the pointer 15\tab \tab 01\tab    09
+\par \tab funnel of analogies -\tab \tab 08\tab    09 19 56\tab    7\tab    3
+\par \tab \tab \tab \tab ------>\tab 15\tab    09 19 56
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par \tab Example 2:
+\par 
+\par }{\f2 Number of the digit: 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01 00
+\par Data ring  :\tab     0  1  0  0  1  0  1  1  0  0  1  0  1  1  0  1
+\par Pointers   :\tab    16 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01
+\par }{\f1 
+\par \tab Ranked pointers\tab Contents of the substrings, corresponding
+\par \tab \tab vector\tab \tab to the pointers
+\par 
+\par \tab \tab 14\tab  0  0  1  0  1  1  0  0  1  0  1  1  0  1  0  1
+\par \tab \tab 08\tab  0  0  1  0  1  1  0  1  0  1  0  0  1  0  1  1
+\par \tab \tab 16\tab  0  1  0  0  1  0  1  1  0  0  1  0  1  1  0  1
+\par \tab \tab 02\tab  0  1  0  1  0  0  1  0  1  1  0  0  1  0  1  1
+\par \tab \tab 13\tab  0  1  0  1  1  0  0  1  0  1  1  0  1  0  1  0
+\par \tab \tab 07\tab  0  1  0  1  1  0  1  0  1  0  0  1  0  1  1  0
+\par \tab \tab 11\tab  0  1  1  0  0  1  0  1  1  0  1  0  1  0  0  1
+\par \tab \tab 05\tab  0  1  1  0  1  0  1  0  0  1  0  1  1  0  0  1
+\par \tab \tab 15\tab  1  0  0  1  0  1  1  0  0  1  0  1  1  0  1  0
+\par \tab \tab 09\tab  1  0  0  1  0  1  1  0  1  0  1  0  0  1  0  1
+\par \tab \tab 01\tab  1  0  1  0  0  1  0  1  1  0  0  1  0  1  1  0
+\par \tab \tab 03\tab  1  0  1  0  1  0  0  1  0  1  1  0  0  1  0  1
+\par \tab \tab 12\tab  1  0  1  1  0  0  1  0  1  1  0  1  0  1  0  0
+\par \tab \tab 06\tab  1  0  1  1  0  1  0  1  0  0  1  0  1  1  0  0
+\par \tab \tab 10\tab  1  1  0  0  1  0  1  1  0  1  0  1  0  0  1  0
+\par \tab \tab 04\tab  1  1  0  1  0  1  0  0  1  0  1  1  0  0  1  0 
+\par 
+\par \tab \tab \tab \tab \tab |Funnel of\tab |  Reliability
+\par \tab \tab \tab \tab \tab | analogies\tab | criteria:
+\par \tab \tab \tab \tab Pointer\tab |\tab \tab |square\tab | depth
+\par 
+\par \tab \tab \tab \tab 14\tab  0\tab        
+\par \tab \tab \tab \tab 08\tab  0
+\par \tab \tab \tab \tab 16\tab  010
+\par \tab For the pointer 13\tab 02\tab  0101
+\par \tab funnel of analogies -->\tab 13\tab  010110\tab    25\tab    6
+\par \tab \tab \tab \tab 07\tab  010110
+\par \tab \tab \tab \tab 11\tab  01
+\par \tab \tab \tab \tab 05\tab  01
+\par 
+\par 
+\par \tab \tab \tab \tab 15\tab 10
+\par \tab For the pointer 01\tab 09\tab 10
+\par \tab funnel of analogies --->\tab 01\tab 1010\tab \tab    20\tab    4
+\par \tab \tab \tab \tab 03\tab 1010
+\par \tab \tab \tab \tab 12\tab 101
+\par \tab \tab \tab \tab 06\tab 101
+\par \tab \tab \tab \tab 10\tab 1
+\par \tab \tab \tab \tab 04\tab 1
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par \tab 
+\par 
+\par Example 3:\tab Example of stochastic system
+\par 
+\par }{\f2 Number of the digit: 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01 00
+\par Data ring  :\tab     0  0  0  0  1  0  0  1  1  1  1  0  1  0  1  1
+\par Pointers   :\tab    16 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01
+\par }{\f1 
+\par \tab          Ranked pointers\tab Contents of the substrings, corresponding
+\par \tab \tab        vector\tab to the pointers
+\par 
+\par \tab \tab \tab 16\tab  0  0  0  0  1  0  0  1  1  1  1  0  1  0  1  1
+\par \tab \tab \tab 15\tab  0  0  0  1  0  0  1  1  1  1  0  1  0  1  1  0
+\par \tab \tab \tab 14\tab  0  0  1  0  0  1  1  1  1  0  1  0  1  1  0  0
+\par \tab \tab \tab 11\tab  0  0  1  1  1  1  0  1  0  1  1  0  0  0  0  1
+\par \tab \tab \tab 13\tab  0  1  0  0  1  1  1  1  0  1  0  1  1  0  0  0
+\par \tab \tab \tab 05\tab  0  1  0  1  1  0  0  0  0  1  0  0  1  1  1  1
+\par \tab \tab \tab 03\tab  0  1  1  0  0  0  0  1  0  0  1  1  1  1  0  1
+\par \tab \tab \tab 10\tab  0  1  1  1  1  0  1  0  1  1  0  0  0  0  1  0
+\par \tab \tab \tab 01\tab  1  0  0  0  0  1  0  0  1  1  1  1  0  1  0  1
+\par \tab \tab \tab 12\tab  1  0  0  1  1  1  1  0  1  0  1  1  0  0  0  0
+\par \tab \tab \tab 06\tab  1  0  1  0  1  1  0  0  0  0  1  0  0  1  1  1
+\par \tab \tab \tab 04\tab  1  0  1  1  0  0  0  0  1  0  0  1  1  1  1  0
+\par \tab \tab \tab 02\tab  1  1  0  0  0  0  1  0  0  1  1  1  1  0  1  0
+\par \tab \tab \tab 07\tab  1  1  0  1  0  1  1  0  0  0  0  1  0  0  1  1
+\par \tab \tab \tab 08\tab  1  1  1  0  1  0  1  1  0  0  0  0  1  0  0  1
+\par \tab \tab \tab 09\tab  1  1  1  1  0  1  0  1  1  0  0  0  0  1  0  0
+\par 
+\par 
+\par }{\f1\fs16 \tab ------------------------ A P P E N D I X _ 2 ----------------------
+\par 
+\par }{\f1 See:  AC.C  and  AC_ASM.ASM
+\par }}

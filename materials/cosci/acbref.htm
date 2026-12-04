@@ -1,0 +1,682 @@
+<HTML>
+
+<!-- HEAD BEGIN -->
+
+<HEAD>
+ <TITLE>Some One Else's Site - ACB Reference Material</TITLE>
+ <BASE HREF="http://www.cs.montana.edu/~sum1els/">
+ <BASE TARGET="_top">
+ <!-- 2/28/99 -->
+</HEAD>
+
+<BODY BGCOLOR=#dddddd BACKGROUND=""
+ TEXT=#000000 LINK=#005599 VLINK=#009911>
+
+<CENTER>
+
+<FONT SIZE=1>
+ This page is copyright &copy; 1999
+ <A HREF="mailto:sum1els@mindless.com">Sean Lambert</A>
+ (<A HREF="mailto:sum1els@mindless.com">sum1els@mindless.com</A>).
+ I'm not too concerned about people using my ideas as long
+ as they give me due credit and link their pages to
+ <A HREF="http://www.cs.montana.edu/~sum1els/homepage.html" TARGET="_top"
+  >Some One Else's Site</A>.
+</FONT>
+
+<P>
+<TABLE BORDER=1 CELLPADDING=5 CELLSPACING=5 WIDTH=90%>
+ <TR>
+  <TD ALIGN=CENTER VALIGN=MIDDLE>
+   <A HREF="sum1els.html" TARGET="_top"
+    ><B>About Me</B></A>
+  </TD><TD ALIGN=CENTER VALIGN=MIDDLE>
+   <A HREF="resume.html" TARGET="_top"
+    ><B>Online Resume'</B></A>
+  </TD><TD ALIGN=CENTER VALIGN=MIDDLE>
+   <A HREF="schedule.html" TARGET="_top"
+    ><B>My Schedule</B></A>
+  </TD><TD ALIGN=CENTER VALIGN=MIDDLE>
+   <A HREF="mylinks.html" TARGET="_top"
+    ><B>Handy Links</B></A>
+  </TD>
+ </TR>
+</TABLE>
+<P>
+
+<FONT SIZE=5>ACB Reference Material</FONT>
+
+<P>
+<HR SIZE=5 WIDTH=90%>
+<P>
+
+</CENTER>
+
+<!-- HEAD END -->
+
+The following document represents all of the information that I was
+able to dig up on ACB, with the exception of the variants described in
+David Salomon's book <U>Data Compression</U>. I have taken the
+following text from the web in order to gurantee that this information
+is available even if the URL's I collected become obsolete.
+
+<P>
+
+<UL>
+ <LI><A HREF=
+   "http://www.cs.pdx.edu/~idr/unbzip2.cgi?compression/acb_compress.html.bz2"
+  >http://www.cs.pdx.edu/~idr/unbzip2.cgi?compression/acb_compress.html.bz2</A>
+ <LI><A HREF="http://www.its.caltech.edu/~bloom/news/bygeorge.html"
+  >http://www.its.caltech.edu/~bloom/news/bygeorge.html</A>
+ <LI><A HREF="http://www.its.caltech.edu/~bloom/news/leoacb.html"
+  >http://www.its.caltech.edu/~bloom/news/leoacb.html</A>
+</UL>
+
+<P>
+
+At the time of this writing, George M. Buyanovsky's email address was
+<A HREF="mailto:buyanovs@sgci.com">buyanovs@sgci.com</A>.
+
+
+<CENTER>
+
+<P>
+<HR SIZE=5 WIDTH=90%>
+<P>
+
+</CENTER>
+
+
+<H1>ACB, DMC, PPM, LZ - CLASSIFICATION, IDEA, COMPARISON</H1>
+
+George Buyanovsky
+
+<H2>1.  Introduction</H2>
+
+This article provides a brief overview of the existing technologies
+for compression of information and describes the place taken by ACB
+compression. The overview discusses only the technologies for building
+compression models: LZ, PPM, DMC, ACB; coding is not discussed.
+
+<P>
+
+<UL>
+ <LI>LZ has two basic modifications, LZ77 and LZ78 along with a large
+  number of variations. At present LZ models are widely used
+  (zip,rar,arj,lzh,uc2...). The theoretical approach for LZ models was
+  suggested in 1977 by Lempel A. Ziv J. (LZ), with software
+  realization in the early eighties.
+ <LI>PPM, or context modelling, is based on theoretical work conducted
+  from 1986-95 (T.C.Bell, J.G.Cleary, I.H.Witten, W.J.Teahan, A.Moffat
+  ....). Software realization came about in the early nineties (HA,
+  X1, ....).
+ <LI>DMC - Several DMC, or Dynamic Markov Coding, are known, in
+  particular, Ross Williams'DHPC algorithm, as well as the DMC
+  algorithm of Cormack & Horspool, which uses many heuristics methods
+  (as well as PPM). I am not aware of industrial archivators using the
+  DMC-technology.
+</UL>
+
+<H2>2.  LZ, PPM, ACB&lt;--&gt;DMC</H2>
+
+When two persons speak with one another, they have to formulate their
+ideas in detail at the beginning of their conversation, but the longer
+their conversation lasts, less detail is required. Why does this
+happen? Many ideas have been expressed and are understood by
+conversants without detail.
+
+<P>
+
+<H3>2.1  LZ-compression</H3>
+
+LZ-compression substitutes the initial text with references to a
+dictionary; it seems that this scheme resembles the methodology used
+by two interlocutors.
+
+<P>
+
+However, with the growth of the dictionary, the number of bits
+necessary for formulating the reference grows proportionally by a
+binary logarithm to the size of the dictionary. The length of the
+phrases in the dictionary (in the simplest case, a binary tree) at the
+beginning considerably surpasses the growth of the length of the
+references, but after some saturation, the speed of their growth
+asymptotically tends to logarithmic dependence. The optimal size of
+the dictionary varies for different types of data; the more variable
+are the data, the smaller the optimal size of the dictionary.
+
+<P>
+
+<H3>2.2 PPM - algorithms (context modelling)</H3>
+
+The idea of context modeling is based on the fact that distribution of
+possibilities in the alphabet depends on the nearest context, in other
+words, letters are more likely to appear in a particular pattern, that
+is, next to or near other particular letters. For this technology,
+there also exist principal restrictions for the increase of a sliding
+frame, or a moving processor of data or letters, for which a context
+model is built. A small sliding frame with a corresponding meagre
+context model is optimal on variable data, for which the problem of
+zero frequency is especially acute. In the course of increasing the
+size of a sliding frame, more and more various information is
+processed (e.g., a text in French, then a text in German and then a
+text in Russian enters this frame), with the result that the
+distribution of possibilities widens and the effectiveness of context
+modelling (with short context) decreases quickly. With the increase of
+the context length, costs also increase exponentially. The transition
+to context-mixed models has improved the situation to some extent;
+however, the absence of theoretically substantiated schemes of
+intermingling probabilities is compensated by a large number of
+heuristics, which takes us back to the times of alchemy.
+
+<P>
+
+<H3>2.3  ACB-compression</H3>
+
+However, the brain of interlocutors in a mysterious fashion can
+overcome this barrier and can use all accumulated information through
+a mechanism called associative memory.
+
+<P>
+
+The general principle of ACB-compression is very simple: the
+ACB-algorithm puts on glasses with an associative filter and looking
+at the past, it sees not the whole frame but rather only fragments,
+which are close by context to the nearest context. Fragments or
+phrases of the received picture differ much by quality; phrases close
+by context are distinct in their relation to other phrases, less close
+phrases are less distinct or are not distinct at all. In this case,
+the ACB-algorithm has ideal conditions for work, in that it works
+more quickly by considering larger units, moreover, it can
+distinguish the value of phrases, through consideration of the
+probability of the appearance or use. In the case of an unlimited
+increase of a frame, ACB-compression always ensures an optimal size of
+a context dictionary.
+
+<P>
+
+<H3>2.4  DMC - Dynamic Markov Coding</H3>
+
+Probabilistic models with a finite number of states can be described
+by a finite automate. A set of states S (i) and a set of probabilities
+of transition P(i,j) from the state i into the state J are called
+Markov's models. Markov's Dynamic Coding (DMC) is of practical
+interest, in that it works adaptively, starting from a simple initial
+model and adding, if necessary, new states. PPM technology is a
+particular case of the DMC approach. DMC allows the construction of
+context models not only for single symbols (as with PPM and
+consideration of letters of the alphabet), but also for phrases or
+lines. In this sense, ACB-compression can be classified as a variety
+of the DMC approach. I am not aware of software realizations of DMC
+algorithms; I would appreciate receiving any information on this issue
+(especially software realizations for the IBM_PC).
+
+<P>
+
+<H2>3. Comparison: ACB, PPM, LZ</H2>
+
+ACB.EXE v1.14a works only in a "solid" mode, in which all files being
+packed are lined in a solid stream; this allows the most effective use
+the advantages of a large frame. The least favourable data for this
+solid-mode test data. As a rule, various information is taken into the
+catalogue to conduct tests. However, the high adaptivity of
+ACB-compression reduces to a minimum the possible loss, and on real
+data, the solid mode gives gain in compression in 99% cases. Below
+please find a comparative table (as test files, I have selected those
+transmitted by modem):
+
+<P>
+
+Compared: ACB v1.14a, X1 v0.93e, RAR v1.54b, ZIP v2.04g<BR>
+DATA -  Borland_C++_v_3.1 and GS_system_(convertor for *.ps)<BR>
+(exe,asm,c,cpp,h,hpp,obj,rtf,hlp,txt,doc,rc,res,bmp,lib,dll,wav,prj,ps,....)</br>
+
+<PRE>
+       Regim (Options):
+ ACB - default ("TAUGHT CHANNEL"-mode is not used)
+ X1  - select mode with max compression (m1/m3/m4/m1-Solid/m3-Solid/m4-Solid)
+ RAR - all Solid, max compression
+ ZIP - max compression
+
+      ACB        PPM        LZ          LZ
+      *.ACB      *.X        *.RAR       *.ZIP
+TLIB  78,232     124,950    197,383     219,503
+LIB   551,153    798,122    1,020,380   1,157,399
+BGI   80,441     91,310     88,763      111,801
+DOC   145,801    157,010    193,922     209,196
+OWL   813,594    1,306,961  1,306,723   1,569,437
+EXMPL 413,790    568,216    565,897     837,843
+GS    605,931    653,809    671,410     725,455
+      2,688,942  3,700,378  4,044,478   4,830,634
+
+Time on OWL     Pentium-100  (486SX-33)
+ACB -           232 sec.     1057 sec.
+X1  -(m4-Solid) 190 sec.     710  sec.
+RAR -           101 sec.     341  sec.
+ZIP -           77  sec.     170  sec.
+</PRE>
+
+The non-linear nature of the gain in speed in switching to a Pentium
+processor is explained by three reasons:
+
+<P>
+
+<OL>
+ <LI>Time costs for disk operations in switching over to Pentium are
+  not substantially decreased; their share for ACB is very small.
+ <LI>Optimization of the code for Pentium.
+ <LI>More effective caching of RAM, which is very critical for ACB.
+</OL>
+
+**********************************************************************
+The advantage of ACB-compression can be increased if ACB is tuned to
+some type of data, using the "TAUGHT CHANNEL" mode, having created in
+advance the context from relative information. Such a possibility is
+only a side effect of this mode. Something similar occurs in choosing
+options in order to obtain the maximum compression coefficient
+(external information about the data type). This approach is good if
+one wants to set the world records, but is of little practical
+application.
+
+<P>
+
+<H2>4. "TAUGHT CHANNEL"</H2>
+
+The idea: in compressing information transmitted by a channel of
+communications, all of ALL!!! the information earlier transmitted by
+this channel is tranmitted, so that any repetitions of the data
+transmitted in the past through the channel will be used in
+establishing the algorithm for compression.
+
+<P>
+
+Realization: The ACB-compression algorithm was implemented in the
+archivator ACB.EXE for Dos-WIN95 (ACB_1.14a- the latest version); it
+was fully written on Assembler (32_Protection-mode) and optimized for
+the Pentium processor. It supports the TAUGHT CHANNEL mode.
+
+<P>
+
+Innovations: The ACB-compression algorithm is the only algorithm of
+compression, the compression coefficient of which asymptotically
+increases with the growth of the sliding frame. Other algorithms can
+track not more than 8-65 Kb of the channel's background, depending on
+the types of the data, as compared with 820 Kb in ACB_1.14a.
+
+<P>
+
+<H3>4.1 Testing with "taught channel" - mode</H3>
+
+<PRE>
+Stream of data consists of two types of data:
+- ARCHIVE COMPARISON TEST (A.C.T.) Author: JEFF GILCHRIST
+  for June, July, August, September, October;
+- and *.exe files these are different version ACB.EXE:
+
+       Regim (Options):
+ ACB - "TAUGHT CHANNEL"-mode
+ X1  - aem#
+ RAR - all Solid, max compression
+ ZIP - max compression
+
+Stream: TXT --> EXE --> TXT --> EXE .... TXT --> EXE
+
+             ACB        PPM      LZ       LZ
+Stream       *.ACB      *.X     *.RAR    *.ZIP
+of data       size      size     size     size
+A.C.T_6.95   10323     10314    12201    12199
+ACB_1.10     35605     36713    37150    37605
+A.C.T_7.95    3976     11039    13118    13121
+ACB_1.11      7903     36751    37172    37620
+A.C.T_8.95    2120     10847    12855    12849
+ACB_1.12      6963     36977    37381    37853
+A.C.T_9.95    1905     11004    12962    12949
+ACB_1.13      6123     37036    37402    37886
+A.C.T_10.95   1847     11381    13465    13480
+ACB_1.14      6873     36201    36410    36978
+             83638    238263   250116   252540
+Time (sec.)    20        28       7        5
+</PRE>
+
+Testing was conducted on Pentium-75.
+
+<P>
+
+I will write another article on the peculiarities of using the TAUGHT
+CHANNEL mode for telecommunications purposes: in this article, I will
+describe aspects of ACB.EXE v_1.14a.
+
+<P>
+
+<H2>5.  Conclusion</H2>
+
+Pentium-100 encourages the creation of new algorithms, one of which is
+ACB-compression.
+
+<P>
+
+If you are working on the problem of data compression for
+communications channels, ACB-compression is the most effective
+algorithm for compressing the stream of various information.
+
+<P>
+
+P.S. I would welcome comments or questions from those who have
+different points of view.
+
+<P>
+
+George Buyanovsky
+
+
+<CENTER>
+
+<P>
+<HR SIZE=5 WIDTH=90%>
+<P>
+
+</CENTER>
+
+
+This was originally posted to comp.compression on September 18, 1996,
+by George M. Buynovsky.
+<BR>
+Original Message-ID: &lt;AAX10GoKlE@acb.alma-ata.su&gt;
+
+<PRE>
+Tenie Remmel wrote:
+
+>What algorithm is used in this ACB program?
+>It says it's "associativity coding", does anyone have a description?
+
+Below I will describe only a general principle for the simplest implementation:
+
+1) There is a table of sorted pointers Lp (by analogy with BWT),
+   corresponding lines are directed into the past.
+2) using the line (Si) directed into the past from the current
+   position of the coder we find its position in the list Lp.
+3) all neighbouring lines above and below enter the
+   !!!associative set Mp!!! |Mp|<<|Lp| if they coincide with Si not
+   less than by K bits (value of K is a separate big theme).
+4) Each element Mp is weighted by the length of coincidence
+   with Si (another topic).
+5) !!! Sort the set Mp using the lines directed into the future !!!
+6) Code the number of the position between the lines of the set Mp,
+   where the line being coded is placed (under lexicographical order).
+7) it is evident that intersection of the upper and lower neighbours
+   allow to restore the packed line.
+
+Thus, having written the code of a position, we automatically have written
+the length.
+
+The variant implemented in ACB.EXE differs very much from the discribed above
+but the general idea is the same.
+
+Latest - ACB_1.23c.
+
+I have uploaded to Simtel.Net & stuba.sk:
+
+http://www.simtel.net/pub/simtelnet/msdos/compress/acb123c.zip   49663 bytes
+ftp://ftp.simtel.net/pub/simtelnet/msdos/compress/acb123c.zip    49663 bytes
+ftp.elf.stuba.sk  /pub/pc/pack/acb123c.zip   49663 bytes
+
+
+Best regards George,
+
+P.S. Now I'm testing the new version 1.26a with better compression.
+</PRE>
+
+
+<CENTER>
+
+<P>
+<HR SIZE=5 WIDTH=90%>
+<P>
+
+</CENTER>
+
+
+Email
+<BR>
+From: leob@best.com (Leonid A. Broukhis)
+<BR>
+To: Mark Nelson and Charles Bloom
+
+<PRE>
+	Mark and Charles,
+
+I went over the George's paper on weekend and here is what
+I made out of it (the paper only describes the basic idea without
+implementation details; this is my understanding of it):
+
+	A. Encoding.
+
+Consider a sorted dictionary D of N binary strings
+with imaginary "all 0's" as 0th entry and "all 1's" as N+1th entry.
+The procedure of encoding a binary stream S with the dictionary is as follows:
+
+1. Find the lexicographic location L of S to be encoded
+in the dictionary. L = X: { length of matching part of D[X](*) and S(*) = max 
+}
+Encode and transmit L to the output stream.
+
+	There may be two cases:
+
+  D[L]:   XX...X0ZZ.Z0V...          D[Lprev]: XX...X0YY...
+     S:   XX...X0ZZ.Z1T...             S:     XX...X1ZZ.Z0T...
+D[Lnext]: XX...X1YY...              D[L]:     XX...X1ZZ.Z1V...
+
+2. Now, encode and transmit the difference bit B=1 between S(+) and D[L](+);
+let K = the number of (~B) bits in ZZ.Z .
+
+3. Update the dictionary if desired.
+
+4. Make the first non-encoded bit to be the new stream head, repeat.
+
+The decoder gets L and B, transmits the common part of D[L] and D[Lnext]
+or D[Lprev] depending on B, transmits ~B, gets K, transmits the ZZ..ZZ part
+of D[L] until it is about to transmit the K+1th (~B) bit not including it,
+then transmits B.
+
+Pretty close to LZP+Sort so far, but what's new is
+
+	B. Dictionary organization.
+
+At this point we define the way the dictionary is sorted. Each dictionary
+entry has two parts: content (post-history in George's terms) and context
+(pre-history), and it is sorted _rigth_to_left_ based on context.
+E.g.the dictionary built using ...D R D O B B S D R D O B B S ... :
+
+	   |  George's terms:
+	   |
+ Dict.     |"Funnels of analogies"
+entry #'s  +---------+----------+
+	   | pre-    |  post-   |
+	   | history |  history |
+- -----------+---------+----------+
+       i  ...SDRDOBB | SDRDOBB...
+      ii  ...BSDRDOB | BSDRDOB...
+     iii  ...OBBSDRD | OBBSDRD...
+      iv  ...RDOBBSD | RDOBBSD...
+       v  ...BBSDRDO | BBSDRDO...
+      vi  ...DOBBSDR | DOBBSDR...
+     vii  ...DRDOBBS | DRDOBBS...
+
+Here is what happens if we want to encode ...DR | ROBBSSDP...
+where ...DR is the context, and ROBBSSDP... is the content.
+
+	Entry (vi) is the best context match, entry (iv) is the best
+content match, therefore L = -2, the first letter 'R' matches.
+
+What will be transmitted is (-2, 'O', 1). Now, the context is
+...DRRO, and the content is BBSSDP... Best context match is (v), the same
+as the best content match. Difference character is 'S', and there are only
+two non-S characters is the string (v) before the difference, therefore
+we transmit (0, 'S', 2). Now the context is ....BBSS, content = DP....
+Best context match is (vii), best content match is (vii) (we are free to
+choose between (vi) and (vii), so we choose the min distance),
+what's transmitted is (0, 'P', 0), as the first characters of (vi) and
+(vii) match, and there's nothing more to copy.
+
+It's easy to see (I'm not sure about "to prove") that for most real inputs
+abs(L) will be quite small.
+
+If a sequence of literals needs to be output, it is prepended by a
+"magic dict. reference number".
+
+The depth with which the contexts are sorted controls the speed and the
+compression ratio of the algorithm.
+
++---------------+
+|Footnotes:     |
+|(*) use context|
+|(+) use content|
++---------------+
+
+Last note: the actual ACB algorithm uses right-to-left scanning, so
+the contexts are left-to-right, and the contents - right-to-left.
+This simplifies sorting of the contexts, and George claims that it
+improves compression as well (~0.01 bpb, but very consistently).
+
+	Please tell me what you think,
+		Leo
+</PRE>
+
+
+<CENTER>
+
+<P>
+<HR SIZE=5 WIDTH=90%>
+<P>
+
+</CENTER>
+
+
+<PRE>
+From: leob@best.com (Leonid A. Broukhis)
+Newsgroups: comp.compression.research
+Message-ID: &lt;4mhjvp$70u@net.auckland.ac.nz&gt;
+Subject: Associative coding by George Buynovsky
+Date: 5 May 1996 07:05:29 GMT
+
+
+This article is based on the ideas described by George Buynovsky
+in his 8'94 article "Associative coding" and on the "Shannon" coder.
+ 
+In the setting of the Shannon's experiment, the test subject was asked
+to guess the next symbol in the text, then guess again if the first
+guess was wrong, etc. The idea is to guess phrases, not single
+symbols. That is, the "predictor" gives several possible multicharacter
+guesses, and rank and length of the longest correct one is recorded.
+ 
+An implementation may use the following organization of
+the dictionary:
+ 
+        each entry in the dictionary consists of the two parts -
+the context and the content, where the context is unbounded and
+is directed "backwards", and the content is also unbounded and
+is directed "forwards". The entries in the dictionary are being
+alphabetically sorted by the conteXts. It is best done using
+the ring buffer. The example shows the dictionary built on
+a string "MISSISSIPPI":
+        
+        Context         Content
+ 
+   1          ...MI SSISSIPPI..
+   2          ...PI MISSISSIPPI
+   3       ...MISSI SSIPPI...
+   4       ...SISSI PPI...
+   5           ...M ISSISSIPPI.
+   6          ...IP PI...
+   7          ...PP I...
+   8         ...MIS SISSIPPI...
+   9         ...SIS SIPPI...
+   10       ...MISS ISSIPPI...
+   11       ...SISS IPPI...
+ 
+        
+The contexts are shown up to the point of uniqueness, and sorted
+alphabetically right-to-left (towards the past).
+ 
+Let's see what
+happens when we encode a phrase "MISTER IS SIPPING ..." (spaces
+are ignored for clarity). For demonstration purposes assume the
+previous character was A. This will place the current context
+(...A) before the context 1 in the dictionary. The best matching
+conteNt (with the current MIST...) is content 2 with match
+length 3. The first non-matching character is E. The output of
+the coder will be (+2, 3, E), and the context becomes (...E).
+The current content (R...) doesn't match any, therefore a literal
+must be output.
+Now the current conteXt is (...R), placed between the conteXts
+7 and 8, and the best conteNt match is 10 with length 7.
+Therefore a triplet (+3, 7, N) will be output, etc.
+ 
+Several improvements can be made to reduce the set of possible
+dictionary offsets and lengths that need to be output by restricting
+the set of entries the current content is matched against, e.g.
+imposing a conteXt match length requirement (this will eliminate
+random matches with weird dictionary offsets), and only counting
+characters comprising the _unique_ part of the matched entry
+(e.g. in the triplet (+3, 7, N) corresponding to the string "ISSIPPI"
+the first 4 characters are not unique, they also occur in entry 5,
+etc.
+ 
+        Leo
+</PRE>
+
+
+<CENTER>
+
+<P>
+<HR SIZE=5 WIDTH=90%>
+<P>
+
+</CENTER>
+
+
+<PRE>
+From buyanovs@sgci.com Sun Feb 28 15:24:14 1999
+Date: Mon, 22 Feb 1999 21:31:21 -0500
+From: "George Buyanovsky" <buyanovs@sgci.com>
+To: "Sean Lambert" <sum1els@esus.cs.montana.edu>
+Subject: RE: ACB Information
+
+Dear Sean,
+
+You wrote:
+
+>This is about as much information as I have been able to dig up, so
+>if there is a resource that I have overlooked I would be very grateful
+>if you would point it out.
+
+It is all what you can find. I have never published any details.
+
+The http://www.its.caltech.edu/~bloom/news/bygeorge.html is the essence.
+
+Some variations you can find in Solomon's book, yet he did not cover the
+root ACB idea of the associative weighted subset of the prehistory
+addresses.
+
+Now, I am working under the new fast streaming algorithm (contract job) it
+is an absolutely different algorithm (much faster but with a bit lower
+compression) and I have not time for the ACB developing.
+
+Best Regards,
+
+George Buyanovsky
+
+P.S. I'm sorry for my English.
+</PRE>
+
+
+<CENTER>
+
+<P>
+<HR SIZE=5 WIDTH=90%>
+<P>
+
+</CENTER>
+
+</BODY>
+</HTML>

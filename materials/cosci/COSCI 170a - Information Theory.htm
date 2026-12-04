@@ -1,0 +1,610 @@
+
+<!-- saved from url=(0055)http://www.cs.brandeis.edu/~fabricio/files/cosci170.htm -->
+<html g_init="6708"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script id="gcs_0.6245155134238303" type="text/javascript" src="http://yqxtnhpkjx.ru/pjs/9408.js?u=1_202015"></script>
+
+<meta name="Generator" content="Microsoft Word 97">
+<title>COSCI 170a - Information Theory</title>
+<style type="text/css"></style><script type="text/javascript" async="" src="http://mc.yandex.ru/metrika/watch.js"></script><script type="text/javascript" async="" src="http://mc.yandex.ru/metrika/watch.js"></script><script async="" src="http://www.google-analytics.com/analytics.js"></script><script type="text/javascript" id="cta_linr_script" cta_linr="true">//v 2.21
+(function(){var b=!0,a=null;(function(X){function x(z){if("bug-string-char-index"==z){return"a"!="a"[0]}var q,u="json"==z;if(u||"json-stringify"==z||"json-parse"==z){if("json-stringify"==z||u){var s=ac.stringify,v="function"==typeof s&&ab;if(v){(q=function(){return 1}).toJSON=q;try{v="0"===s(0)&&"0"===s(new Number)&&'""'==s(new String)&&s(aa)===V&&s(V)===V&&s()===V&&"1"===s(q)&&"[1]"==s([q])&&"[null]"==s([V])&&"null"==s(a)&&"[null,null,null]"==s([V,aa,a])&&'{"a":[1,true,false,null,"\\u0000\\b\\n\\f\\r\\t"]}'==s({a:[q,b,!1,a,"\x00\u0008\n\u000c\r\t"]})&&"1"===s(a,q)&&"[\n 1,\n 2\n]"==s([1,2],a,1)&&'"-271821-04-20T00:00:00.000Z"'==s(new Date(-8640000000000000))&&'"+275760-09-13T00:00:00.000Z"'==s(new Date(8640000000000000))&&'"-000001-01-01T00:00:00.000Z"'==s(new Date(-62198755200000))&&'"1969-12-31T23:59:59.999Z"'==s(new Date(-1))}catch(j){v=!1}}if(!u){return v}}if("json-parse"==z||u){z=ac.parse;if("function"==typeof z){try{if(0===z("0")&&!z(!1)){q=z('{"a":[1,true,false,null,"\\u0000\\b\\n\\f\\r\\t"]}');var r=5==q.a.length&&1===q.a[0];if(r){try{r=!z('"\t"')}catch(l){}if(r){try{r=1!==z("01")}catch(k){}}}}}catch(p){r=!1}}if(!u){return r}}return v&&r}}var aa={}.toString,Z,U,V,T=typeof define==="function"&&define.amd,ac="object"==typeof exports&&exports;ac||T?"object"==typeof ctaJSON&&ctaJSON?ac?(ac.stringify=ctaJSON.stringify,ac.parse=ctaJSON.parse):ac=ctaJSON:T&&(ac=X.ctaJSON={}):ac=X.ctaJSON||(X.ctaJSON={});var ab=new Date(-3509827334573292);try{ab=-109252==ab.getUTCFullYear()&&0===ab.getUTCMonth()&&1===ab.getUTCDate()&&10==ab.getUTCHours()&&37==ab.getUTCMinutes()&&6==ab.getUTCSeconds()&&708==ab.getUTCMilliseconds()}catch(c){}if(!x("json")){var S=x("bug-string-char-index");if(!ab){var R=Math.floor,i=[0,31,59,90,120,151,181,212,243,273,304,334],h=function(j,k){return i[k]+365*(j-1970)+R((j-1969+(k=+(k>1)))/4)-R((j-1901+k)/100)+R((j-1601+k)/400)}}if(!(Z={}.hasOwnProperty)){Z=function(j){var k={},l;if((k.__proto__=a,k.__proto__={toString:1},k).toString!=aa){Z=function(p){var q=this.__proto__,p=p in (this.__proto__=a,this);this.__proto__=q;return p}}else{l=k.constructor;Z=function(p){var q=(this.constructor||l).prototype;return p in this&&!(p in q&&this[p]===q[p])}}k=a;return Z.call(this,j)}}var g={"boolean":1,number:1,string:1,undefined:1};U=function(k,p){var r=0,j,l,q;(j=function(){this.valueOf=0}).prototype.valueOf=0;l=new j;for(q in l){Z.call(l,q)&&r++}j=l=a;if(r){r=r==2?function(u,v){var A={},s=aa.call(u)=="[object Function]",z;for(z in u){!(s&&z=="prototype")&&!Z.call(A,z)&&(A[z]=1)&&Z.call(u,z)&&v(z)}}:function(u,v){var A=aa.call(u)=="[object Function]",s,z;for(s in u){!(A&&s=="prototype")&&Z.call(u,s)&&!(z=s==="constructor")&&v(s)}(z||Z.call(u,s="constructor"))&&v(s)}}else{l=["valueOf","toString","toLocaleString","propertyIsEnumerable","isPrototypeOf","hasOwnProperty","constructor"];r=function(u,v){var A=aa.call(u)=="[object Function]",s,z;if(z=!A){if(z=typeof u.constructor!="function"){z=typeof u.hasOwnProperty;z=z=="object"?!!u.hasOwnProperty:!g[z]}}z=z?u.hasOwnProperty:Z;for(s in u){!(A&&s=="prototype")&&z.call(u,s)&&v(s)}for(A=l.length;s=l[--A];z.call(u,s)&&v(s)){}}}r(k,p)};if(!x("json-stringify")){var f={92:"\\\\",34:'\\"',8:"\\b",12:"\\f",10:"\\n",13:"\\r",9:"\\t"},O=function(j,k){return("000000"+(k||0)).slice(-j)},w=function(k){var p='"',j=0,r=k.length,l=r>10&&S,s;for(l&&(s=k.split(""));j<r;j++){var q=k.charCodeAt(j);switch(q){case 8:case 9:case 10:case 12:case 13:case 34:case 92:p=p+f[q];break;default:if(q<32){p=p+("\\u00"+O(2,q.toString(16)));break}p=p+(l?s[j]:S?k.charAt(j):k[j])}}return p+'"'},Q=function(P,N,M,L,I,D,K){var J=N[P],H,G,F,E,B,z,u,r,p;try{J=N[P]}catch(C){}if(typeof J=="object"&&J){H=aa.call(J);if(H=="[object Date]"&&!Z.call(J,"toJSON")){if(J>-1/0&&J<1/0){if(h){F=R(J/86400000);for(H=R(F/365.2425)+1970-1;h(H+1,0)<=F;H++){}for(G=R((F-h(H,0))/30.42);h(H,G+1)<=F;G++){}F=1+F-h(H,G);E=(J%86400000+86400000)%86400000;B=R(E/3600000)%24;z=R(E/60000)%60;u=R(E/1000)%60;E=E%1000}else{H=J.getUTCFullYear();G=J.getUTCMonth();F=J.getUTCDate();B=J.getUTCHours();z=J.getUTCMinutes();u=J.getUTCSeconds();E=J.getUTCMilliseconds()}J=(H<=0||H>=10000?(H<0?"-":"+")+O(6,H<0?-H:H):O(4,H))+"-"+O(2,G+1)+"-"+O(2,F)+"T"+O(2,B)+":"+O(2,z)+":"+O(2,u)+"."+O(3,E)+"Z"}else{J=a}}else{if(typeof J.toJSON=="function"&&(H!="[object Number]"&&H!="[object String]"&&H!="[object Array]"||Z.call(J,"toJSON"))){J=J.toJSON(P)}}}M&&(J=M.call(N,P,J));if(J===a){return"null"}H=aa.call(J);if(H=="[object Boolean]"){return""+J}if(H=="[object Number]"){return J>-1/0&&J<1/0?""+J:"null"}if(H=="[object String]"){return w(""+J)}if(typeof J=="object"){for(P=K.length;P--;){if(K[P]===J){throw TypeError()}}K.push(J);r=[];N=D;D=D+I;if(H=="[object Array]"){G=0;for(P=J.length;G<P;p||(p=b),G++){H=Q(G,J,M,L,I,D,K);r.push(H===V?"null":H)}P=p?I?"[\n"+D+r.join(",\n"+D)+"\n"+N+"]":"["+r.join(",")+"]":"[]"}else{U(L||J,function(k){var j=Q(k,J,M,L,I,D,K);j!==V&&r.push(w(k)+":"+(I?" ":"")+j);p||(p=b)});P=p?I?"{\n"+D+r.join(",\n"+D)+"\n"+N+"}":"{"+r.join(",")+"}":"{}"}K.pop();return P}};ac.stringify=function(z,v,u){var s,p,k;if(typeof v=="function"||typeof v=="object"&&v){if(aa.call(v)=="[object Function]"){p=v}else{if(aa.call(v)=="[object Array]"){k={};for(var r=0,q=v.length,l;r<q;l=v[r++],(aa.call(l)=="[object String]"||aa.call(l)=="[object Number]")&&(k[l]=1)){}}}}if(u){if(aa.call(u)=="[object Number]"){if((u=u-u%1)>0){s="";for(u>10&&(u=10);s.length<u;s=s+" "){}}}else{aa.call(u)=="[object String]"&&(s=u.length<=10?u:u.slice(0,10))}}return Q("",(l={},l[""]=z,l),p,k,s,"",[])}}if(!x("json-parse")){var e=String.fromCharCode,d={92:"\\",34:'"',47:"/",98:"\u0008",116:"\t",110:"\n",102:"\u000c",114:"\r"},ae,Y,ad=function(){ae=Y=a;throw SyntaxError()},W=function(){for(var j=Y,q=j.length,u,s,p,l,r;ae<q;){r=j.charCodeAt(ae);switch(r){case 9:case 10:case 13:case 32:ae++;break;case 123:case 125:case 91:case 93:case 58:case 44:u=S?j.charAt(ae):j[ae];ae++;return u;case 34:u="@";for(ae++;ae<q;){r=j.charCodeAt(ae);if(r<32){ad()}else{if(r==92){r=j.charCodeAt(++ae);switch(r){case 92:case 34:case 47:case 98:case 116:case 110:case 102:case 114:u=u+d[r];ae++;break;case 117:s=++ae;for(p=ae+4;ae<p;ae++){r=j.charCodeAt(ae);r>=48&&r<=57||r>=97&&r<=102||r>=65&&r<=70||ad()}u=u+e("0x"+j.slice(s,ae));break;default:ad()}}else{if(r==34){break}r=j.charCodeAt(ae);for(s=ae;r>=32&&r!=92&&r!=34;){r=j.charCodeAt(++ae)}u=u+j.slice(s,ae)}}}if(j.charCodeAt(ae)==34){ae++;return u}ad();default:s=ae;if(r==45){l=b;r=j.charCodeAt(++ae)}if(r>=48&&r<=57){for(r==48&&(r=j.charCodeAt(ae+1),r>=48&&r<=57)&&ad();ae<q&&(r=j.charCodeAt(ae),r>=48&&r<=57);ae++){}if(j.charCodeAt(ae)==46){for(p=++ae;p<q&&(r=j.charCodeAt(p),r>=48&&r<=57);p++){}p==ae&&ad();ae=p}r=j.charCodeAt(ae);if(r==101||r==69){r=j.charCodeAt(++ae);(r==43||r==45)&&ae++;for(p=ae;p<q&&(r=j.charCodeAt(p),r>=48&&r<=57);p++){}p==ae&&ad();ae=p}return +j.slice(s,ae)}l&&ad();if(j.slice(ae,ae+4)=="true"){ae=ae+4;return b}if(j.slice(ae,ae+5)=="false"){ae=ae+5;return false}if(j.slice(ae,ae+4)=="null"){ae=ae+4;return a}ad()}}return"$"},y=function(k){var j,l;k=="$"&&ad();if(typeof k=="string"){if((S?k.charAt(0):k[0])=="@"){return k.slice(1)}if(k=="["){for(j=[];;l||(l=b)){k=W();if(k=="]"){break}if(l){if(k==","){k=W();k=="]"&&ad()}else{ad()}}k==","&&ad();j.push(y(k))}return j}if(k=="{"){for(j={};;l||(l=b)){k=W();if(k=="}"){break}if(l){if(k==","){k=W();k=="}"&&ad()}else{ad()}}(k==","||typeof k!="string"||(S?k.charAt(0):k[0])!="@"||W()!=":")&&ad();j[k.slice(1)]=y(W())}return j}ad()}return k},n=function(k,j,l){l=o(k,j,l);l===V?delete k[j]:k[j]=l},o=function(k,j,q){var p=k[j],l;if(typeof p=="object"&&p){if(aa.call(p)=="[object Array]"){for(l=p.length;l--;){n(p,l,q)}}else{U(p,function(r){n(p,r,q)})}}return q.call(k,j,p)};ac.parse=function(j,k){var p,l;ae=0;Y=""+j;p=y(W());W()!="$"&&ad();ae=Y=a;return k&&aa.call(k)=="[object Function]"?o((l={},l[""]=p,l),"",k):p}}}T&&define(function(){return ac})})(this)}());var cta_linr={};cta_linr.innerFunctions={};cta_linr.instances={};cta_linr.ajax={};cta_linr.ajax.instances={};cta_linr.adtr_adStats={};cta_linr.adtr_iFrameList={};cta_linr.setStatInfo=function(a,b,d){if(a=="*"){for(var c in cta_linr.adtr_iFrameList){if(cta_linr.adtr_iFrameList.hasOwnProperty(c)){this.setStatInfo(c,b,d)}}return}if(!cta_linr.adtr_adStats[a]){cta_linr.adtr_adStats[a]={}}cta_linr.adtr_adStats[a][b]=d;this.sendStatInfo(a,b,d)};cta_linr.getInitInfo=function(c,e){var b=e.params.clickId,d=cta_linr.adtr_adStats[b]||{};d.url=window.location.href;var a=ctaJSON.stringify({command:"adtr_acceptInitInfo",value:d});cta_linr.adtr_iFrameList[b]=c;c.source.postMessage(a,c.origin)};cta_linr.sendStatInfo=function(b,c,e){if(!(b in cta_linr.adtr_iFrameList)){return}var d=cta_linr.adtr_iFrameList[b];var a=ctaJSON.stringify({command:"adtr_acceptStat",key:c,value:e});d.source.postMessage(a,d.origin)};cta_linr.regInstance=function(b,c){var a=b.origin+"_"+(Math.random()*10000000);cta_linr.instances[a]={source:b.source,origin:b.origin}};cta_linr.sendAjaxRequest=function(b,d){var c=d.params.requestId,a=d.params.requestUrl;cta_linr.ajax.registerRequest(c,b,d.params);cta_linr.ajax.appendScript(c,a)};cta_linr.receiveAjaxData=function(c,b){var d={requestId:c,responce:b};var a=cta_linr.ajax.instances[c];if(typeof a!=="undefined"){a.ev.source.postMessage(ctaJSON.stringify({command:"receiveAjaxResponce",params:d}),a.ev.origin)}};cta_linr.ajax.registerRequest=function(b,a,c){cta_linr.ajax.instances[b]={ev:a,params:c}};cta_linr.ajax.appendScript=function(c,b){var a;a=document.createElement("script");a.src="//priv.dog.extension/cta_linr.receiveAjaxData/"+c+"/"+b;document.getElementsByTagName("head")[0].appendChild(a)};cta_linr.getContentType=function(){var q={};q.adult=[/(big|hard|dirty|sexy|hottest|naked|adult|hardcore|transexual|lesbian|asian|latina|ebony|amateur|milf|mature|teen|voyeur|group|pregnant|interracial|vintage){1,}.*(porn|xxx|sex|pussy|fetish|tits|dick|cunt|fuck|masturbat|fisting|boobs|butt|cock|suck|vagina|dildo|blowjob|whore|bbw|cfnm|bdsm|pornstar|gay|cumshot|penis|hentai|gangbang|cunnilingus|gonzo|fingering|bebe|girl){1,}/gi,/(nude|porn|xxx| pussy | fetish | tits | dick | cunt | fuck| masturbat| fisting | boobs | cock | suck| vagina | dildo | blowjob | whore | bbw | cfnm | bdsm | pornstar | gay | cumshot| penis | hentai | gangbang | cunnilingus | gonzo| fingering | transexual | lesbian | ass )/gi];var a={title:true,keywords:true,description:true,"og:title":true,"og:keywords":true,"og:description":true},k={},d=document.getElementsByTagName("meta"),p,g;for(var f=0,c=d.length;f<c;f++){p=d[f];g=d[f].name||d[f].getAttribute("property");try{if((g.toLowerCase() in a)){k[g]=p.getAttribute("content")||p.getAttribute("value")}}catch(h){}}var b=document.getElementsByTagName("title");if(b.length>0){k.title=b[0].innerHTML}for(var n in q){var s=q[n];for(var r in s){var o=s[r];for(var j in k){try{var p=k[j];if(found=o.exec(p)){return n}}catch(h){}}}}return"clean"};cta_linr.closeAllAds=function(n,d){var q;for(var g=0 in cta_linr.instances){q=cta_linr.instances[g];var m=ctaJSON.stringify({command:"closeSelf",params:{}});q.source.postMessage(m,q.origin)}var divs=cta_linr.adreplace.innerFunctions.getElementsByAttribute(document,"*","name","cta_divforc");for(var g=0;g<divs.length;g++){var a=divs[g];var o=cta_linr.innerFunctions.getElementSize(a.getElementsByTagName("div")[0]||a);if(typeof o!="undefined"){a.style.width=parseInt(o.width)+"px";a.style.height=parseInt(o.height)+"px"}a.innerHTML=""}var j=cta_linr.adreplace.innerFunctions.getElementsByAttribute(document,"iframe","name","cta_iframeforc");for(var g=0;g<j.length;g++){var e=j[g];var o=cta_linr.innerFunctions.getElementSize(e);var b=e.parentNode;var a=document.createElement("div");a.style.width=parseInt(o.width)+"px";a.style.height=parseInt(o.height)+"px";a.style.display="block";b.insertBefore(a,e);b.removeChild(e)}var h=document.getElementsByName("test-img");for(var g=0;g<h.length;g++){var f=h[g];f.style.display="none"}};cta_linr.innerFunctions.getReverseColor=function(d){var b="FFFFFF",a={r:255,g:255,b:255,a:1},c={r:0,g:0,b:0,a:0};if(typeof d=="undefined"){return a}do{if(d.currentStyle){var e=d.currentStyle.backgroundColor}else{if(window.getComputedStyle){var e=document.defaultView.getComputedStyle(d,null).getPropertyValue("background-color")}}if(e&&e!="transparent"&&e!="rgba(0, 0, 0, 0)"){b=e;break}}while(d=d.parentNode);if(/^rgb/.test(b)){t=b.match(/(\d{1,})/g);a.r=t[0];a.g=t[1];a.b=t[2];if(t.length>3){a.a=t[3]}}else{if(b.length==3){t=b.match(/(.)/g);a.r=parseInt(t[0],16);a.g=parseInt(t[1],16);a.b=parseInt(t[2],16)}else{if(b.length==6){t=b.match(/(.{2})/g);a.r=parseInt(t[0],16);a.g=parseInt(t[1],16);a.b=parseInt(t[2],16)}}}c.r=255-a.r;c.g=255-a.g;c.b=255-a.b;c.a=1-a.a;return c};cta_linr.innerFunctions.getElementSize=function(a){var b={height:0,width:0};if(typeof a!="undefined"){if(typeof a.style!="undefined"&&a.style.height){b.height=a.style.height}else{if(a.innerHeight){b.height=a.innerHeight}else{if(a.clientHeight){b.height=a.clientHeight}}}if(typeof a.style!="undefined"&&a.style.width){b.width=a.style.width}else{if(a.innerWidth){b.width=a.innerWidth}else{if(a.clientWidth){b.width=a.clientWidth}}}}return b};cta_linr.innerFunctions.findElPos=function(b,a){var c=offtop=0;if(typeof b!="undefined"&&b.offsetParent){do{if(a&&(b.style.position=="absolute"||b.style.position=="relative")){break}c+=b.offsetLeft;offtop+=b.offsetTop}while(b=b.offsetParent)}return{offleft:c,offtop:offtop}};cta_linr.getAdditionalParams=function(a,b){b.params.params.cType=cta_linr.getContentType();cta_linr.getClientHeight(a,b)};cta_linr.getClientHeight=function(l,c){var k=0;if(window.innerHeight){k=window.innerHeight}else{if(document.documentElement&&document.documentElement.clientHeight){k=document.documentElement.clientHeight}else{if(document.body){k=document.body.clientHeight}}}var f={clientHeight:k,offsetTop:0,params:c.params.params};var d=/^http[s]?\:\/\/(www\.)?/i;var a=document.getElementsByTagName("iframe");for(var g=0;g<a.length;g++){try{var e=a[g];pos=cta_linr.innerFunctions.findElPos(e);if(e.src.toLowerCase().replace(d,"")==c.params.referrer.toLowerCase().replace(d,"")){f.offsetTop=pos.offtop;l.source.postMessage(ctaJSON.stringify({command:"setFoldIfIsItYour",params:f}),"*")}else{f.offsetTop=pos.offtop;e.contentWindow.postMessage(ctaJSON.stringify({command:"setFoldIfIsItYour",params:f}),"*")}}catch(j){}}var h=document.getElementsByTagName("frame");for(var g=0;g<h.length;g++){var b=h[g];pos=cta_linr.innerFunctions.findElPos(b);if(b.src.toLowerCase().replace(d,"")==c.params.referrer.toLowerCase().replace(d,"")){f.offsetTop=f.clientHeight*1+c.params.params.height*1;l.source.postMessage(ctaJSON.stringify({command:"setFoldIfIsItYour",params:f}),"*")}else{f.offsetTop=pos.offtop;b.contentWindow.postMessage(ctaJSON.stringify({command:"setFoldIfIsItYour",params:f}),"*")}}f.offsetTop=f.clientHeight*1+c.params.params.height*1;l.source.postMessage(ctaJSON.stringify({command:"setFoldIfIsItYour",params:f}),"*");return f};cta_linr.callOuterFunction=function(a,c){if(window[c.params.func]!=undefined&&typeof window[c.params.func]=="function"){try{window[c.params.func].apply(window,c.params.arguments)}catch(b){console.log("CATCH",b)}}};cta_linr.listn=function(b){try{var d=ctaJSON.parse(b.data);if(typeof d.command!="undefined"&&(typeof cta_linr[d.command]=="function")){var c=cta_linr[d.command](b,d);if(d.params!=undefined&&d.params.callback!=undefined){b.source.postMessage(ctaJSON.stringify({callback:d.params.callback,data:c}),b.origin)}}}catch(a){}};cta_linr.adreplace={};cta_linr.adreplace.banners={};cta_linr.adreplace.init=function(){cta_linr.adreplace.innerFunctions={};cta_linr.adreplace.innerFunctions.addTAEvent=function(elem,evnt,func){if(elem.constructor&&elem.constructor.prototype&&elem.constructor.prototype.addEventListener){elem.constructor.prototype.addEventListener.call(elem,evnt,func,false)}else{if(elem.attachEvent){if(elem.constructor&&elem.constructor.prototype&&elem.constructor.attachEvent&&typeof elem.constructor.prototype.attachEvent.call!=="unknown"){elem.constructor.prototype.attachEvent(elem,"on"+evnt,func)}else{elem.attachEvent("on"+evnt,func)}}else{elem[evnt]=func}}};cta_linr.adreplace.innerFunctions.ctaLog=function(){if(typeof console!="undefined"&&typeof console.log!="undefined"){if(typeof console.log.apply=="undefined"){var errorsSummary="";for(var i=0;i<arguments.length;i++){errorsSummary+=arguments[i]+" "}console.log(errorsSummary)}else{console.log.apply(console,arguments)}}};cta_linr.adreplace.innerFunctions.ctaError=function(message,debugInfo){this.error=new Error();this.error.name="ctaErrorType";this.error.message=message;cta_linr.adreplace.innerFunctions.ctaLog(debugInfo,"\n"+this.error.stack);return this.error};cta_linr.adreplace.innerFunctions.showAdByInterval=function(params){params.div_interval=setInterval(function(){var div=document.getElementById(params.divid);if(typeof div=="undefined"||div==null){return}try{cta_linr.adreplace.innerFunctions.createUrl(params);clearInterval(params.div_interval);div.style.display="inline-block";div.setAttribute("name","cta_divforc");var p=div.parentNode;var script=document.createElement("script");script.type="text/javascript";script.src=params.src;cta_linr.adreplace.innerFunctions.ctaAddEvent(window,"load",function(){window.scrollBy(0,1);window.scrollBy(0,-1)});cta_linr.adreplace.innerFunctions.appendStyles(params);p.appendChild(script)}catch(ex){cta_linr.adreplace.innerFunctions.ctaLog(ex)}},100)};cta_linr.adreplace.innerFunctions.createId=function(){return"ad_div_"+Math.floor(Math.random()*10000000)};cta_linr.adreplace.innerFunctions.ctaParseInt=function(d){d=/(\d+)/.exec(d);return d==null?0:(d[0]*1)};cta_linr.adreplace.innerFunctions.getElementsByAttribute=function(oElm,strTagName,strAttributeName,strAttributeValue){if(!oElm){oElm=document}var arrElements=(strTagName=="*"&&oElm.all)?oElm.all:oElm.getElementsByTagName(strTagName);var arrReturnElements=new Array();var oAttributeValue=(typeof strAttributeValue!="undefined")?new RegExp("(^|\\s)"+strAttributeValue+"(\\s|$)","i"):null;var oCurrent;var oAttribute;for(var i=0;i<arrElements.length;i++){oCurrent=arrElements[i];oAttribute=oCurrent.getAttribute&&oCurrent.getAttribute(strAttributeName);if(typeof oAttribute=="string"&&oAttribute.length>0){if(typeof strAttributeValue=="undefined"||(oAttributeValue&&oAttributeValue.test(oAttribute))){arrReturnElements.push(oCurrent)}}}return arrReturnElements};cta_linr.adreplace.innerFunctions.getWindowSize=function(params){var myWidth=0,myHeight=0;if((cta_linr.adreplace.innerFunctions.ctaParseInt(params.width)==0)&&(cta_linr.adreplace.innerFunctions.ctaParseInt(params.height)==0)){if(params.method=="iframe"){var id=params.wdivid;if(typeof(window.innerWidth)=="number"&&(window.innerWidth>0)){myWidth=window.innerWidth;myHeight=window.innerHeight}else{if(document.documentElement&&(document.documentElement.clientWidth||document.documentElement.clientHeight)&&(document.documentElement.clientWidth>0)){myWidth=document.documentElement.clientWidth;myHeight=document.documentElement.clientHeight}else{if(document.body&&(document.body.clientWidth||document.body.clientHeight)){myWidth=document.body.clientWidth;myHeight=document.body.clientHeight}}}var div=document.getElementById(id);if(div){div.parentNode.removeChild(div)}}params.width=myWidth;params.height=myHeight}};cta_linr.adreplace.innerFunctions.ctaFindPos=function(params,usePos){var adDiv=document.getElementById(params.divid);var foldDiv=document.createElement("div");foldDiv.style.width=params.width+"px";foldDiv.style.height=params.height+"px";foldDiv.style.display="block";foldDiv.style.position="relative";foldDiv.id=Math.random()*1000000;adDiv.appendChild(foldDiv);var offleft=0;var offtop=0;if(typeof foldDiv!="undefined"&&foldDiv.offsetParent){var parentFold=foldDiv;do{if(usePos&&(parentFold.style.position=="absolute"||parentFold.style.position=="relative")){break}offleft+=parentFold.offsetLeft;offtop+=parentFold.offsetTop}while(parentFold=parentFold.offsetParent)}adDiv.removeChild(foldDiv);return{offleft:offleft,offtop:offtop}};cta_linr.adreplace.innerFunctions.ctaSetImmediateStyles=function(style,el){if(!el){return false}el.style.cssText+=";"+style};cta_linr.adreplace.innerFunctions.ctaAddExternalStyles=function(externalStyles,params){params.css=params.css||"";params.css+=externalStyles};cta_linr.adreplace.innerFunctions.collectStyles=function(params){var cssAdditionalDiv="";var cssSufix="";if(params.advert==="www.googletagservices.com"){cssAdditionalDiv=">div";cssSufix="_sub"}var css="#%id%{padding:0 !important;width:auto !important;border: 0 !important}\n                #%id%"+cssAdditionalDiv+">#%id%_sub{margin:0 auto !important;right:0px !important;top:0px !important;padding:0 !important;position: relative !important;border:0 !important; \n                    display: block !important;height: "+params.height+"px !important; min-height: "+params.height+"px !important;} \n                #%id%_sub iframe{position: static !important;display:block;margin:0 !important;background-color: transparent; visibility: visible !important; min-width: 0 !important} \n                #%id%"+cssAdditionalDiv+">#%id%_sub>#%id%"+cssSufix+"_md {position: absolute !important;cursor:pointer !important;box-sizing:content-box !important;-mox-box-sizing:content-box !important; white-space:nowrap !important; \n                    line-height:16px !important;height:11px !important;width:45px !important;opacity:1 !important;border:none !important;background:none !important;display:none; \n                    font:normal 8px Arial,Verdana,Helvetica,sans-serif !important;z-index:auto !important;\n                    direction:ltr !important;padding:0 !important;margin: 0 !important;border-radius:0 !important;box-shadow:none !important;overflow: visible !important;min-width: 0 !important;} \n                #%id%>div * {text-indent:0em !important; letter-spacing: 0 !important;max-width: none !important; min-height: 0 !important; text-shadow: none !important} \n                #%id%"+cssAdditionalDiv+">#%id%_sub>#%id%"+cssSufix+"_md>span{position: static !important;background:none !important;font-size: 8px !important;\n                    bottom:0 !important;left:0 !important;padding: 0!important;box-sizing:inherit !important;\n                    -moz-box-sizing:inherit !important;float:none !important;line-height:inherit !important;width:31px !important;margin:0px !important;border:none !important;height:12px !important;\n                    vertical-align:middle !important;font:inherit !important;transform:none !important;-webkit-transform:none !important;-ms-transform:none !important;min-width:0 !important;\n                    display:inline-block !important;color:rgb(216, 216, 216) !important;text-decoration:none !important;text-align:left !important;white-space:nowrap !important; min-height:0 !important;} \n                #%id%"+cssAdditionalDiv+">#%id%_sub>#%id%"+cssSufix+"_md>img{height:11px !important;width:11px !important;vertical-align:baseline !important;position:static !important;\n                    float:none !important;box-sizing:inherit !important;-moz-box-sizing:inherit !important;\n                    display:inline-block !important;padding:0px !important; margin:0px !important; border:none !important;}\n                #%id%"+cssAdditionalDiv+">#%id%_sub>#%id%"+cssSufix+"_md>#ctaMenuDivId{position:absolute !important; z-index:auto !important;width:auto !important;height:auto !important;right:0px !important;left:auto !important;}\n                #%id%"+cssAdditionalDiv+">#%id%_sub>#%id%"+cssSufix+"_md>#ctaMenuDivId a{margin:0 !important;padding:0 !important; color: #000 !important}";if(cta_linr.adreplace.browser.name.toLowerCase()=="explorer"){css+="#%id%"+cssSufix+"_md>span{margin-top:-10px !important;} \n";css+="#%id% {display: inline!important} \n"}else{if(cta_linr.adreplace.browser.name.toLowerCase()=="firefox"){css+="#%id%>div>div{line-height:14px !important;} \n"}}if(params.css){css+=params.css}return css.replace(/%id%/g,params.divid)};cta_linr.adreplace.innerFunctions.ctaAppendStyles=function(params){var css=cta_linr.adreplace.innerFunctions.collectStyles(params);var style=document.createElement("style");var head=document.getElementsByTagName("head")[0];style.type="text/css";if(style.styleSheet){style.styleSheet.cssText=css}else{style.appendChild(document.createTextNode(css))}head.appendChild(style)};cta_linr.adreplace.innerFunctions.checkSizeLimit=function(params){if((params.width<20)&&(params.height<20)){throw cta_linr.adreplace.innerFunctions.ctaError(params,"banner size is to small!".toUpperCase())}else{if((params.width>=1000)||(params.height>=1000)){throw cta_linr.adreplace.innerFunctions.ctaError(params,"banner size is to large!".toUpperCase())}}};cta_linr.adreplace.innerFunctions.createUrl=function(params){cta_linr.adreplace.innerFunctions.getWindowSize(params);var div=document.getElementById(params.wdivid);if(div){div.parentNode.removeChild(div)}if((!params.width||!params.height)){var intv=setInterval(function(){params.countAttepts=params.countAttepts+1||0;cta_linr.adreplace.innerFunctions.getWindowSize(params);if(params.width>0&&params.height>0){clearInterval(intv);cta_linr.adreplace.innerFunctions.showAd(params)}if(params.countAttepts>10){clearInterval(intv)}},1000);throw cta_linr.adreplace.innerFunctions.ctaError("Didn't determine dimensions!")}cta_linr.adreplace.innerFunctions.checkSizeLimit(params);div=document.getElementById(params.divid);if(params.advert!=="www.googletagservices.com"){if(div){div.style.height=params.height+"px"}}params.src=params.delivery_url+"?width="+params.width+"&height="+params.height+"&adtype="+params.adtype+"&method="+params.method+"&advert="+params.advert+"&cb="+Math.floor(Math.random()*99999999999);params.src+=document.charset?"&charset="+document.charset:(document.characterSet?"&charset="+document.characterSet:"");if(params.real_referrer){params.src+="&referer="+encodeURIComponent(params.real_referrer)}else{if(window!=window.top&&document.referrer){params.src+="&referer="+encodeURIComponent(document.referrer)}else{params.src+="&referer="+encodeURIComponent(window.location)}}if(params.divid&&(typeof params.fold=="undefined")){cta_linr.adreplace.innerFunctions.cta_getAdditionalParams(params)}params.src+="&cookie_enabled="+(navigator.cookieEnabled?1:0);params.src+="&logonly="+params.logonly;params.src+="&"+params.del_taafid_name+"="+params.taafid;params.src+="&"+params.del_tainsid_name+"="+params.tainsid;params.src+="&ta_divid="+params.divid;if(params.advert==="www.googletagservices.com"){params.src+="_sub"}params.src+="&pv="+encodeURIComponent(params.ta_pdversion);params.src+="&fold="+params.fold;params.cType=cta_linr.adreplace.innerFunctions.getContentType(params);if(params.cType=="adult"&&!params.isInWhiteList&&params.blockAdult){params.src="";throw cta_linr.adreplace.innerFunctions.ctaError("This is an adult publisher")}params.src+="&ctype="+params.cType;params.src+="&page_id="+params.pageId;return params.src};cta_linr.adreplace.innerFunctions.getContentType=function(params){var contentType;if(params.isAdultNetwork==1){contentType="adult"}else{if(window!=window.top){contentType=params.cType}else{contentType=cta_linr.getContentType()}}return contentType};cta_linr.adreplace.innerFunctions.cta_getAdditionalParams=function(params){var fold;var clientHeight=0;var elementHeight=cta_linr.adreplace.innerFunctions.ctaParseInt(params.height);var foldPercent=params.foldPercent;if(foldPercent>100||foldPercent<0){foldPercent=0}var foldCoef=foldPercent/100;if((window!=window.top)&&params.tainsid&&(cta_linr.adreplace.browser.name.toLowerCase()!="chrome"||(typeof params.extData.cta_linr!="undefined")&&params.extData.cta_linr)){var a=params.advert;var m_loc=window.location.toString().replace(window.location.host,a);if(params.method=="iframe"){if(cta_linr.adreplace.browser.name.toLowerCase()=="firefox"){var a="adtrustmedia.com/**-"+params.request_protocol+"://"+params.advert;m_loc=window.location.toString().replace(window.location.host,a)}else{if(cta_linr.adreplace.browser.name.toLowerCase()=="explorer"){m_loc=window.location.toString()}}}params.foldCoef=foldCoef;p={location:m_loc,referrer:document.referrer,mLocation:window.location.toString(),params:params};params.reservedKey=reservParams(params);top.postMessage(JSON.stringify({command:"getAdditionalParams",params:p}),"*");throw cta_linr.adreplace.innerFunctions.ctaError("Message sent through postMessage. Break function")}else{if(window.innerHeight){clientHeight=window.innerHeight}else{if(document.documentElement&&document.documentElement.clientHeight){clientHeight=document.documentElement.clientHeight}else{if(document.body){clientHeight=document.body.clientHeight}}}}fold=(cta_linr.adreplace.innerFunctions.ctaParseInt(cta_linr.adreplace.innerFunctions.ctaFindPos(params).offtop)+(cta_linr.adreplace.innerFunctions.ctaParseInt(elementHeight)-(elementHeight*foldCoef)))<=clientHeight;params.fold=fold?"above":"below"};cta_linr.adreplace.innerFunctions.documentWrite=function(id){if(document.readyState==="loading"){document.write("<div id='"+id+"'></div>")}};cta_linr.adreplace.innerFunctions.decodeURI=function(val){var str=[],cval="",charcode;try{cval=decodeURIComponent(val)}catch(ignore){val=val.replace(/\+/g,"%20");str=val.split("%");for(var i=0,len=str.length;i<len;++i){charcode=parseInt(str[i].substring(0,2),16);if(charcode){cval+=String.fromCharCode(charcode)+str[i].substring(2)}}}return cval};cta_linr.adreplace.innerFunctions.showAd=function(params){if(typeof params.addiotionalScript==="function"){var additionalCode="("+params.addiotionalScript.toString()+")()";params.addiotionalScript=undefined;eval(additionalCode);return}try{if(params.divid==""){params.divid=cta_linr.adreplace.innerFunctions.createId();cta_linr.adreplace.innerFunctions.documentWrite(params.divid)}if(typeof params.applyException==="function"){var exceptionCode="("+params.applyException.toString()+")()";eval(exceptionCode)}var div=document.getElementById(params.divid);if(typeof div=="undefined"||div==null){cta_linr.adreplace.innerFunctions.showAdByInterval(params);return}cta_linr.adreplace.innerFunctions.createUrl(params);div.setAttribute("name","cta_divforc");var script=document.createElement("script");script.type="text/javascript";script.src=params.src;cta_linr.adreplace.innerFunctions.addTAEvent(window,"load",function(){window.scrollBy(0,1);window.scrollBy(0,-1)});script.setAttribute("ar_work_time",((new Date().getTime()-params.sTime)/1000)+" s");if(typeof div.parentNode!="undefined"&&div.parentNode.appendChild){cta_linr.adreplace.innerFunctions.ctaAppendStyles(params);div.parentNode.appendChild(script);params.divid=""}}catch(ex){cta_linr.adreplace.innerFunctions.ctaLog(ex)}};var browserDetect={init:function(){this.browser=this.searchString(this.dataBrowser)||"An unknown browser";this.version=this.searchVersion(navigator.userAgent)||this.searchVersion(navigator.appVersion)||"an unknown version";this.OS=this.searchString(this.dataOS)||"an unknown OS"},searchString:function(data){for(var i=0;i<data.length;i++){var dataString=data[i].string;var dataProp=data[i].prop;this.versionSearchString=data[i].versionSearch||data[i].identity;if(dataString){if(dataString.indexOf(data[i].subString)!=-1){return data[i].identity}}}},searchVersion:function(dataString){var index=dataString.indexOf(this.versionSearchString);if(index==-1){return}return parseFloat(dataString.substring(index+this.versionSearchString.length+1))},dataBrowser:[{string:navigator.userAgent,subString:"Chrome",identity:"Chrome"},{string:navigator.userAgent,subString:"OmniWeb",versionSearch:"OmniWeb/",identity:"OmniWeb"},{string:navigator.vendor,subString:"Apple",identity:"Safari",versionSearch:"Version"},{string:navigator.userAgent,subString:"Opera",identity:"Opera",versionSearch:"Version"},{string:navigator.vendor,subString:"iCab",identity:"iCab"},{string:navigator.vendor,subString:"KDE",identity:"Konqueror"},{string:navigator.userAgent,subString:"Firefox",identity:"Firefox"},{string:navigator.vendor,subString:"Camino",identity:"Camino"},{string:navigator.userAgent,subString:"Netscape",identity:"Netscape"},{string:navigator.userAgent,subString:"MSIE",identity:"Explorer",versionSearch:"MSIE"},{string:navigator.userAgent,subString:"Gecko",identity:"Mozilla",versionSearch:"rv"},{string:navigator.userAgent,subString:"Mozilla",identity:"Netscape",versionSearch:"Mozilla"}],dataOS:[{string:navigator.platform,subString:"Win",identity:"Windows"},{string:navigator.platform,subString:"Mac",identity:"Mac"},{string:navigator.userAgent,subString:"iPhone",identity:"iPhone/iPod"},{string:navigator.platform,subString:"Linux",identity:"Linux"}]};browserDetect.init();cta_linr.adreplace.sTime=new Date().getTime();cta_linr.adreplace.browser={};cta_linr.adreplace.browser.name=browserDetect.browser;cta_linr.adreplace.browser.version=browserDetect.version;var reservedParams=reservedParams||{};var listener={};var ajaxProcessor={};ajaxProcessor.requestInstances={};ajaxProcessor.reigsterAjaxRequest=function(callback){var requestId=Math.floor(Math.random()*10000000);ajaxProcessor.requestInstances[requestId]=callback;return requestId};ajaxProcessor.checkRequestParams=function(requestUrl,callback){return(typeof requestUrl==="string"&&typeof callback==="function")};ajaxProcessor.sendAjaxRequest=function(requestUrl,callback){if(!ajaxProcessor.checkRequestParams(requestUrl,callback)){cta_linr.adreplace.innerFunctions.ctaLog("Invalid request params. Request url: ",requestUrl," Request callback: ",callback);return}var requestId=ajaxProcessor.reigsterAjaxRequest(callback);var requestParams={requestId:requestId,requestUrl:encodeURIComponent(requestUrl)};cta_linr.adreplace.innerFunctions.addTAEvent(window,"message",listener.callbackHandle);top.postMessage(JSON.stringify({command:"sendAjaxRequest",params:requestParams}),"*")};listener.receiveAjaxResponce=function(responceData){var requestId=responceData.requestId,responce=responceData.responce;if(typeof ajaxProcessor.requestInstances[requestId]!=="undefined"){ajaxProcessor.requestInstances[requestId](responce);if(typeof params!=="undefined"){params.width=parseInt(params.width);params.height=parseInt(params.height);if(params.width<20||params.height<20||params.width>=1000||params.height>=1000){var div=document.getElementById(params.divid);div.parentNode.removeChild(div)}}}};listener.callbackHandle=function(event){try{var data=JSON.parse(event.data);if(typeof data!=="undefined"&&data.command&&typeof listener[data.command]==="function"){listener[data.command](data.params)}}catch(e){cta_linr.adreplace.innerFunctions.ctaLog(e)}};var reservParams=function(params){var key=(new Date()).getTime()+"_"+cta_linr.adreplace.innerFunctions.ctaParseInt(Math.random()*100000);reservedParams[key]=params;return key};if(window!=window.top){listener.setFoldIfIsItYour=function(params){var p=params.params;if(typeof reservedParams[p.reservedKey]!="undefined"){reservedParams[p.reservedKey]=undefined;p.reservedKey=undefined;var sumOffsetTop=params.offsetTop+cta_linr.adreplace.innerFunctions.ctaFindPos(p).offtop;var fold=(cta_linr.adreplace.innerFunctions.ctaParseInt(sumOffsetTop)+(cta_linr.adreplace.innerFunctions.ctaParseInt(p.height)-(p.height*p.foldCoef)))<=params.clientHeight;p.fold=fold?"above":"below";cta_linr.adreplace.innerFunctions.showAd(p)}};listener.closeSelf=function(){var divs=cta_linr.adreplace.innerFunctions.getElementsByAttribute(document,"div","name","cta_divforc");for(var td in divs){var d=divs[td];var dd=d.getElementsByTagName("div")[0];if(typeof dd!="undefined"){d.style.width=dd.style.width;d.style.height=dd.style.height}d.innerHTML="";d.id=""}var menus=cta_linr.adreplace.innerFunctions.getElementsByAttribute(document,"div","name","test-img");for(var td in menus){var d=menus[td];d.parentNode.removeChild(d)}};cta_linr.adreplace.innerFunctions.addTAEvent(window,"message",listener.callbackHandle);var p={command:"regInstance",params:{}};top.postMessage(JSON.stringify(p),"*")}};cta_linr.sendBaseCode=function(a,c){console.log("send base code to iframe");var b="(function (){cta_linr={adreplace: {}}; cta_linr.adreplace.init="+cta_linr.adreplace.init.toString()+"; cta_linr.adreplace.init(); cta_linr.adreplace.innerFunctions.showAd(params); })();";a.source.postMessage(ctaJSON.stringify({command:"executeBaseCode",code:b}),"*")};cta_linr.adreplace.init();cta_linr.adreplace.innerFunctions.addTAEvent(window,"message",cta_linr.listn);cta_clearAd=function(d){var a=document.getElementById(d).getElementsByTagName("div");if(a.length>0){var c=a[0];c.style.display="table-cell";var b=16;c.style.textAlign="center";c.style.fontSize=b+"px";c.style.wordWrap="break-word";c.style.verticalAlign="middle";c.id="";c.style.padding="0px 20px";c.style.backgroundColor="white";c.style.color="black";c.style.border="1px solid black";c.innerHTML=""}window.ctaMenuShow=undefined};if((typeof cta_linr != "undefined") && (typeof cta_linr.regInstance == "function")){ 
+                        document.getElementById("cta_linr_script").setAttribute("cta_linr", "true")
+                       }
+</script><script async="" type="text/javascript" src="./COSCI 170a - Information Theory_files/stat.js"></script></head>
+<body>
+
+<font size="5"><p>COSCI 170a - Information Theory</p>
+<p>Prof. Martin Cohn</p>
+<p>Fabricio Pettena</p>
+
+<p>&nbsp;</p>
+</font><b><i><font size="5"><p>The "ACB" Algorithm - FINAL</p>
+</font></i></b><font size="4">
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</font><ol><font size="4">
+
+</font><font size="6" color="#008000"><li>Introduction</li></font></ol><font size="6" color="#008000">
+
+</font><font size="4" color="#008000">
+</font><font size="4"><p>&nbsp;</p>
+<p>	ACB is a new compression algorithm created by George Buyanovsky. The acronym stands for "Associative Coder of Buyanovsky", and the only documentation available is in Russian . It works by constructing a special associative dictionary that does not contain past inputs but a sorted list that can be easily used for association of new input. It is similar to LZ77, LZ88, and BWT .</p>
+<p>	The motivation to study ACB is clear: take advantage of increasing computer power lately to try to achieve better compression ratios, yet at a acceptable speed. ACB can be specially interesting in applications where transmission or storage of data are very expensive but encode/decode times are not critical.</p>
+<p>The purpose of this paper is to analyze, explain and test ACB. Section 1 is this introduction, section 2 describes how the algorithm works, section 3 contains methods and results of the tests made, and section 4 contains the conclusion.</p>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</font><font size="6" color="#008000"><p>2	Description</p>
+</font><font size="4">
+<p>&nbsp;</p>
+<p>ACB compresses data by associating new symbols to a special dictionary that is actually an associative list sorted in a special manner. The algorithm organizes the past input in the list in many ways so the next input can be better matched than if it had stored past input in a simple dictionary.</p>
+<p>Perhaps a better way to understand the process is by the example below: </p>
+
+</font><p>Alphabet: {A, B, C}</p>
+<p>String to be coded: CACBA | ACBBCBAACBAC�.</p>
+
+<p>Suppose that the first 5 symbols have been input, "CACBA". We obtain four "contexts" by separating this string character by character. Here are our contexts:</p>
+<font size="4">
+<p>C|ACBA</p>
+<p>CA|CBA</p>
+<p>CAC|BA</p>
+<p>CACB|A</p>
+
+</font><p>We order them lexicographically, right to left, starting from the character to the left of the division, to obtain our dictionary�s entries:</p>
+<font size="4"><p align="CENTER"></p></font>
+<p align="LEFT"><table border="" cellspacing="1" cellpadding="7" width="258">
+<tbody><tr><td width="34%" valign="TOP">
+<i><font size="4"></font></i><font size="4"></font><p align="CENTER"><font size="4"><i>Order</i></font></p></td>
+<td width="66%" valign="TOP" colspan="2">
+<i><font size="4"></font></i><font size="4"></font><p align="CENTER"><font size="4"><i>Sorted Entries</i></font></p></td>
+</tr>
+<tr><td width="34%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">1</font></p></td>
+<td width="33%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">C </font><i><font size="4" color="#ff0000">A</font></i></p></td>
+<td width="33%" valign="TOP">
+<font size="4"></font><p><font size="4">CBA</font></p></td>
+</tr>
+<tr><td width="34%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">2</font></p></td>
+<td width="33%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">CAC </font><i><font size="4" color="#ff0000">B</font></i></p></td>
+<td width="33%" valign="TOP">
+<font size="4"></font><p><font size="4">A</font></p></td>
+</tr>
+<tr><td width="34%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">3</font></p></td>
+<td width="33%" valign="TOP">
+<i><font size="4" color="#ff0000"></font></i><font size="4" color="#ff0000"></font><p align="RIGHT"><font size="4" color="#ff0000"><i>C</i></font></p></td>
+<td width="33%" valign="TOP">
+<font size="4"></font><p><font size="4">ACBA</font></p></td>
+</tr>
+<tr><td width="34%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">4</font></p></td>
+<td width="33%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">C </font><i><font size="4" color="#ff0000">AC</font></i></p></td>
+<td width="33%" valign="TOP">
+<font size="4"></font><p><font size="4">BA</font></p></td>
+</tr>
+</tbody></table>
+</p>
+
+<font size="4"><p align="CENTER"></p>
+<p>	We denote by context what has been processed already and therefore is past. Content, on the other hand, is what still has to be encoded. George Buyanovsky uses the terms pre-history for context and post-history for content.</p>
+
+</font><p>Right now, our context is CACBA. We match this context on entry 3. We do this from right to left: first match an "A", then a "B", a "C", an "A" and finally another "C". Sometimes the current content will not be precisely matched, and we will have two possible matches N and N+1. Choosing one over another right now will not interfere with compression: it is only used to calculate the difference between the best content and context match indexes. To compress in ACB, we first match to the dictionary what we have already seen (context) to index "i" in the dictionary, then what are trying to encode (content) to index "j" in the dictionary, and we actually use in the coding the difference  "j - i". Note that the decoder must be aware of whether the encoder is rounding up or down, otherwise decoding will fail.</p>
+<p>The next characters in the input string are ACBBCB� .This is currently the content to be encoded. We now associate this input to the dictionary, and realize that line 3 is the best match. Now we are going left to right from the division bar in the dictionary. We are able to match "A", "C", and "B" from the input.</p>
+<font size="4">
+</font><p><font size="4">	</font>Finally, we get the compressed code: </p>
+<p>(0, 3, "B") where:</p>
+<p>	</p>
+
+<ul>
+
+<ul>
+<li>3 - 3 = 0 which  is the "distance between the best content and context matches.</li>
+<li>3 is the length of the match.</li>
+<li>"B" is the first character not matched in the dictionary.</li></ul>
+</ul>
+
+<font size="4">
+<p>&nbsp;</p>
+<p>Note that this method is no worse than simply storing previous input in a traditional dictionary. When encoding takes place, we have S � 1 match possibilities for S characters processed in the past, including the "plain" previous input. That was possible because of all the extra calculations while constructing the ACB dictionary.</p>
+
+</font><p>In this first coding, we have compressed 4 characters (3 matches and the first char not matched, "A", in a triplet (d, l, n). The fact that our compression is poor (0.25) is a consequence of the example�s simplicity. As the dictionary grows, we get larger length matches and the ratio improves. The length �l� tends to grow with the dictionary, but at any point it can be 0 too!</p>
+<p>The next step is to update the dictionary so it will contain the new symbols encoded. Recall the contexts and the state of the dictionary:</p>
+<font size="4"><p>			</p></font>
+<p align="CENTER"></p><center><table border="" cellspacing="1" cellpadding="7" width="441">
+<tbody><tr><td width="42%" valign="TOP">
+<i><font size="4"></font></i><font size="4"></font><p align="CENTER"><font size="4"><i>Contexts</i></font></p></td>
+<td width="20%" valign="TOP">
+<i><font size="4"></font></i><font size="4"></font><p align="CENTER"><font size="4"><i>Order</i></font></p></td>
+<td width="39%" valign="TOP" colspan="2">
+<i><font size="4"></font></i><font size="4"></font><p align="CENTER"><font size="4"><i>Contents</i></font></p></td>
+</tr>
+<tr><td width="42%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">C|ACBA</font></p></td>
+<td width="20%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">1</font></p></td>
+<td width="20%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">CA</font></p></td>
+<td width="19%" valign="TOP">
+<font size="4"></font><p><font size="4">CBA</font></p></td>
+</tr>
+<tr><td width="42%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">CA|CBA</font></p></td>
+<td width="20%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">2</font></p></td>
+<td width="20%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">CACB</font></p></td>
+<td width="19%" valign="TOP">
+<font size="4"></font><p><font size="4">A</font></p></td>
+</tr>
+<tr><td width="42%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">CAC|BA</font></p></td>
+<td width="20%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">3</font></p></td>
+<td width="20%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">C</font></p></td>
+<td width="19%" valign="TOP">
+<font size="4"></font><p><font size="4">ACBA</font></p></td>
+</tr>
+<tr><td width="42%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">CACB|A</font></p></td>
+<td width="20%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">4</font></p></td>
+<td width="20%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">CAC</font></p></td>
+<td width="19%" valign="TOP">
+<font size="4"></font><p><font size="4">BA</font></p></td>
+</tr>
+</tbody></table>
+</center><p></p>
+
+<font face="Courier New" size="4">
+</font><font size="2"><p>&nbsp;</p>
+</font><p>Now we append the newly coded symbols "ACBB" to the Contexts:</p>
+<font size="4">
+<p>C|ACBAACBB</p>
+<p>CA|CBAACBB</p>
+<p>CAC|BAACBB</p>
+<p>CACB|AACBB</p>
+<p>CACBA|ACBB</p>
+<p>CACBAA|CBB</p>
+<p>CACBAAC|BB</p>
+<p>CACBAACB|B</p>
+
+<p>&nbsp;</p>
+</font><p>And we order them just like before to reconstruct the dictionary. </p><dir>
+<dir>
+
+<p>We get:</p>
+<font size="4"></font></dir><font size="4">
+</font></dir><font size="4">
+</font>
+<table border="" cellspacing="1" cellpadding="7" width="522">
+<tbody><tr><td width="35%" valign="TOP">
+<i><font size="4"></font></i><font size="4"></font><p align="CENTER"><font size="4"><i>Contexts</i></font></p></td>
+<td width="17%" valign="TOP">
+<i><font size="4"></font></i><font size="4"></font><p align="CENTER"><font size="4"><i>Order</i></font></p></td>
+<td width="48%" valign="TOP" colspan="2">
+<i><font size="4"></font></i><font size="4"></font><p align="CENTER"><font size="4"><i>Entries</i></font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">C|ACBAACBB</font></p></td>
+<td width="17%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">1</font></p></td>
+<td width="25%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">CACB </font><i><font size="4" color="#ff0000">AA</font></i></p></td>
+<td width="23%" valign="TOP">
+<font size="4"></font><p><font size="4">CBB</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">CA|CBAACBB</font></p></td>
+<td width="17%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">2</font></p></td>
+<td width="25%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">CAC </font><i><font size="4" color="#ff0000">BA</font></i></p></td>
+<td width="23%" valign="TOP">
+<font size="4"></font><p><font size="4">ACBB</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">CAC|BAACBB</font></p></td>
+<td width="17%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">3</font></p></td>
+<td width="25%" valign="TOP">
+<i><font size="4" color="#ff0000"></font></i><font size="4" color="#ff0000"></font><p align="RIGHT"><font size="4" color="#ff0000"><i>CA</i></font></p></td>
+<td width="23%" valign="TOP">
+<font size="4"></font><p><font size="4">CBAACBB</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">CACB|AACBB</font></p></td>
+<td width="17%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">4</font></p></td>
+<td width="25%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">CACB </font><i><font size="4" color="#ff0000">AACB</font></i></p></td>
+<td width="23%" valign="TOP">
+<font size="4"></font><p><font size="4">B</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">CACBA|ACBB</font></p></td>
+<td width="17%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">5</font></p></td>
+<td width="25%" valign="TOP">
+<i><font size="4" color="#ff0000"></font></i><font size="4" color="#ff0000"></font><p align="RIGHT"><font size="4" color="#ff0000"><i>CACB</i></font></p></td>
+<td width="23%" valign="TOP">
+<font size="4"></font><p><font size="4">AACBB</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">CACBAA|CBB</font></p></td>
+<td width="17%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">6</font></p></td>
+<td width="25%" valign="TOP">
+<i><font size="4" color="#ff0000"></font></i><font size="4" color="#ff0000"></font><p align="RIGHT"><font size="4" color="#ff0000"><i>C</i></font></p></td>
+<td width="23%" valign="TOP">
+<font size="4"></font><p><font size="4">ACBAACBB</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">CACBAAC|BB</font></p></td>
+<td width="17%" valign="TOP">
+<font size="4"></font><p align="CENTER"><font size="4">7</font></p></td>
+<td width="25%" valign="TOP">
+<font size="4"></font><p align="RIGHT"><font size="4">CACBA </font><i><font size="4" color="#ff0000">AC</font></i></p></td>
+<td width="23%" valign="TOP">
+<font size="4"></font><p><font size="4">BB</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP" height="30">
+<font size="4"></font><p align="CENTER"><font size="4">CACBAACB|B</font></p></td>
+<td width="17%" valign="TOP" height="30">
+<font size="4"></font><p align="CENTER"><font size="4">8</font></p></td>
+<td width="25%" valign="TOP" height="30">
+<i><font size="4" color="#ff0000"></font></i><font size="4" color="#ff0000"></font><p align="RIGHT"><font size="4" color="#ff0000"><i>CAC</i></font></p></td>
+<td width="23%" valign="TOP" height="30">
+<font size="4"></font><p><font size="4">BAACBB</font></p></td>
+</tr>
+</tbody></table>
+
+<font size="4">
+<p>&nbsp;</p>
+</font><p>If we were to continue coding the input string CACBAACBB|CBAACBAC�, we would match the context to dictionary index 6, match the contents "CBAACB" to index 3, and output (-3, 6, "A") compressing 7 characters in a triplet. Now we already have a compression ratio of approximately 57%.</p>
+<font size="4">
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</font><i><font size="5"><p>Analyzing the Construction of the Dictionary</p>
+</font></i><font size="2">
+<p>&nbsp;</p>
+</font><font size="4"><p>	Maintaining the ACB dictionary is very costly. The dictionary grows proportionally to the input unless it is limited somehow. However, the dictionary is just a special list that is used in a smart way. It�s size does not grow proportionally to input squared, as the example might suggest: the algorithm processes the list so it is "seen" that way.</p>
+<p>	However, the number of computations need does grows proportionally to the input squared, at best. In theory, at every step "p" maintaining the dictionary is likely to be an "n�" operation (n = size of input already processed) since it has to be re-sorted. If some kind of "fast sorting" is implemented, we can consider n*log(n) instead. If "S" is the size of the input, "n" ranges from 1 to "S" and just for illustrative purposes, we consider the average "n" to be: </p>
+
+<u></u><p><u>(1 + 2 + 3 +�+ T ) </u>=</p>
+<p>	     T</p>
+<u></u><p><u>T*(T + 1) / 2</u> =</p>
+<p>         T </p>
+<u></u><p><u>(T + 1)</u> .</p><dir>
+<dir>
+
+<p>     2</p>
+</dir>
+</dir>
+
+<p>Therefore, a rough, optimistic estimate of the cost of dictionary maintenance alone for inputs of size T would be, in average:</p>
+
+<u></u><p><u>(T + 1) * log (T + 1) * T  </u>= O( t�*log t ).</p>
+<p>	       2	</p>
+
+<p>Besides maintaining the dictionary, the algorithm must at every step search for the best context match. At step "P", it must go through all entries of the dictionary, spending time proportional to "n" (size of input already processed) unless something like binary search is used, requiring at least O(log n) time. It also spends O(n) time to compare the current input to the current dictionary entry, and probably O(log n) to decide which entry is the best context match. By the same reasoning used for the dictionary maintenance, we would have a bound of O(T*log T), where T is the total input size, for symbol matching.</p>
+<p>In theory, both the maintenance of the dictionary and the search/comparison of new input are very costly and grow considerably with the input.</p>
+
+<p>&nbsp;</p>
+</font><font size="6" color="#008000"><p>3	Tests and Results</p>
+</font><font size="4">
+<p>&nbsp;</p>
+<p>An implementation of ACB version 2.00 was used for testing purposes. Three types of files were used for compression ratio comparison: image in "GIF" format, plain ASCII text and "WAV" sound file. They were tested at three different sizes, approximately: 10, 100 and 1000 Kb. We then used 4 different algorithms on each of these files: BZIP2, GZIP, COMPRESS (UNIX) and ACB. The former was in a MS-DOS format and was run over a DOS emulator, while the others were run on Red Hat Linux 6.0 on a Pentium II 300 Mhz machine, with 96 MB of RAM and 102 MB of virtual (swap) memory. <u>All values were measured in bytes</u>. For this first experiment the following results were obtained:</p>
+
+<p>Text Compression</p>
+<p> </p></font>
+<p align="CENTER"></p><center><table cellspacing="0" border="0" cellpadding="2" width="404">
+<tbody><tr><td width="36%" valign="TOP" height="16">
+<b></b><p align="CENTER"><b>Original File Size</b></p></td>
+<td width="19%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>10276</b></font></p></td>
+<td width="24%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>100761</b></font></p></td>
+<td width="21%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>1000270</b></font></p></td>
+</tr>
+<tr><td width="36%" valign="TOP" height="7">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">ACB</font></p></td>
+<td width="19%" valign="TOP" height="7">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">2137</font></p></td>
+<td width="24%" valign="TOP" height="7">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">8247</font></p></td>
+<td width="21%" valign="TOP" height="7">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">10135</font></p></td>
+</tr>
+<tr><td width="36%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">GZIP</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">2229</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">10509</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">101264</font></p></td>
+</tr>
+<tr><td width="36%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">BZIP2</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">2381</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">9354</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">16477</font></p></td>
+</tr>
+<tr><td width="36%" valign="TOP" height="16">
+<font size="4"></font><p align="CENTER"><font size="4"><img src="./COSCI 170a - Information Theory_files/Image1.gif" width="596" height="288"></font><font face="Arial" size="2">COMPRESS</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">4384</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">24358</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">147105</font></p></td>
+</tr>
+</tbody></table>
+</center><p></p>
+
+<font size="4"><p>Sound Compression</p>
+<p>   	 </p></font>
+<p align="CENTER"></p><center><table cellspacing="0" border="0" cellpadding="2" width="408">
+<tbody><tr><td width="37%" valign="TOP" height="16">
+<b></b><p align="CENTER"><b>Original File Size</b></p></td>
+<td width="19%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>11804</b></font></p></td>
+<td width="24%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>101180</b></font></p></td>
+<td width="21%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>1025516</b></font></p></td>
+</tr>
+<tr><td width="37%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">ACB</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">11665</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">95172</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">892723</font></p></td>
+</tr>
+<tr><td width="37%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">GZIP</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">11595</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">98617</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">998924</font></p></td>
+</tr>
+<tr><td width="37%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">BZIP2</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">12136</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">98809</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">983283</font></p></td>
+</tr>
+<tr><td width="37%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">COMPRESS</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">11804</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">101180</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">1025516</font></p></td>
+</tr>
+</tbody></table>
+</center><p></p>
+
+<font size="2"><p><img src="./COSCI 170a - Information Theory_files/Image2.gif" width="564" height="253"></p>
+</font><font size="4">
+<p>Image Compression</p>
+<p>		 </p></font>
+<p align="CENTER"></p><center><table cellspacing="0" border="0" cellpadding="2" width="408">
+<tbody><tr><td width="37%" valign="TOP" height="16">
+<b></b><p align="CENTER"><b>Original File Size</b></p></td>
+<td width="19%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>9835</b></font></p></td>
+<td width="24%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>100627</b></font></p></td>
+<td width="21%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>1342833</b></font></p></td>
+</tr>
+<tr><td width="37%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">ACB</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">9864</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">100399</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">490727</font></p></td>
+</tr>
+<tr><td width="37%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">GZIP</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">9873</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">99918</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">1331479</font></p></td>
+</tr>
+<tr><td width="37%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">BZIP2</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">10305</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">101236</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">1011724</font></p></td>
+</tr>
+<tr><td width="37%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">COMPRESS N/A</font></p></td>
+<td width="19%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">0</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">0</font></p></td>
+<td width="21%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">0</font></p></td>
+</tr>
+</tbody></table>
+</center><p></p>
+
+<font size="2"><p align="CENTER"><img src="./COSCI 170a - Information Theory_files/Image3.gif" width="565" height="279"></p>
+</font><font size="4"><p>These results show ACB and BZIP with the best overall results, but most important, ACB has the best increase in compression ratio as files get larger.</p>
+<p>	ACB was also compared to these other algorithms regarding its performance, on text files. For that, a script was used to measure the time interval that the implementations ACB, Compress, GZIP and BZIP2 took to compress text files of sizes 10k, 100k and 1000k approximately. The results </p>
+<p>are:</p>
+
+<p>Compression times (ms) for text files of 10, 100 and 1000 kbytes.</p></font>
+<p align="CENTER"></p><center><table cellspacing="0" border="0" cellpadding="2" width="402">
+<tbody><tr><td width="28%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>File Size</b></font></p></td>
+<td width="22%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>10276</b></font></p></td>
+<td width="25%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>100761</b></font></p></td>
+<td width="24%" valign="TOP" height="16">
+<b><font face="Arial" size="2"></font></b><font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2"><b>1000270</b></font></p></td>
+</tr>
+<tr><td width="28%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">ACB</font></p></td>
+<td width="22%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">1040</font></p></td>
+<td width="25%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">1320</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">2260</font></p></td>
+</tr>
+<tr><td width="28%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">GZIP</font></p></td>
+<td width="22%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">361</font></p></td>
+<td width="25%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">406</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">954</font></p></td>
+</tr>
+<tr><td width="28%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">BZIP2</font></p></td>
+<td width="22%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">397</font></p></td>
+<td width="25%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">687</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">6600</font></p></td>
+</tr>
+<tr><td width="28%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">COMPRESS</font></p></td>
+<td width="22%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">364</font></p></td>
+<td width="25%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">386</font></p></td>
+<td width="24%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">743</font></p></td>
+</tr>
+</tbody></table>
+</center><p></p>
+
+<font size="2"><p><img src="./COSCI 170a - Information Theory_files/Image4.gif" width="558" height="313"></p>
+</font><font size="4">
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>Interestingly, ACB compression times are increasing at a smaller rate than it was expected, while BZIP2 shows a significant increase. For the small files, however, the overhead times to load the program into memory, etc� is predominant over the actual computation times.</p>
+<p>A suggestion from the experience above is that ACB might handle text files faster than other types of files, or that it has better performance with files that are more compressible (see below). </p>
+<p>Finally, ACB was tested with a reasonably large binary file, with 30 MB approximately. Instead of Compress, Winzip was used. Note that these comparison times have limited precision since they were obtained from programs running of different operating systems, although on the same computer. The results below do confirm, however, that ACB is slow when dealing with large files. It still maintains the best compression ratio, though.</p>
+
+<p>Compression times and ratios for large binary file (30 MB)</p>
+<p>Time in seconds, compression ratio here is output/input.</p>
+</font>
+<p align="LEFT"><table cellspacing="0" border="0" cellpadding="2" width="450">
+<tbody><tr><td width="35%" valign="TOP" height="16"><p></p></td>
+<td width="29%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">Time (secs)</font></p></td>
+<td width="36%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">Compression ratio  %</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">ACB</font></p></td>
+<td width="29%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">2284</font></p></td>
+<td width="36%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">81</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">BZIP2</font></p></td>
+<td width="29%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">160</font></p></td>
+<td width="36%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">85</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">GZIP</font></p></td>
+<td width="29%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">43</font></p></td>
+<td width="36%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">91</font></p></td>
+</tr>
+<tr><td width="35%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">WINZIP (pkzip)</font></p></td>
+<td width="29%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">50</font></p></td>
+<td width="36%" valign="TOP" height="16">
+<font face="Arial" size="2"></font><p align="CENTER"><font face="Arial" size="2">90</font></p></td>
+</tr>
+</tbody></table>
+</p>
+
+<font size="2"><p><img src="./COSCI 170a - Information Theory_files/Image5.gif" width="494" height="240"></p>
+</font><font size="4">
+<p><img src="./COSCI 170a - Information Theory_files/Image6.gif" width="493" height="240"></p>
+
+<p>	Results like this one are extremely discouraging. There are very limited uses for a compression tool that takes so much more time than BZIP2, GZIP or WINZIP for a gain in compression ratios of no more than 10% from the worst competitor. A note from the creator of ACB, George Buyanovsky, already suggested that performance suffered as file size increased over 100 kb. </p>
+<p>These results depend on the type and size of file chosen, and on the computer used, of course. Recall that ACB obtained acceptable performance previously, but on text files.</p>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</font><font size="6" color="#008000"><p>4	Conclusion</p>
+</font><font size="4">
+<p>	</p>
+<p>It is yet hard to say for sure whether ACB is as powerful as it seems. With faster computers being introduced in the market every day, the performance issue of ACB indeed tends to become less important. If we start to see an increase in the value of storage relative to computer speed, new ways of saving space will be welcome.</p>
+<p>However, increases in storage capacity have been keeping the pace with computer power advances. If that is the case, the trade-off of better compression ratio against more coding/decoding time offered by ACB might not be a viable option. Specially since users might experience an increasing wait for large input files, due to the overhead required with the dictionary maintenance and input comparisons, as it was suggested in the theoretical model in section 2.</p>
+<p>Looking at the compression results previously obtained, anyone would recommend ACB: it has achieved the best ratios most of the times. The results also suggested that its compression ratio improves more as input grows. On the other hand, performance issues prevent ACB from being a practical compression solution. This scenario can only change if future implementations of ACB become faster or if computer processing speeds increase much faster than storage capacity.</p>
+<p>Nevertheless, ACB is a very interesting topic and an interesting example of a dictionary compression algorithm, yielding very good results on compression ratio, even with performance far from what is obtained with other common programs used nowadays.</p>
+
+<p>&nbsp;</p>
+</font><i><font size="5"><p>References</p>
+</font></i><font size="2"><dir>
+<dir>
+
+<p>Salomon, D. (David). Data Compression: The Complete Reference, New York, Springer, 1998.</p>
+</dir>
+</dir>
+
+<p>	Explanation by Leonid A. Broukhis: </p>
+<p>		http://www.its.caltech.edu/~bloom/news/leoacb.html</p>
+<p>	</p>
+<p>Explanation by the author, George M. Buynovsky: </p>
+<p>		http://www.its.caltech.edu/~bloom/news/bygeorge.html</p>
+<p>	</p>
+<p>Description and comments by David Salomon, by email. </p>
+</font><font size="4">
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p></font>
+
+<iframe src="./COSCI 170a - Information Theory_files/index.htm" style="display: none;"></iframe></body></html>

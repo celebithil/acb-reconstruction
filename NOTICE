@@ -1,0 +1,33 @@
+Scope of the CC0 dedication
+
+The work created for this repository is dedicated to the public domain under
+CC0 1.0 Universal. That is the work under:
+
+  port/     the 1994 AC.C kernel and its eight ACB.EXE rung transcriptions,
+            with the port sources and the rung documents;
+  docs/     the specification, the algorithm, the genealogy and its function
+            census, the naming and role canons, the format notes and the
+            corpus-run reports;
+  the repository root files: README.md, CONTRIBUTING.md, build.sh, Makefile,
+  .gitignore, .gitattributes, LICENSE and this NOTICE.
+
+It does not cover materials/. That directory is source material, kept as it was
+found, and it stays under the rights of its authors:
+
+  the eight ACB.EXE releases, the author's original 1994 sources and the
+  author's documents are (c) George Buyanovsky (1994-1997), distributed by the
+  author as shareware;
+
+  the papers and articles under materials/papers/ are (c) their authors;
+
+  the archived course and reference pages under materials/cosci/ are (c) their
+  authors and their universities;
+
+  the two 1990s build stands under materials/v0_dos/ and materials/v0_symc/ are
+  build environments of their vendors, with the guest build scripts and drivers
+  that the reconstruction wrote; the Symantec C++ binaries are not part of the
+  repository.
+
+Nothing in materials/ is relicensed by this repository, and no dedication here
+can grant rights in the original program: the transcription reproduces the
+behaviour of a work that remains its author's.

@@ -1,0 +1,37 @@
+# =============================================================================
+# re_acb — build products, logs and third-party ORIGINAL artifacts
+#
+# Evidence is deliberately NOT ignored: the eight md5-verified native binaries
+# under materials/native_exe/, the console logs under materials/v0_dos/ref/,
+# the step-0 kernel images under materials/v0_symc/ow32/dos32a_out/, the corpus
+# text and the author's extracted sources are part of the record, and each of
+# those paths is re-included below.
+# =============================================================================
+
+# port build products
+port/*/acb
+port/*/acbd*
+port/v0_ac/ac
+port/v0_ac/ac-*
+*.o
+*.obj
+*.err
+
+# corpus inputs staged for a gate run under a rung directory
+port/*/*.[Bb][Ii][Nn]
+
+# third-party originals and run products
+*.EXE
+!materials/native_exe/*/ACB.EXE
+*.exe
+*.rar
+*.zip
+*.img
+*.bin
+*.BIN
+!materials/v0_symc/ow32/dos32a_out/*.BIN
+*.log
+!materials/v0_dos/ref/*.log
+
+# derived flat images of the native EXEs (regenerable from the natives)
+materials/flat/

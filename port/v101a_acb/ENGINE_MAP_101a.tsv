@@ -1,0 +1,20 @@
+function	native_addr	sort	role	replaces	calls_out	called_by	status
+parse_key	0x3578	first	decimal key parser for bN/bfN: volume size in Kb, one unsigned divide by 10 per digit, any non-digit byte refuses; 104 B	the 1994 source kernel has no archiver key		main	MEASURED
+main	0x4c98	first	CLI entry: argc<3 sink, parse argv[1], dispatch the b/r/l arms	-	0x3578,0x4a18,0x4868,0x5478	-	MEASURED
+cmd_dispatch	0x5478	first	container operation: coder and model set-up, then cmd_b or cmd_r and the engine session; the port inlines it into main	-	0x6aaa,0x8a90,0x610d,0x6888,0x5248,0x3c08,0x8a1c,0x5958	main	MEASURED
+cmd_r	0x3c08	first	restore: reads the 3-byte header, gate A (byte 1 bit 7) then byte2>>3==1; reject literals For decompressing use ACB 1.00a and Unknown version of ACB; drives the decode	-	0x4790,0x35e0,0x72b0,0x898c,0x4188,0x6aaa,0x47ef,0x82a9	cmd_dispatch, volume_writer	MEASURED
+cmd_l	0x4a18	first	listing: reads the header and catalog, prints the member lines; carries its own copy of the header gate	-	0x4790,0x72b0,0x3508,0x7264,0x4188,0x47ef,0x351f,0x3559	main	MEASURED
+cmd_b	0x41a8	first	compress: writes the 12-B catalog record and the payload; Disk full, input new path guard	-	0x3b00,0x34ec,0x7264,0x4188,0x8187,0x6aaa,0x82a9,0x36fe	cmd_dispatch, volume_writer	MEASURED
+scan_walk	0x3820	first	catalog scanner: FindFirst/FindNext, 0x70c-byte prefix frame, 13-B record, 2048-file and 16-MB caps	-	0x898c,0x7264,0x6aaa,0x699c,0x4188,0x89a4,0x81af,0x72b0	cmd_b_dir, self	MEASURED
+cat_cmp	0x364d	first	catalog comparator (177 B): key = extension after the first dot (length+1 bytes including NUL), then size_a-size_b; prologue push ebp / sub esp,0x1c	the 1994 kernel has no catalog	qsort callback	cmd_b_dir (qsort call 0x4895)	MEASURED
+cmd_b_dir	0x4868	first	directory compress wrapper: scanner plus qsort (sort call at 0x4895)	-	0x3820,0x7ebc,0x7264,0x4188,0x69d6,0x699c	main	MEASURED
+volume_writer	0x52ae	first	per-volume writer: seeds the coder window with 0x2000 and enters cmd_b; the port inlines it into cmd_b	-	0x41a8,0x6868,0x6888,0x6aaa	cmd_dispatch	MEASURED
+coder_session	0x5958	ancestor	engine session: drives the encode loop and the decode loop; 321 B	the 1994 AC.C kernel	0x5a99,0x5d88,0x6309,0x68a8,0x66ae,0x52ae,0x6aaa	cmd_dispatch	MEASURED
+encode_loop	0x5d88	ancestor	main_loop, encode direction: context walk, ctx_encode_decode, range_step; 706 B	the 1994 kernel	0x5d1f,0x604a,0x617c,0x60ac,0x610d	coder_session	MEASURED
+decode_loop	0x6309	ancestor	decode direction: two decode calls on one shared code cursor; 651 B	the 1994 kernel	0x617c,0x6598	coder_session	MEASURED
+measure_match_run	0x604a	ancestor	match-run measurement; 98 B	the 1994 kernel	-	encode_loop	MEASURED
+copy_match_run	0x60ac	ancestor	match-run copy; 97 B	the 1994 kernel	-	encode_loop	MEASURED
+range_step	0x617c	ancestor	range-coder step, five arguments; 397 B	the 1994 kernel	0x531d,0x6808,0x67d8	encode_loop, decode_loop	MEASURED
+range_renormalize	0x531d	ancestor	range renormalizer; 208 B	the 1994 kernel	-	cmd_dispatch, range_step	MEASURED
+range_mul_div	0x67d8	ancestor	32-bit range multiply/divide helper; 48 B	the 1994 kernel	-	range_step	MEASURED
+range_mul_div_cf	0x6808	ancestor	carry-flag variant of the multiply/divide helper; 86 B	the 1994 kernel	-	range_step	MEASURED

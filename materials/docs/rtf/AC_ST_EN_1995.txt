@@ -1,0 +1,596 @@
+﻿		RESEARCH METHOD OF PSEUDOSTOCHASTIC SYSTEMS
+								Buyanovsky Georgii
+				1. INTRODUCTION
+
+	This paper deals with the problem of the possibility of system behavior
+	prognosis without building the logical model of a system, but with
+	sufficient statistics as to integer phase space.
+	The suggested method is based on the effective organization of the
+	associative memory on von Neumann machine, with availability time
+	Log2(N). For illustration we analyze a variant of the algorithm of
+	data compression (see chapter 4.).
+	As to the aspect of practical applicability it is still questionable
+	if the coordinates, singled out by the expert, are optimal as far
+	as the  statistics' volume, sufficient for the effective method function,
+	is concerned. It's quite possible that there is another more effective
+	phase space, which with the help of a simple logical model can be
+	turned by the expert to the space, singled out by him. Factually,
+	the problem under discussion is the problem of effective coding as
+	far as the method effectiveness is concerned.
+	Accordingly, though we show in this paper the possibility of a system
+	prognosis without building its logical model, it is still necessary to
+	investigate the physical nature of the system in order to be able
+	to choose th effective coding.
+	Possible appendices:	1) Correction of data errors.
+				2) Identification of a handwriting.
+				3) Recognition of manuscript and typescript text.
+				4) Data compression.
+				5) Recognition of speech.
+				6) Prognosis of stock exchange fluctuations.
+				7) Problems of controlling complex multifactor systems.
+				.............................
+
+			2. TERMS AND LABELS
+
+	TERMS:  RING	-the investigated data buffer, closed in the ring.
+		    N	-ring size in letters.
+		    K	-capacity in bits of one letter (digit).
+	    SUBSTRING	-string of contiguous letters on the ring
+			with the length less than or equal to N.
+
+	    POINTER	-identifier of the letter position in the ring..
+
+	      INDEX	-correspondence of the position in the ring to
+			the position in the table of the ranked pointers.
+
+	UNIQUE SUBSTRING - if the set of all the substrings of the length Log2(N)
+				is numbered, in the subsets of the same substrings,
+				substrings having the least number are unique.
+
+	FUNNEL OF ANALOGIES - in the ranked strings array, all the substrings, co-
+				inciding with the beginning of the i-th string,
+				make a funnel of analogies for the i-th string.
+
+	RELIABILITY CRITERIA -  1)	square of the funnel of analogies:
+					number of letters (digits) that entered
+					the funnel of analogies,
+				      2)	depth of the funnel of analogies:
+					the maximum length of a substring entering
+					a funnel of analogies.
+
+	BOT / TOP	- bottom / top of the pointers sorted list.
+
+
+	AGREEMENTS:
+
+	  1) Numbering of the ring letters from the right to the left N,N-1,
+		N-2,...,3,2,1.
+	  2) Increment ranking.
+	  3) Each letter of the ring has its own pointer.
+	  4) Each pointer is associated with a substring, in which serial num-
+	  	 bers of the letters decrement from the pointer.
+	  5) In lexicographic matching of the substrings a high-order digit has
+	      a higher serial number.
+
+	LEMMAS:
+
+Lemma 1.  The number of  pairwise coinciding on the maximum number of  bits of 	
+		the ring substrings can not be larger than  2k.
+ Lemma 2. If two substrings coincide up to the j-th letter, then the
+		third substring which is less than the fist and larger than the
+		second one (in the lexicographic order) coincides up to the
+		j-th letter with framing substrings.
+ Lemma 3. In the ranked strings array i-th string coincides by the maximum
+		number of letters either with the upper neighboring string, or
+		with the lower neighboring one.
+
+		3. RESEARCH METHOD OF PSEUDOSTOCHASTIC SYSTEMS
+
+	As a model of pseudostochastic systems it is convenient to use
+	a binary vector X, closed in the ring (synonym of the term ring, see
+	APPENDIX_1 (examples 2,3)).
+	Informative weight of the  Bi bit - a number of unique substrings of
+	the length Log2|X|, containing a weighted bit.
+	Example: see APPENDIX_1, example 2  -	weight of  8 bit - 2
+							weight of 14 bit- 1
+	Amount of information I(X) - a sum of informative weights.
+		 |X|
+	I(x) =  S Bi	(1.1)
+		 i =1
+	In the completely stochastic system I(X)=C*|X|*Log2|X|.	(1.2)	 then: 0 < C < 1
+	See APPENDIX_1 Example 3.
+	Measure of system determinism - D(X):	D(X) =  I(X)/(|X|*Log2|X|)	(1.3)
+
+							D(X) = ] 0 , ... ,  1 ]
+
+	If  Lim(D(X)) = 0	converges - system is determined	(1.4)
+	    |X| ->###		otherwise - system is stochastic.
+
+	I(X) may be written differently :	I(X)=S(X)*Log2|X| where S(X) - a number of 						     unique substrings of vector X
+	then D(X) = S(X)/|X|		(1.5)
+
+	Theorem 1.
+		There exists a class of systems for which: Lim(D(X))>0
+							     |X| ->###
+	Proof:
+		For  source  B  the  alphabet	A ={  0 ,  1 } is determined
+		with distribution of probability	Pa={0.5,0.5}.
+		The source generates vector Xb.
+		The vector length |Xb|=N
+		Probability of appearing of substring i, given in advance,
+		with length Log2(N)
+
+		Pi = 2-Log2(N) = 1/N
+		Probability of not appearing of substring i in N experiments
+
+		P'ni = (1 - 1/N)N
+
+		Mathematical expectation of the number of not appearing
+		substrings from all possible substrings with the length Log2(N)
+		on vector Xb:
+
+		M(Xb)' = N*(1 - 1/N)N
+
+		Mathematical expectation of appearing (not less than one time):
+
+		M(Xb) = N-M(Xb)'  = N-N*(1 - 1/N)N = N*(1 - (1 - 1/N)N)
+
+		Then: D(Xb) = M(Xb)/N
+
+		Lim(D(Xb)) =	Lim(1 - (1 - 1/N)N) = 1 - 1/e  >  0
+		N ->###		N ->###
+					The theorem is proved.
+
+	Lemma 2.1
+		Vector X2, obtained by n multiple repetition X1, contains not
+		more than |X1| unique substrings.
+		
+		Indeed, any substring, placed in new double X1, will repeat a
+		corresponding substring in initial X1.
+	Theorem 2.
+		If a finite automaton generates binary vector X, then	Lim(D(X)) = 0
+									|X| ->###
+	Proof:
+		Upper boundary of the number of states of the
+		finite automaton 2n when n- dimension of the automaton,
+		vector X contains repeating successions with the constant
+		period <= 2n.
+		According to Lemma 2.1 the equality is fulfilled:
+		Lim(S(X))=Const		where S(X)- a number of unique
+		|X| ->###			substrings on vector X
+		Lim(Const/|X|)=0
+		|X| ->###
+						The theorem is proved.
+	Theorem 3.
+		A class of systems, on which the condition (1.4) is fulfilled,
+		is wider than a class of finite automatons.
+
+	Proof:
+
+	Algorithm, generating vector X' = {11010010001000010000010000001 .... },
+	is not to be realized on the finite automaton with |X'| ->###,
+	as it is plain that the requirements to the rankness of a meter of
+	"ones" and "zeroes" grows proportionally Log2(Ц|X'|).
+	It is also obvious that S(X') grows not quicker than Ц|X'| Ю
+	Ю 	Lim(D(X')) = 0
+		|X'| ->###
+						The theorem is proved.
+
+	(*) From (1.5) Ю Condition (1.4) may be fulfilled only by the
+	gradually growing number of repetitions.
+
+	Conclusion:
+		While forecasting systems, for which under the hypothesis
+		the condition (1.4) is fulfilled, the method for search of 
+		analogy (taking into account (*) with |X| ->###) guarantees an
+		absolutely reliable forecast.
+
+
+		4. ALGORITHM OF DATA COMPRESSION
+			(associative coder)
+
+Before analyzing the algorithm, please see the examples of funnels of analogies in APPENDIX_1
+
+4.0	Show the work of the algorithm on the example of coding a string from i-th step in a frame and further decoding.
+
+		Condition:
+Data flow:
+
+end |movement of coder<-|i-th bit	 (coded/decoded part)	beginning
+0101..01010011101011101 |xi...10001011110001001001011001001000..10101
+\       packed string	\__________________Ni_______________________/
+ \__________________________N______________________________________/
+				full frame
+
+
+	Movement of coder from the right to the left (from the past to the future).
+	The situation for the coder and decoder to the right of i-th bit is identical namely :
+	 the right part from  xi-th bit including   is unpacked data.
+	Every bit of the frame has a prehistory (movement from the bit to the right)
+				   and posthistory (movement from the bit to the left).
+	In building a funnel of analogies:
+		1) at prehistory - lexicographically high bit is situated to the left (sorting in the 										increasing order);
+		2) at posthistory - lexicographically high bit is situated to the right 
+							( sorting in the increasing order).
+	Any operations with bit vectors are conducted with the help of pointers at them.
+	Stochastic component of S=Log2Ni bits cuts off the basis of the full funnel of analogies of 	prehistory.
+	Determine the term "unique substring":
+"unique substring" - minimal length substring of the ring  when its unique nature is  remained.
+
+
+
+
+
+
+
+
+
+
+
+			Ni step of coding
+					|..S.. stochastic component of S=Log2Ni bits
+p7....	0..was not included into the funnel of analogies
+	Funnel of analogies of prehistoryp6....	10001010........p5......	1000101110.......p4......	10001011110000.......p3......	10001011110001000.......p2......	10001011110001001000.......p1......	10001011110001001001010.......xi........	10001011110001001001011001001000....p-1....	100010111100010010010110010010010...p-2....	100010111100010010010110010010011...p-3....	100010111100010010010110011.......p-4....	100010111100010010011.......p-5....	100010111101.......p-6....	1001.......p-7....	101.......p-8....	11................	0.. was not included into the funnel of analogiesstring num.	posthistory	<---	|......	--->	prehistory
+7.....................................................    1
+					6................................................ 011015..................................................     114.................................................      113................................................   01012.............................      1111010111011	.....................          0010111010   packed string 01010011101011101-1...................................       11011101
+-2...................     11010011101011101-3..............................      01101011101-4..........................................    111101-5.................................................       0-6.................................................       0-7................................................      11-8................................................        0		-9.................................................       1where:	xi - the last packed bit
+	the string from the xi bit to the right(xi......10001011110001001001011001001000.....)
+	- base of building a funnel of analogies of prehistory
+	string from xi bit to the left  "packed string-01010011101011101 - the base of building a 	funnel of analogies of posthistory.
+	All bits with the exception of the packed string are situated to the right - up to xi bit.
+-8..................................................... 0
+-6...............................................       0-5..............................................        03.........................................        01016....................................           011011....................................   001011101-3...............................   011010111010  packed string 01010011101011101-2.................     11010011101011101
+2............................     111101011101-1.................................       11011101-4.........................................   1111015...............................................      114...............................................      11-7...............................................     11Funnel of analogies of posthistory
+p-8....	11...
+p-6....	1001...p-5....	100010111101...p3......	10001011110001000...p6......	10001010...p1......	10001011110001001001010...p-3....	100010111100010010010110011...xi......	10001011110001001001011001001000...p-2....	100010111100010010010110010010011...p2......	10001011110001001000...p-1....	100010111100010010010110010010010...p-4....	100010111100010010011...p5......	1000101110...p4......	10001011110000...p-7....	101...
+The code of the packed string consists of three parts:
+	1) numbers of the string maximally coinciding with the packed string ............		-2
+	2) bit of the lexicographical order ("bit of difference" - bit of the packed string making it 
+		unique for the given funnel of analogies)	 .........................................	0
+	3) length of "extract" (see. 4.1) - number of ones/zeros in the packed string
+	   (in the given case ones) until the bit of difference which is to the left from the common 
+		part of strings -2 and -3 without one .................................................		2
+
+-3 ........................      0  1101011101 | p-3......
+	0 packed string.......0  10100  1  1101011101 | xi.......
+	-2 ................... 1  10100  1  1101011101 | p-2......
+
+Commentaries for each component of the code:
+ 1) number of the string is recorded by any effective prefix code (Huffman, Shannon...)
+	The length of coinciding of the string with prehistory of the packed string without 
+	stochastic component S is taken as an equivalent of probability.
+
+
+
+
+ The probabilities distribution table for the given example is as follows:
+
+ number of string: 0 -1 -2 -3  1 -4  2  3  4 -5  5  6 -6 -7 -8
+ equivalent	  
+ of probability:   C 31 31 26 22 20 19 16 13 11  9  7  3  2  1
+     where, C - mean value of the sum of probabilities multiplied by  installation coefficient;
+
+2) bit of the lexicographical order is necessary for determining the position
+    of the packed string because it determines the strings between which the packed string 
+    in the funnel of analogies of posthistory (in the given example between strings 2 and 3) is 
+    placed. This bit does not lead to additional abundance, that is in fact duplicate the bit of   
+    packed data (bit of difference).
+
+3) length of "extract"(see 4.1)  is recorded by any effective adaptable prefix coding.
+
+Special cases not analyzed for the i-th step:
+	а) depth of the funnel of analogies of prehistory is less than S, - as a code the next (left) 	
+		after xi bit is recorded.
+	b) funnel of analogies of posthistory is empty - the code of the string number 0 (clause 1) 
+		is recorded and the next (left) bit after xi.
+		(in this case additional abundance of data is input.)
+
+			Ni step of decoding
+
+	The situation for decoder is identical as for the moment of packing with the exception that 	“packed string”  is unknown.
+
+	1) decode the number of the string of maximal coinciding ...........................  -2
+	2) read "bit of difference"	.............................................................	0
+	    (obtain information that the restored string is between  strings  -2 and -3)
+	3) restore eleven bits (common part of strings -2 and -3 and
+	    one bit in string -2, making them different)   ..................		11101011101
+	4) decode the length of extract then restore the remaining 6 bits
+	   (operation of restoration by extract, see 4.1) ....................	010100
+
+		4.1  Operation "extract"
+
+	Information on lexicographical order of two substrings and on the number of zeros/ones in the coinciding part of these substrings is sufficient for restoring their common part if only one of the related substrings is present.
+	Note:	-lexicographically high bit - left,
+		-restoring  - from the left to the right.
+Example :	S1 - string on which extract is made.
+		S2 - string for which extract is made (packed string).
+
+1)  condition - S1 lexicographically less than S2.
+
+     S1 :	010101000100011 00 ...............
+	     |---------------|------------------------ common part
+     S2 :	010101000100011 11 ...............
+				    ^----- bit of difference
+
+The length of extract is equal to the number of zero bits in the coinciding part
+of strings  S1 and S2, that is n = 9.
+2)  condition - S1 greater lexicographically than  S2
+     S2 : 010101000101100 00 ............
+			        ^----- bit of difference
+     S1 : 010101000101100 10 ............
+	   |---------------|----------------- common part
+The length of extract is the number of single bits in the coinciding part of strings S1 and S2, that is n = 6.
+
+
+
+	   4.2 Restoration operation with  "extract".
+
+	Note:	-lexicographically high bit - left,
+		-restoration  - from the left to the right.
+
+Example 1. Restored string is greater.
+It is known :
+        а)  string S1;
+        b)  string S1 is lexicographically lower than the string S2  (bit of difference -1);
+        c)  number of zeros  n = 9 - length of extract.
+Restore S2  (restored string).
+
+       S1 : 01010100010001100 ......................
+       S2 : ...........................................???
+
+Restoration of string S2.
+
+Copy string S1 into  S2 up to the ninth zero bit of the string S1 including.
+
+       S1 : 01010100010001100...............
+       S2 : 0101010001000 ....................
+			       ^-------- n = 9
+     Copy the string S1 into S2 up to the next zero bit of the string S1.
+
+       S1 : 01010100010001100......................
+       S2 : 010101000100011 ........................
+	
+     Finish the string S2 with the bit of difference.
+
+       S1 : 01010100010001100 ......................
+       S2 : 0101010001000111 ........................
+	
+    The string  S2 is restored.
+
+Example 2. Restored string is lower.
+It is known:
+1)  string S1;
+2)  string S1 is lexicographically higher than the string S2  (bit of difference - 0);
+3)  number of ones n = 6 - length of extract.
+Restore  S2  (restored string).
+
+       S2 : ..........................................???
+       S1 : 01010100010110010..................
+
+Restoration of the string S2.
+
+Copy  the string S1 into S2 up to the sixth single bit of the string S1 including.
+
+       S2 : 0101010001011 ................
+       S1 : 0101010001011 0010........
+			       ^-------- n = 6
+Copy the string S1 into S2 up to the next single bit of the string S1:
+       S2 : 010101000101100 ......
+       S1 : 010101000101100 10
+
+     Finish the string S2 with the bit of difference
+       S2 : 0101010001011000...............
+       S1 : 0101010001011001 0............
+
+     The string S2 is restored.
+
+
+
+4.2	Commentaries on the program realization of the algorithm of associative coding
+
+	1) The vector of pointers is sorted according to the lexicographic order
+	    of corresponding strings directed to prehistory.
+	2) Two variants of organizing the vector of pointers are possible:
+		а) simple list
+		 -advantages:	a quick search - T(o)=Log2Ni, is organized easily,
+				request for memory - NLog2N bit,
+		 -disadvantages: operation of increasing the list boils down to the shift of  the list,
+				   full time complexity N2/Log2N < T(o) < N2
+		b)  biconnected list:
+		 -advantages: operation of increasing the list boils down to the writing at 
+				the end of the list,
+		 -disadvantages: complex organization of quick search - T(o)=(Log2Ni)2,
+				   request for memory - 28NLog2N bits.
+			Note: possibly there exist algorithms providing less expenses,  for 
+				organization of quick search on biconnected list.
+	3) Build a funnel of analogies of posthistory is not obligatory. It is sufficient
+	    to find strings framing "the packed string".
+	4) Operations on bit vectors can be organized with the usage of
+	    full capacity of the processor.
+
+Appendix_ 2 offers the program (See:  AC.C  and  AC_ASM.ASM) realizing the algorithm of 
+associative coding (byte version).
+
+
+4.3	On existence of universal  coder
+
+Determine a class of functions corresponding to one-to-one mappings f:E###ЫE### of the set of binary words E###  onto itself.
+      ("wОE###$!w'ОE###:f(w)=w')&("wОE###$!w'ОE###:f-1(w)=w').
+It is possible to identify several characteristics common for all functions of this type.
+Definition 4.1.	Mapping, corresponding to an arbitrary function of this type, divides  E### 
+into non-intersecting classes  Вi, corresponding to the conditions:
+     a) ИВi=E###; "i,k(i№k) (ВiЗВk=Ж);
+     b) "w1,w2(w1ОE###,w2ОE###)$i:(w1ОВi)&(w2ОВi) Ы
+         $(n>0):(fn(w1)=w2)Ъ(fn(w2)=w1)). 
+Lemma 4.2. If l(Вi) is the sum of the lengths of the words of the class Вi and f(Вi)- image of 
+the  class Вi, then the following is true:
+      a) "i:(фВiф<###)(f(Вi)=Вi);
+      b) "i:(фВiф<###)(l(f(Вi))=l(Вi)).
+      c) "i(l(f(Вi))###l(Вi)).
+Let call a class nontrivial if it has more than one element. From lemma 4.2. we have the 
+following:
+Theorem 4. Every nontrivial class has the words transformed as a result of mapping into the  words of greater length.: "i:(фВiф>1)$w:(l(f(w))> l(w).
+Infinite class has an infinite set of such words.
+Corollary:  There is no one-to-one mappings reflection of the set of words of the given 
+alphabet  onto itself providing for nonincrement of the image length for an arbitrary prototype set.
+
+
+
+
+
+
+	
+
+------------------------ A P P E N D I X _ 1 ----------------------
+	Examples of the funnels of analogies
+
+	Example 1:
+
+	Number of the digit:	15 14 13 12 11 10 09 08 07 06 05 04 03 02 01 00
+		Data ring  :	07 09 19 56 34 19 56 77 09 19 56 00 33 17 07 09
+		Pointers   :	16 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01
+
+	  Ranked pointers	Contents of the substrings, corresponding
+		vector			to the pointers
+
+		05	00 33 17 07 09 07 09 19 56 34 19 56 77 09 19 56
+		02	07 09 07 09 19 56 34 19 56 77 09 19 56 00 33 17
+		16	07 09 19 56 34 19 56 77 09 19 56 00 33 17 07 09
+		01	09 07 09 19 56 34 19 56 77 09 19 56 00 33 17 07
+		08	09 19 56 00 33 17 07 09 07 09 19 56 34 19 56 77
+		15	09 19 56 34 19 56 77 09 19 56 00 33 17 07 09 07
+		03	17 07 09 07 09 19 56 34 19 56 77 09 19 56 00 33
+		07	19 56 00 33 17 07 09 07 09 19 56 34 19 56 77 09
+		14	19 56 34 19 56 77 09 19 56 00 33 17 07 09 07 09
+		11	19 56 77 09 19 56 00 33 17 07 09 07 09 19 56 34
+		04	33 17 07 09 07 09 19 56 34 19 56 77 09 19 56 00
+		12	34 19 56 77 09 19 56 00 33 17 07 09 07 09 19 56
+		06	56 00 33 17 07 09 07 09 19 56 34 19 56 77 09 19
+		13	56 34 19 56 77 09 19 56 00 33 17 07 09 07 09 19
+		10	56 77 09 19 56 00 33 17 07 09 07 09 19 56 34 19
+		09	77 09 19 56 00 33 17 07 09 07 09 19 56 34 19 56
+
+
+					Pointer	| Funnel of	| Reliability
+						|  analogies	| criteria:
+	For the pointer 01			|		|square	| depth
+	funnel of analogies -	------>	01	  09	       
+					08	  09		   3	   1
+					15	  09
+
+	For the pointer 08
+	funnel of analogies - 		01	  09
+				------>	08	  09 19 56	   7	   3
+					15	  09 19 56
+
+
+	For the pointer 15		01	   09
+	funnel of analogies -		08	   09 19 56	   7	   3
+				------>	15	   09 19 56
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	Example 2:
+
+Number of the digit: 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01 00
+Data ring  :	    0  1  0  0  1  0  1  1  0  0  1  0  1  1  0  1
+Pointers   :	   16 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01
+
+	Ranked pointers	Contents of the substrings, corresponding
+		vector		to the pointers
+
+		14	 0  0  1  0  1  1  0  0  1  0  1  1  0  1  0  1
+		08	 0  0  1  0  1  1  0  1  0  1  0  0  1  0  1  1
+		16	 0  1  0  0  1  0  1  1  0  0  1  0  1  1  0  1
+		02	 0  1  0  1  0  0  1  0  1  1  0  0  1  0  1  1
+		13	 0  1  0  1  1  0  0  1  0  1  1  0  1  0  1  0
+		07	 0  1  0  1  1  0  1  0  1  0  0  1  0  1  1  0
+		11	 0  1  1  0  0  1  0  1  1  0  1  0  1  0  0  1
+		05	 0  1  1  0  1  0  1  0  0  1  0  1  1  0  0  1
+		15	 1  0  0  1  0  1  1  0  0  1  0  1  1  0  1  0
+		09	 1  0  0  1  0  1  1  0  1  0  1  0  0  1  0  1
+		01	 1  0  1  0  0  1  0  1  1  0  0  1  0  1  1  0
+		03	 1  0  1  0  1  0  0  1  0  1  1  0  0  1  0  1
+		12	 1  0  1  1  0  0  1  0  1  1  0  1  0  1  0  0
+		06	 1  0  1  1  0  1  0  1  0  0  1  0  1  1  0  0
+		10	 1  1  0  0  1  0  1  1  0  1  0  1  0  0  1  0
+		04	 1  1  0  1  0  1  0  0  1  0  1  1  0  0  1  0 
+
+					|Funnel of	|  Reliability
+					| analogies	| criteria:
+				Pointer	|		|square	| depth
+
+				14	 0	       
+				08	 0
+				16	 010
+	For the pointer 13	02	 0101
+	funnel of analogies -->	13	 010110	   25	   6
+				07	 010110
+				11	 01
+				05	 01
+
+
+				15	10
+	For the pointer 01	09	10
+	funnel of analogies --->	01	1010		   20	   4
+				03	1010
+				12	101
+				06	101
+				10	1
+				04	1
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+Example 3:	Example of stochastic system
+
+Number of the digit: 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01 00
+Data ring  :	    0  0  0  0  1  0  0  1  1  1  1  0  1  0  1  1
+Pointers   :	   16 15 14 13 12 11 10 09 08 07 06 05 04 03 02 01
+
+	         Ranked pointers	Contents of the substrings, corresponding
+		       vector	to the pointers
+
+			16	 0  0  0  0  1  0  0  1  1  1  1  0  1  0  1  1
+			15	 0  0  0  1  0  0  1  1  1  1  0  1  0  1  1  0
+			14	 0  0  1  0  0  1  1  1  1  0  1  0  1  1  0  0
+			11	 0  0  1  1  1  1  0  1  0  1  1  0  0  0  0  1
+			13	 0  1  0  0  1  1  1  1  0  1  0  1  1  0  0  0
+			05	 0  1  0  1  1  0  0  0  0  1  0  0  1  1  1  1
+			03	 0  1  1  0  0  0  0  1  0  0  1  1  1  1  0  1
+			10	 0  1  1  1  1  0  1  0  1  1  0  0  0  0  1  0
+			01	 1  0  0  0  0  1  0  0  1  1  1  1  0  1  0  1
+			12	 1  0  0  1  1  1  1  0  1  0  1  1  0  0  0  0
+			06	 1  0  1  0  1  1  0  0  0  0  1  0  0  1  1  1
+			04	 1  0  1  1  0  0  0  0  1  0  0  1  1  1  1  0
+			02	 1  1  0  0  0  0  1  0  0  1  1  1  1  0  1  0
+			07	 1  1  0  1  0  1  1  0  0  0  0  1  0  0  1  1
+			08	 1  1  1  0  1  0  1  1  0  0  0  0  1  0  0  1
+			09	 1  1  1  1  0  1  0  1  1  0  0  0  0  1  0  0
+
+
+	------------------------ A P P E N D I X _ 2 ----------------------
+
+See:  AC.C  and  AC_ASM.ASM

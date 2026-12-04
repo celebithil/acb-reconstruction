@@ -1,0 +1,604 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>COSCI 170a – Information Theory</TITLE>
+</HEAD>
+<BODY>
+
+<FONT SIZE=5><P>COSCI 170a – Information Theory</P>
+<P>Prof. Martin Cohn</P>
+<P>Fabricio Pettena</P>
+
+<P>&nbsp;</P>
+</FONT><B><I><FONT SIZE=5><P>The &quot;ACB&quot; Algorithm - FINAL</P>
+</B></I></FONT><FONT SIZE=4>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<OL>
+
+</FONT><FONT SIZE=6 COLOR="#008000"><LI>Introduction</LI></OL>
+
+</FONT><FONT SIZE=4 COLOR="#008000">
+</FONT><FONT SIZE=4><P>&nbsp;</P>
+<P>&#9;ACB is a new compression algorithm created by George Buyanovsky. The acronym stands for &quot;Associative Coder of Buyanovsky&quot;, and the only documentation available is in Russian . It works by constructing a special associative dictionary that does not contain past inputs but a sorted list that can be easily used for association of new input. It is similar to LZ77, LZ88, and BWT .</P>
+<P>&#9;The motivation to study ACB is clear: take advantage of increasing computer power lately to try to achieve better compression ratios, yet at a acceptable speed. ACB can be specially interesting in applications where transmission or storage of data are very expensive but encode/decode times are not critical.</P>
+<P>The purpose of this paper is to analyze, explain and test ACB. Section 1 is this introduction, section 2 describes how the algorithm works, section 3 contains methods and results of the tests made, and section 4 contains the conclusion.</P>
+
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+</FONT><FONT SIZE=6 COLOR="#008000"><P>2&#9;Description</P>
+</FONT><FONT SIZE=4>
+<P>&nbsp;</P>
+<P>ACB compresses data by associating new symbols to a special dictionary that is actually an associative list sorted in a special manner. The algorithm organizes the past input in the list in many ways so the next input can be better matched than if it had stored past input in a simple dictionary.</P>
+<P>Perhaps a better way to understand the process is by the example below: </P>
+
+</FONT><P>Alphabet: {A, B, C}</P>
+<P>String to be coded: CACBA | ACBBCBAACBAC….</P>
+
+<P>Suppose that the first 5 symbols have been input, &quot;CACBA&quot;. We obtain four &quot;contexts&quot; by separating this string character by character. Here are our contexts:</P>
+<FONT SIZE=4>
+<P>C|ACBA</P>
+<P>CA|CBA</P>
+<P>CAC|BA</P>
+<P>CACB|A</P>
+
+</FONT><P>We order them lexicographically, right to left, starting from the character to the left of the division, to obtain our dictionary’s entries:</P>
+<FONT SIZE=4><P ALIGN="CENTER"></P></FONT>
+<P ALIGN="LEFT"><TABLE BORDER CELLSPACING=1 CELLPADDING=7 WIDTH=258>
+<TR><TD WIDTH="34%" VALIGN="TOP">
+<I><FONT SIZE=4><P ALIGN="CENTER">Order</I></FONT></TD>
+<TD WIDTH="66%" VALIGN="TOP" COLSPAN=2>
+<I><FONT SIZE=4><P ALIGN="CENTER">Sorted Entries</I></FONT></TD>
+</TR>
+<TR><TD WIDTH="34%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">1</FONT></TD>
+<TD WIDTH="33%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">C </FONT><I><FONT SIZE=4 COLOR="#ff0000">A</I></FONT></TD>
+<TD WIDTH="33%" VALIGN="TOP">
+<FONT SIZE=4><P>CBA</FONT></TD>
+</TR>
+<TR><TD WIDTH="34%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">2</FONT></TD>
+<TD WIDTH="33%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">CAC </FONT><I><FONT SIZE=4 COLOR="#ff0000">B</I></FONT></TD>
+<TD WIDTH="33%" VALIGN="TOP">
+<FONT SIZE=4><P>A</FONT></TD>
+</TR>
+<TR><TD WIDTH="34%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">3</FONT></TD>
+<TD WIDTH="33%" VALIGN="TOP">
+<I><FONT SIZE=4 COLOR="#ff0000"><P ALIGN="RIGHT">C</I></FONT></TD>
+<TD WIDTH="33%" VALIGN="TOP">
+<FONT SIZE=4><P>ACBA</FONT></TD>
+</TR>
+<TR><TD WIDTH="34%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">4</FONT></TD>
+<TD WIDTH="33%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">C </FONT><I><FONT SIZE=4 COLOR="#ff0000">AC</I></FONT></TD>
+<TD WIDTH="33%" VALIGN="TOP">
+<FONT SIZE=4><P>BA</FONT></TD>
+</TR>
+</TABLE>
+</P>
+
+<FONT SIZE=4><P ALIGN="CENTER"></P>
+<P>&#9;We denote by context what has been processed already and therefore is past. Content, on the other hand, is what still has to be encoded. George Buyanovsky uses the terms pre-history for context and post-history for content.</P>
+
+</FONT><P>Right now, our context is CACBA. We match this context on entry 3. We do this from right to left: first match an &quot;A&quot;, then a &quot;B&quot;, a &quot;C&quot;, an &quot;A&quot; and finally another &quot;C&quot;. Sometimes the current content will not be precisely matched, and we will have two possible matches N and N+1. Choosing one over another right now will not interfere with compression: it is only used to calculate the difference between the best content and context match indexes. To compress in ACB, we first match to the dictionary what we have already seen (context) to index &quot;i&quot; in the dictionary, then what are trying to encode (content) to index &quot;j&quot; in the dictionary, and we actually use in the coding the difference  &quot;j - i&quot;. Note that the decoder must be aware of whether the encoder is rounding up or down, otherwise decoding will fail.</P>
+<P>The next characters in the input string are ACBBCB… .This is currently the content to be encoded. We now associate this input to the dictionary, and realize that line 3 is the best match. Now we are going left to right from the division bar in the dictionary. We are able to match &quot;A&quot;, &quot;C&quot;, and &quot;B&quot; from the input.</P>
+<FONT SIZE=4>
+<P>&#9;</FONT>Finally, we get the compressed code: </P>
+<P>(0, 3, &quot;B&quot;) where:</P>
+<P>&#9;</P>
+
+<UL>
+
+<UL>
+<LI>3 - 3 = 0 which  is the &quot;distance between the best content and context matches.</LI>
+<LI>3 is the length of the match.</LI>
+<LI>&quot;B&quot; is the first character not matched in the dictionary.</LI></UL>
+</UL>
+
+<FONT SIZE=4>
+<P>&nbsp;</P>
+<P>Note that this method is no worse than simply storing previous input in a traditional dictionary. When encoding takes place, we have S – 1 match possibilities for S characters processed in the past, including the &quot;plain&quot; previous input. That was possible because of all the extra calculations while constructing the ACB dictionary.</P>
+
+</FONT><P>In this first coding, we have compressed 4 characters (3 matches and the first char not matched, &quot;A&quot;, in a triplet (d, l, n). The fact that our compression is poor (0.25) is a consequence of the example’s simplicity. As the dictionary grows, we get larger length matches and the ratio improves. The length ‘l’ tends to grow with the dictionary, but at any point it can be 0 too!</P>
+<P>The next step is to update the dictionary so it will contain the new symbols encoded. Recall the contexts and the state of the dictionary:</P>
+<FONT SIZE=4><P>&#9;&#9;&#9;</P></FONT>
+<P ALIGN="CENTER"><CENTER><TABLE BORDER CELLSPACING=1 CELLPADDING=7 WIDTH=441>
+<TR><TD WIDTH="42%" VALIGN="TOP">
+<I><FONT SIZE=4><P ALIGN="CENTER">Contexts</I></FONT></TD>
+<TD WIDTH="20%" VALIGN="TOP">
+<I><FONT SIZE=4><P ALIGN="CENTER">Order</I></FONT></TD>
+<TD WIDTH="39%" VALIGN="TOP" COLSPAN=2>
+<I><FONT SIZE=4><P ALIGN="CENTER">Contents</I></FONT></TD>
+</TR>
+<TR><TD WIDTH="42%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">C|ACBA</FONT></TD>
+<TD WIDTH="20%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">1</FONT></TD>
+<TD WIDTH="20%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">CA</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP">
+<FONT SIZE=4><P>CBA</FONT></TD>
+</TR>
+<TR><TD WIDTH="42%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">CA|CBA</FONT></TD>
+<TD WIDTH="20%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">2</FONT></TD>
+<TD WIDTH="20%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">CACB</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP">
+<FONT SIZE=4><P>A</FONT></TD>
+</TR>
+<TR><TD WIDTH="42%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">CAC|BA</FONT></TD>
+<TD WIDTH="20%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">3</FONT></TD>
+<TD WIDTH="20%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">C</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP">
+<FONT SIZE=4><P>ACBA</FONT></TD>
+</TR>
+<TR><TD WIDTH="42%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">CACB|A</FONT></TD>
+<TD WIDTH="20%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">4</FONT></TD>
+<TD WIDTH="20%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">CAC</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP">
+<FONT SIZE=4><P>BA</FONT></TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+<FONT FACE="Courier New" SIZE=4>
+</FONT><FONT SIZE=2><P>&nbsp;</P>
+</FONT><P>Now we append the newly coded symbols &quot;ACBB&quot; to the Contexts:</P>
+<FONT SIZE=4>
+<P>C|ACBAACBB</P>
+<P>CA|CBAACBB</P>
+<P>CAC|BAACBB</P>
+<P>CACB|AACBB</P>
+<P>CACBA|ACBB</P>
+<P>CACBAA|CBB</P>
+<P>CACBAAC|BB</P>
+<P>CACBAACB|B</P>
+
+<P>&nbsp;</P>
+</FONT><P>And we order them just like before to reconstruct the dictionary. </P><DIR>
+<DIR>
+
+<P>We get:</P>
+<FONT SIZE=4></DIR>
+</DIR>
+</FONT>
+<TABLE BORDER CELLSPACING=1 CELLPADDING=7 WIDTH=522>
+<TR><TD WIDTH="35%" VALIGN="TOP">
+<I><FONT SIZE=4><P ALIGN="CENTER">Contexts</I></FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<I><FONT SIZE=4><P ALIGN="CENTER">Order</I></FONT></TD>
+<TD WIDTH="48%" VALIGN="TOP" COLSPAN=2>
+<I><FONT SIZE=4><P ALIGN="CENTER">Entries</I></FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">C|ACBAACBB</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">1</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">CACB </FONT><I><FONT SIZE=4 COLOR="#ff0000">AA</I></FONT></TD>
+<TD WIDTH="23%" VALIGN="TOP">
+<FONT SIZE=4><P>CBB</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">CA|CBAACBB</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">2</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">CAC </FONT><I><FONT SIZE=4 COLOR="#ff0000">BA</I></FONT></TD>
+<TD WIDTH="23%" VALIGN="TOP">
+<FONT SIZE=4><P>ACBB</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">CAC|BAACBB</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">3</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<I><FONT SIZE=4 COLOR="#ff0000"><P ALIGN="RIGHT">CA</I></FONT></TD>
+<TD WIDTH="23%" VALIGN="TOP">
+<FONT SIZE=4><P>CBAACBB</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">CACB|AACBB</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">4</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">CACB </FONT><I><FONT SIZE=4 COLOR="#ff0000">AACB</I></FONT></TD>
+<TD WIDTH="23%" VALIGN="TOP">
+<FONT SIZE=4><P>B</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">CACBA|ACBB</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">5</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<I><FONT SIZE=4 COLOR="#ff0000"><P ALIGN="RIGHT">CACB</I></FONT></TD>
+<TD WIDTH="23%" VALIGN="TOP">
+<FONT SIZE=4><P>AACBB</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">CACBAA|CBB</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">6</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<I><FONT SIZE=4 COLOR="#ff0000"><P ALIGN="RIGHT">C</I></FONT></TD>
+<TD WIDTH="23%" VALIGN="TOP">
+<FONT SIZE=4><P>ACBAACBB</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">CACBAAC|BB</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="CENTER">7</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP">
+<FONT SIZE=4><P ALIGN="RIGHT">CACBA </FONT><I><FONT SIZE=4 COLOR="#ff0000">AC</I></FONT></TD>
+<TD WIDTH="23%" VALIGN="TOP">
+<FONT SIZE=4><P>BB</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP" HEIGHT=30>
+<FONT SIZE=4><P ALIGN="CENTER">CACBAACB|B</FONT></TD>
+<TD WIDTH="17%" VALIGN="TOP" HEIGHT=30>
+<FONT SIZE=4><P ALIGN="CENTER">8</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP" HEIGHT=30>
+<I><FONT SIZE=4 COLOR="#ff0000"><P ALIGN="RIGHT">CAC</I></FONT></TD>
+<TD WIDTH="23%" VALIGN="TOP" HEIGHT=30>
+<FONT SIZE=4><P>BAACBB</FONT></TD>
+</TR>
+</TABLE>
+
+<FONT SIZE=4>
+<P>&nbsp;</P>
+</FONT><P>If we were to continue coding the input string CACBAACBB|CBAACBAC…, we would match the context to dictionary index 6, match the contents &quot;CBAACB&quot; to index 3, and output (-3, 6, &quot;A&quot;) compressing 7 characters in a triplet. Now we already have a compression ratio of approximately 57%.</P>
+<FONT SIZE=4>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+</FONT><I><FONT SIZE=5><P>Analyzing the Construction of the Dictionary</P>
+</I></FONT><FONT SIZE=2>
+<P>&nbsp;</P>
+</FONT><FONT SIZE=4><P>&#9;Maintaining the ACB dictionary is very costly. The dictionary grows proportionally to the input unless it is limited somehow. However, the dictionary is just a special list that is used in a smart way. It’s size does not grow proportionally to input squared, as the example might suggest: the algorithm processes the list so it is &quot;seen&quot; that way.</P>
+<P>&#9;However, the number of computations need does grows proportionally to the input squared, at best. In theory, at every step &quot;p&quot; maintaining the dictionary is likely to be an &quot;n²&quot; operation (n = size of input already processed) since it has to be re-sorted. If some kind of &quot;fast sorting&quot; is implemented, we can consider n*log(n) instead. If &quot;S&quot; is the size of the input, &quot;n&quot; ranges from 1 to &quot;S&quot; and just for illustrative purposes, we consider the average &quot;n&quot; to be: </P>
+
+<U><P>(1 + 2 + 3 +…+ T ) </U>=</P>
+<P>&#9;     T</P>
+<U><P>T*(T + 1) / 2</U> =</P>
+<P>         T </P>
+<U><P>(T + 1)</U> .</P><DIR>
+<DIR>
+
+<P>     2</P>
+</DIR>
+</DIR>
+
+<P>Therefore, a rough, optimistic estimate of the cost of dictionary maintenance alone for inputs of size T would be, in average:</P>
+
+<U><P>(T + 1) * log (T + 1) * T  </U>= O( t²*log t ).</P>
+<P>&#9;       2&#9;</P>
+
+<P>Besides maintaining the dictionary, the algorithm must at every step search for the best context match. At step &quot;P&quot;, it must go through all entries of the dictionary, spending time proportional to &quot;n&quot; (size of input already processed) unless something like binary search is used, requiring at least O(log n) time. It also spends O(n) time to compare the current input to the current dictionary entry, and probably O(log n) to decide which entry is the best context match. By the same reasoning used for the dictionary maintenance, we would have a bound of O(T*log T), where T is the total input size, for symbol matching.</P>
+<P>In theory, both the maintenance of the dictionary and the search/comparison of new input are very costly and grow considerably with the input.</P>
+
+<P>&nbsp;</P>
+</FONT><FONT SIZE=6 COLOR="#008000"><P>3&#9;Tests and Results</P>
+</FONT><FONT SIZE=4>
+<P>&nbsp;</P>
+<P>An implementation of ACB version 2.00 was used for testing purposes. Three types of files were used for compression ratio comparison: image in &quot;GIF&quot; format, plain ASCII text and &quot;WAV&quot; sound file. They were tested at three different sizes, approximately: 10, 100 and 1000 Kb. We then used 4 different algorithms on each of these files: BZIP2, GZIP, COMPRESS (UNIX) and ACB. The former was in a MS-DOS format and was run over a DOS emulator, while the others were run on Red Hat Linux 6.0 on a Pentium II 300 Mhz machine, with 96 MB of RAM and 102 MB of virtual (swap) memory. <U>All values were measured in bytes</U>. For this first experiment the following results were obtained:</P>
+
+<P>Text Compression</P>
+<P> </P></FONT>
+<P ALIGN="CENTER"><CENTER><TABLE CELLSPACING=0 BORDER=0 CELLPADDING=2 WIDTH=404>
+<TR><TD WIDTH="36%" VALIGN="TOP" HEIGHT=16>
+<B><P ALIGN="CENTER">Original File Size</B></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">10276</B></FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">100761</B></FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">1000270</B></FONT></TD>
+</TR>
+<TR><TD WIDTH="36%" VALIGN="TOP" HEIGHT=7>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">ACB</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=7>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">2137</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=7>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">8247</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=7>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">10135</FONT></TD>
+</TR>
+<TR><TD WIDTH="36%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">GZIP</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">2229</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">10509</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">101264</FONT></TD>
+</TR>
+<TR><TD WIDTH="36%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">BZIP2</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">2381</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">9354</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">16477</FONT></TD>
+</TR>
+<TR><TD WIDTH="36%" VALIGN="TOP" HEIGHT=16>
+<FONT SIZE=4><P ALIGN="CENTER"><IMG SRC="Image1.gif" WIDTH=596 HEIGHT=288></FONT><FONT FACE="Arial" SIZE=2>COMPRESS</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">4384</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">24358</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">147105</FONT></TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+<FONT SIZE=4><P>Sound Compression</P>
+<P>   &#9; </P></FONT>
+<P ALIGN="CENTER"><CENTER><TABLE CELLSPACING=0 BORDER=0 CELLPADDING=2 WIDTH=408>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<B><P ALIGN="CENTER">Original File Size</B></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">11804</B></FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">101180</B></FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">1025516</B></FONT></TD>
+</TR>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">ACB</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">11665</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">95172</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">892723</FONT></TD>
+</TR>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">GZIP</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">11595</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">98617</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">998924</FONT></TD>
+</TR>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">BZIP2</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">12136</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">98809</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">983283</FONT></TD>
+</TR>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">COMPRESS</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">11804</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">101180</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">1025516</FONT></TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+<FONT SIZE=2><P><IMG SRC="Image2.gif" WIDTH=564 HEIGHT=253></P>
+</FONT><FONT SIZE=4>
+<P>Image Compression</P>
+<P>&#9;&#9; </P></FONT>
+<P ALIGN="CENTER"><CENTER><TABLE CELLSPACING=0 BORDER=0 CELLPADDING=2 WIDTH=408>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<B><P ALIGN="CENTER">Original File Size</B></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">9835</B></FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">100627</B></FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">1342833</B></FONT></TD>
+</TR>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">ACB</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">9864</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">100399</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">490727</FONT></TD>
+</TR>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">GZIP</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">9873</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">99918</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">1331479</FONT></TD>
+</TR>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">BZIP2</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">10305</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">101236</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">1011724</FONT></TD>
+</TR>
+<TR><TD WIDTH="37%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">COMPRESS N/A</FONT></TD>
+<TD WIDTH="19%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">0</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">0</FONT></TD>
+<TD WIDTH="21%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">0</FONT></TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+<FONT SIZE=2><P ALIGN="CENTER"><IMG SRC="Image3.gif" WIDTH=565 HEIGHT=279></P>
+</FONT><FONT SIZE=4><P>These results show ACB and BZIP with the best overall results, but most important, ACB has the best increase in compression ratio as files get larger.</P>
+<P>&#9;ACB was also compared to these other algorithms regarding its performance, on text files. For that, a script was used to measure the time interval that the implementations ACB, Compress, GZIP and BZIP2 took to compress text files of sizes 10k, 100k and 1000k approximately. The results </P>
+<P>are:</P>
+
+<P>Compression times (ms) for text files of 10, 100 and 1000 kbytes.</P></FONT>
+<P ALIGN="CENTER"><CENTER><TABLE CELLSPACING=0 BORDER=0 CELLPADDING=2 WIDTH=402>
+<TR><TD WIDTH="28%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">File Size</B></FONT></TD>
+<TD WIDTH="22%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">10276</B></FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">100761</B></FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<B><FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">1000270</B></FONT></TD>
+</TR>
+<TR><TD WIDTH="28%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">ACB</FONT></TD>
+<TD WIDTH="22%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">1040</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">1320</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">2260</FONT></TD>
+</TR>
+<TR><TD WIDTH="28%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">GZIP</FONT></TD>
+<TD WIDTH="22%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">361</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">406</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">954</FONT></TD>
+</TR>
+<TR><TD WIDTH="28%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">BZIP2</FONT></TD>
+<TD WIDTH="22%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">397</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">687</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">6600</FONT></TD>
+</TR>
+<TR><TD WIDTH="28%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">COMPRESS</FONT></TD>
+<TD WIDTH="22%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">364</FONT></TD>
+<TD WIDTH="25%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">386</FONT></TD>
+<TD WIDTH="24%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">743</FONT></TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+<FONT SIZE=2><P><IMG SRC="Image4.gif" WIDTH=558 HEIGHT=313></P>
+</FONT><FONT SIZE=4>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>Interestingly, ACB compression times are increasing at a smaller rate than it was expected, while BZIP2 shows a significant increase. For the small files, however, the overhead times to load the program into memory, etc… is predominant over the actual computation times.</P>
+<P>A suggestion from the experience above is that ACB might handle text files faster than other types of files, or that it has better performance with files that are more compressible (see below). </P>
+<P>Finally, ACB was tested with a reasonably large binary file, with 30 MB approximately. Instead of Compress, Winzip was used. Note that these comparison times have limited precision since they were obtained from programs running of different operating systems, although on the same computer. The results below do confirm, however, that ACB is slow when dealing with large files. It still maintains the best compression ratio, though.</P>
+
+<P>Compression times and ratios for large binary file (30 MB)</P>
+<P>Time in seconds, compression ratio here is output/input.</P>
+</FONT>
+<P ALIGN="LEFT"><TABLE CELLSPACING=0 BORDER=0 CELLPADDING=2 WIDTH=450>
+<TR><TD WIDTH="35%" VALIGN="TOP" HEIGHT=16><P></P></TD>
+<TD WIDTH="29%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">Time (secs)</FONT></TD>
+<TD WIDTH="36%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">Compression ratio  %</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">ACB</FONT></TD>
+<TD WIDTH="29%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">2284</FONT></TD>
+<TD WIDTH="36%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">81</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">BZIP2</FONT></TD>
+<TD WIDTH="29%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">160</FONT></TD>
+<TD WIDTH="36%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">85</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">GZIP</FONT></TD>
+<TD WIDTH="29%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">43</FONT></TD>
+<TD WIDTH="36%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">91</FONT></TD>
+</TR>
+<TR><TD WIDTH="35%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">WINZIP (pkzip)</FONT></TD>
+<TD WIDTH="29%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">50</FONT></TD>
+<TD WIDTH="36%" VALIGN="TOP" HEIGHT=16>
+<FONT FACE="Arial" SIZE=2><P ALIGN="CENTER">90</FONT></TD>
+</TR>
+</TABLE>
+</P>
+
+<FONT SIZE=2><P><IMG SRC="Image5.gif" WIDTH=494 HEIGHT=240></P>
+</FONT><FONT SIZE=4>
+<P><IMG SRC="Image6.gif" WIDTH=493 HEIGHT=240></P>
+
+<P>&#9;Results like this one are extremely discouraging. There are very limited uses for a compression tool that takes so much more time than BZIP2, GZIP or WINZIP for a gain in compression ratios of no more than 10% from the worst competitor. A note from the creator of ACB, George Buyanovsky, already suggested that performance suffered as file size increased over 100 kb. </P>
+<P>These results depend on the type and size of file chosen, and on the computer used, of course. Recall that ACB obtained acceptable performance previously, but on text files.</P>
+
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+</FONT><FONT SIZE=6 COLOR="#008000"><P>4&#9;Conclusion</P>
+</FONT><FONT SIZE=4>
+<P>&#9;</P>
+<P>It is yet hard to say for sure whether ACB is as powerful as it seems. With faster computers being introduced in the market every day, the performance issue of ACB indeed tends to become less important. If we start to see an increase in the value of storage relative to computer speed, new ways of saving space will be welcome.</P>
+<P>However, increases in storage capacity have been keeping the pace with computer power advances. If that is the case, the trade-off of better compression ratio against more coding/decoding time offered by ACB might not be a viable option. Specially since users might experience an increasing wait for large input files, due to the overhead required with the dictionary maintenance and input comparisons, as it was suggested in the theoretical model in section 2.</P>
+<P>Looking at the compression results previously obtained, anyone would recommend ACB: it has achieved the best ratios most of the times. The results also suggested that its compression ratio improves more as input grows. On the other hand, performance issues prevent ACB from being a practical compression solution. This scenario can only change if future implementations of ACB become faster or if computer processing speeds increase much faster than storage capacity.</P>
+<P>Nevertheless, ACB is a very interesting topic and an interesting example of a dictionary compression algorithm, yielding very good results on compression ratio, even with performance far from what is obtained with other common programs used nowadays.</P>
+
+<P>&nbsp;</P>
+</FONT><I><FONT SIZE=5><P>References</P>
+</I></FONT><FONT SIZE=2><DIR>
+<DIR>
+
+<P>Salomon, D. (David). Data Compression: The Complete Reference, New York, Springer, 1998.</P>
+</DIR>
+</DIR>
+
+<P>&#9;Explanation by Leonid A. Broukhis: </P>
+<P>&#9;&#9;http://www.its.caltech.edu/~bloom/news/leoacb.html</P>
+<P>&#9;</P>
+<P>Explanation by the author, George M. Buynovsky: </P>
+<P>&#9;&#9;http://www.its.caltech.edu/~bloom/news/bygeorge.html</P>
+<P>&#9;</P>
+<P>Description and comments by David Salomon, by email. </P>
+</FONT><FONT SIZE=4>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P>
+<P>&nbsp;</P></FONT></BODY>
+</HTML>

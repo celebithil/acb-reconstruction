@@ -1,0 +1,127 @@
+                                                                                                                                                   ACB
+                                                                                                                  T = swiss miss is missing...
+                                                                                                                                 unsorted                       sorted
+     Data Compression (MI-KOD)                                                                                                     s|wiss m            1    swiss |m
+                 9. Context Methods III.                                                                                          sw|iss m             2       swi|ss m
+                                                                                                                                 swi|ss m              3         s|wiss m
+                             Jan Holub
+                                                                                                                                swis|s m               4      swis|s m
+              Department of Theoretical Computer Science                                                                       swiss| m                5     swiss| m
+                   Faculty of Information Technology                                                                          swiss |m                 6        sw|iss m
+                 Czech Technical University in Prague
+                                                                                                                  the best match of context swiss m: between 2 and 3
+                                                                                                                  the best match of content: 6
+                          c Jan Holub, 2011                                                                       output: (6 − 2, 4, ‘i’)
+                                                     Evropský sociálnı́ fond.
+                                                     Praha & EU: Investujeme do vašı́ budoucnosti
+                                                                                                                  5 new entries inserted in the dictionary, all contents
+                                                                                                                  extended
+                                               MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 1/11                                                   MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 3/11
+
+
+
+
+                              ACB                                                                                                                  ACB
+ACB: G. Buyanovsky, 1994                                                                                          T = swiss miss is missing...
+ACB = Associative Coder (of) Buyanovsky                                                                                      unsorted                              sorted
+                                                                                                                                s|wiss miss i       1 swiss miss |i
+   documentation only in Russian
+                                                                                                                               sw|iss miss i        2        swiss |miss i
+   precise details still not known                                                                                           swi|ss miss i          3     swiss mi|ss i
+   context, content                                                                                                         swis|s miss i           4            swi|ss miss i
+                                                                                                                           swiss| miss i            5       swiss m|iss i
+     both unbounded
+                                                                                                                          swiss |miss i             6               s|wiss miss i
+     pairs (context, content) inserted in a dictionary                                                                  swiss m|iss i               7    swiss mis|s i
+     sorted there by contexts from right to left                                                                       swiss mi|ss i                8          swis|s miss i
+                                                                                                                      swiss mis|s i                 9   swiss miss| i
+   output: (d, l, a)
+                                                                                                                    swiss miss| i                  10         swiss| miss i
+      d – distance between the best context and the best                                                           swiss miss |i                   11              sw|iss miss i
+      content                                                                                                     the best match of context iss i: between 2 and 3
+      l – number of symbols matched                                                                               the best match of content: 8
+      a – first unmatched symbol in look-ahead buffer                                                             output: (8 − 3, 6, ‘i’)
+                                                                                                                  7 new entries inserted in the dictionary, all contents extended
+                                               MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 2/11                                                   MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 4/11
+                                  ACB                                                                                                          ACB
+ T = swiss miss is missing...
+          unsorted                                       sorted                                                     a modified version:
+       s|wiss miss is missi           1      swiss miss is |missi                                                      instead of (d, l, a) we use (d, l) and (a) ⇒ usage of
+      sw|iss miss is missi            2         swiss miss |is missi                                                   flags
+     swi|ss miss is missi             3              swiss |miss is missi
+    swis|s miss is missi              4        swiss miss i|s missi
+                                                                                                                    directory organized as a list of pointers to the text
+   swiss| miss is missi               5    swiss miss is mi|ssi
+  swiss |miss is missi                6            swiss mi|ss is missi
+                                                                                                                               swiss miss is missing
+ swiss m|iss is missi                 7                 swi|ss miss is missi
+swiss mi|ss is missi                  8     swiss miss is m|issi
+                                      ..
+                                       .
+                                                                                                                                1 2 3 4 5 6 7
+ the best match of context si: between 6 and 7
+ the best match of content: none
+ output: (0, 0, ‘n’)
+ 1 new entry inserted in the dictionary, all contents extended
+
+
+                                                 MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 5/11                                            MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 7/11
+
+
+
+
+                                  ACB                                                                                                          ACB
+      in (d, l, a) the content can have fewer symbols than l ⇒                                                      another variant:
+      like in LZ77                                                                                                    slower (extra sort for each match) but more efficient
+                                    context                             content                                       contexts matching at least k symbols ⇒ associative
+                                                          ..                                                          list
+  dictionary:                                              .
+                                                                                                                      associative list sorted by the contents
+                       ... e a s t m a n                       a b ? ? ? ? c
+                                                          ..                                                            4 xx . . . x0zzz . . . z0 . . . 4 xx . . . x0ccc . . .
+                                                           .                                                            S xx . . . x0zzz . . . z1 . . . S xx . . . x1zzz . . . z0 . . .
+                                                                                                                        5 xx . . . x1ccc . . .          5 xx . . . x1zzz . . . z1 . . .
+  input:                                                                                                               (4, b, l), where 4 is a position, b is a mismatching bit
+                               . . . (d, 4, c)                                                                         (¬b is also used), and l is number of bits between b
+  output:       ... e a s t m a n       a b a b ? ? c                                                                  and ¬b
+
+
+
+                                                 MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 6/11                                            MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 8/11
+             ACB—Context Files                                                                                               Symbol Ranking
+                                                                                                                         C   Q         C      P     C         R
+   when compressing file acb.txt, a context file
+   acb.ctx may be created                                                                                                     search buffer                    look-ahead buffer
+   file lmn.txt may be then compressed using dictionary                                                    Outline of main steps:
+   in acb.ctx                                                                                                 ranking _index = 0
+   usage:                                                                                                     scan the search buffer right to left for strings matching C
+     Author’s book and then revisions are send to editor                                                      M = the longest match (if many, take the most recent)
+     Shareware author distributes updates publicly, but                                                       m = current _order = |M |
+     only those who own the previous version can use it.
+                                                                                                              if P = R then output ranking _index ; go to . . .
+     Static dictionary trained on some texts and then
+     used for other texts from the same source.                                                               exclude P ; ranking _index = ranking _index + 1
+                                                                                                              examine the other order-m matches in the same way
+                                                                                                              if no order-m match then m = m − 1 . . .
+                                                                                                              if m = 0 then R is compared with the remaining alphabet
+                                        MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 9/11                                             MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 11/11
+
+
+
+
+                Symbol Ranking
+Symbol Ranking: P. Fenwick, 1996
+   based on experiments of C. Shannon (1951)
+     Humans predicted the next symbol in one guess
+     about 79% of the time and rarely needed more than
+     3–4 guesses. ⇒ entropy in English text 0.6–1.3 bpc
+    # of guesses:  1   2  3  4  5 >5
+    Probability:  79% 8% 3% 2% 2% 5%
+   context C of size N for a current symbol R
+   list of symbols following C with decreasing probability
+   output: position of R in the list
+   no need of escape symbols
+   If it performs well, we get a sequences of 0’s ⇒ RLE
+
+                                       MI-KOD (2010/2011) – J. Holub: 9. Context Methods III. – p. 10/11
+

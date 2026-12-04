@@ -1,0 +1,27 @@
+function	native_addr	sort	role	replaces	calls_out	called_by	status
+g113_key_gate	0x3f34	inherited	key parse plus version gate: expands the packed usage text from 0xe5483, reads the version byte and accepts byte2>>3 == 13; reject template For decompressing use ACB 1.%02d. (reject site 0x43de); 1477 B	the 1.08b key/gate front end (0x3f34)	0x9ea8,0x44f9,0x4da9,0x360c,0x9ef4,0xae28,0xa66e,0x4e01	g113_engine_session (reader 0x792a), g113_flush	MEASURED
+g113_main	0x5496	inherited	CLI entry: argc check, key parse, banner, dispatch of the b/r/l arms; prints Decompress : %s; 4354 B	the 1.08b CLI entry	0x509d,0x4e6e,0x7ed3,0x360c,0x9ea8	-	MEASURED
+g113_gate2	0x509d	inherited	decompress header gate: byte2>>3 == 13 with the same reject template (site 0x5313); 665 B	the 1.08b decompress gate	0x4da9,0x9ef4,0x3502,0x9ea8,0x4e01,0x44f9,0x351b,0xa66e	g113_main	MEASURED
+g113_abort	0x44f9	inherited	abort helper: prints Process aborted; 29 B	the 1.08b abort helper	-	g113_key_gate, g113_gate2	MEASURED
+g113_diskfull	0x4516	inherited	disk-full guard plus the catalog-record writer: 16-B record, cat_len = len(name)+9, packed stamp P, date/time; 1642 B	the 1.08b writer	0x4da9,0x3e33,0x34e8,0x9ea8,0x44f9,0xb283,0x4e01,0x70a0	g113_engine_session, g113_flush	MEASURED
+g113_catwalk	0x38cb	inherited	catalog scanner: FindFirst/FindNext, 0x710-byte prefix frame, 0x18-byte record, 2048-file and 64-MB caps; 1384 B	the 1.08b scanner	0xae28,0x9ea8,0xa66e,0x9dcc,0x44f9,0xae40,0xb2ab,0x9ef4	g113_cmd_b_dir, self	MEASURED
+g113_cmp	0x3679	inherited	catalog comparator (177 B): extension after the first dot, then size_a-size_b; enter 0x34,0 prologue; the body is byte-identical to the 1.17a and 1.23c comparators at 0x3679	the 1.02c comparator (0x364d, 177 B, different prologue and body)	qsort callback	g113_cmd_b_dir (qsort call 0x4ef4)	MEASURED (prologue; radare2 folds it into the preceding block)
+g113_cmd_b_dir	0x4e6e	inherited	directory compress wrapper: scanner plus qsort (sort call at 0x4ef4); prints Nothing do; 559 B	the 1.08b wrapper	0x38cb,0x9ea8,0x44f9,0xae40,0xae28	g113_main	MEASURED
+g113_flush	0x7c63	inherited	output/volume flush: seeds the coder window with 0x2000, calls the catalog writer; 111 B	the 1.08b flush (111 B)	0x4516,0x9c90,0x9cac	g113_main_loop	MEASURED
+g113_engine_session	0x7ed3	inherited	engine session: arena cells, code-blob CRC, reader and writer, then main_loop; prints Code size=; 1417 B	the 1.08b session	0xa66e,0x6ef1,0x792a,0xbe70,0x90d6,0x9cac,0x3f34,0x9ea8	g113_main	MEASURED
+g113_main_loop	0x8643	inherited	engine main loop: per-symbol dispatch into ctx_encode_decode and process_symbol, trie insert calls; 294 B	the 1.08b engine loop	0x8769,0x8d3a,0x936e,0x845c,0x84ec,0x7c63,0xa66e	g113_engine_session	MEASURED
+g113_walk_dispatch	0x8769	inherited	context-walk dispatcher: chooses walker A or walker B on the sign of the last-symbol cell, calls the walk preparation; 198 B	the 1.08b dispatcher	0x9cc4,0x882f,0x8acb	g113_main_loop	MEASURED
+g113_walk_a	0x882f	inherited	context walker A: compares the window byte with the last-symbol cell, emits through funnel A; 668 B	the 1.08b walker A	0x99de,0x99fc	g113_walk_dispatch	MEASURED
+g113_walk_b	0x8acb	inherited	context walker B: no dedup comparison, emits through funnel B; 623 B	the 1.08b walker B	0x99de,0x9868	g113_walk_dispatch	MEASURED
+g113_funnel_a	0x99fc	inherited	recursive in-order DFS of the context funnel with the byte-dedup filter; 566 B	the 1.08b funnel A	0x99fc	g113_walk_a, self	MEASURED
+g113_funnel_b	0x9868	inherited	recursive in-order DFS of the context funnel without the filter; 362 B	the 1.08b funnel B	0x9868	g113_walk_b, self	MEASURED
+g113_ctx_encode_decode	0x8d3a	inherited	match coder: 256-byte match scan, measure and copy calls, range_step; 797 B	the 1.08b match coder	0x9057,0x911d,0x9094,0x90d6	g113_main_loop	MEASURED
+g113_measure_match_run	0x9057	inherited	match-run measurement; 61 B	the 1.08b body (61 B)	-	g113_ctx_encode_decode	MEASURED
+g113_copy_match_run	0x9094	inherited	match-run copy; 66 B	the 1.08b body (66 B)	-	g113_ctx_encode_decode	MEASURED
+g113_range_step	0x911d	inherited	range-coder step, five arguments; 593 B; enter 0x14,0; ENCODE and DECODE arms split on the sign of the symbol argument	the 1.08b coder body	0x7cd2,0x9c3c,0x9c0c	g113_ctx_encode_decode, g113_process_symbol	MEASURED
+g113_process_symbol	0x936e	inherited	per-symbol model update: byte model, EWMA, threshold ladder 0x300/0x37f/0x457/0x56f/0x63f/0x70f/0x801, queue sifts, then range_step; 975 B	the 1.08b process_symbol	0x911d,0x9786,0x973d	g113_main_loop	MEASURED
+g113_range_renormalize	0x7cd2	inherited	range renormalizer; 204 B	the 1.08b body (204 B)	-	g113_engine_session, g113_range_step	MEASURED
+g113_range_mul_div	0x9c0c	inherited	32-bit range multiply/divide helper; 45 B	the 1.08b body	-	g113_range_step	MEASURED
+g113_range_mul_div_cf	0x9c3c	inherited	carry-flag variant of the multiply/divide helper; 82 B	the 1.08b body	-	g113_range_step	MEASURED
+g113_trie_insert_range	0x84ec	inherited	trie range insert: min(bsr(run_len + run_len/2 + 1) + 1, run_len); 343 B	the 1.08b body	-	g113_main_loop	MEASURED
+g113_insert_trie_node	0x845c	inherited	trie child-slot insert; 144 B	the 1.08b body	-	g113_main_loop	MEASURED

@@ -1,0 +1,243 @@
+
+<html><head><title>ACB, DMC, PPM, LZ - CLASSIFICATION, IDEA, COMPARISON</title></head>
+
+<body>
+<h1 align="center">ACB, DMC, PPM, LZ - CLASSIFICATION, IDEA, COMPARISON</h1>
+
+<a href="mailto:George@acb.alma-ata.su">George Buyanovsky</a>
+
+<h2>1.  Introduction</h2>
+
+ This article provides a brief overview of the existing technologies for
+compression of information and describes the place taken by ACB compression.
+The overview discusses only the technologies for building compression
+models: LZ, PPM, DMC, ACB; coding is not discussed.
+<p>
+<ul>
+<li>LZ has two basic modifications, LZ77 and LZ78 along with a large number of
+   variations. At present LZ models are widely used (zip,rar,arj,lzh,uc2...).
+   The theoretical approach for LZ models was suggested in 1977 by
+   Lempel A. Ziv J. (LZ), with software realization in the early eighties.
+
+<li>PPM, or context modelling, is based on theoretical work conducted from 1986-95
+    (T.C.Bell, J.G.Cleary, I.H.Witten, W.J.Teahan, A.Moffat ....).
+    Software realization came about in the early nineties (HA, X1, ....).
+
+<li>DMC - Several DMC, or Dynamic Markov Coding, are known, in particular,
+      Ross Williams'DHPC algorithm, as well as the DMC algorithm of
+      Cormack & Horspool, which uses many heuristics methods (as well as PPM).
+      I am not aware of industrial archivators using the DMC-technology.
+</ul>
+
+<h2>2.  LZ, PPM, ACB&lt;--&gt;DMC</h2>
+
+  When two persons speak with one another, they have to formulate their
+ideas in detail at the beginning of their conversation, but the longer
+their conversation lasts, less detail is required. Why does this happen?
+Many ideas have been expressed and are understood by conversants without
+detail.
+<p>
+<h3>2.1  LZ-compression</h3>
+
+LZ-compression substitutes the initial text with references to a dictionary;
+it seems that this scheme resembles the methodology used by two interlocutors.
+<p>
+However, with the growth of the dictionary, the number of bits
+necessary for formulating the reference grows proportionally by a binary
+logarithm to the size of the dictionary. The length of the phrases
+in the dictionary (in the simplest case, a binary tree) at the beginning
+considerably surpasses the growth of the length of the references, but after
+some saturation, the speed of their growth asymptotically tends to
+logarithmic dependence.
+The optimal size of the dictionary varies for different types of data;
+the more variable are the data, the smaller the optimal size of the
+dictionary.
+<p>
+<h3>2.2 PPM - algorithms (context modelling)</h3>
+
+The idea of context modeling is based on the fact that distribution of
+possibilities in the alphabet depends on the nearest context, in other
+words, letters are more likely to appear in a particular pattern, that
+is, next to or near other particular letters. For this technology, there
+also exist principal restrictions for the increase of a sliding frame,
+or a moving processor of data or letters, for which a context model is
+built. A small sliding frame with a corresponding meagre context model
+is optimal on variable data, for which the problem of zero frequency is
+especially acute. In the course of increasing the size of a sliding frame,
+more and more various information is processed (e.g., a text in French,
+then a text in German and then a text in Russian enters this frame),
+with the result that the distribution of possibilities widens and the
+effectiveness of context modelling (with short context) decreases quickly.
+With the increase of the context length, costs also increase exponentially.
+The transition to context-mixed models has improved the situation to some
+extent; however, the absence of theoretically substantiated schemes of
+intermingling probabilities is compensated by a large number of heuristics,
+which takes us back to the times of alchemy.
+<p>
+<h3>2.3  ACB-compression</h3>
+
+However, the brain of interlocutors in a mysterious fashion can overcome
+this barrier and can use all accumulated information through a mechanism
+called associative memory.
+<p>
+The general principle of ACB-compression is very simple: the ACB-algorithm
+puts on glasses with an associative filter and looking at the past, it sees
+not the whole frame but rather only fragments, which are close by context
+to the nearest context. Fragments or phrases of the received picture differ
+much by quality; phrases close by context are distinct in their relation to
+other phrases, less close phrases are less distinct or are not distinct at
+all. In this case, the ACB-algorithm has ideal conditions for work, in that
+it works more quickly by considering larger units, moreover, it can
+distinguish the value of phrases, through consideration of the probability
+of the appearance or use. In the case of an unlimited increase of a frame,
+ACB-compression always ensures an optimal size of a context dictionary.
+<p>
+<h3>2.4  DMC - Dynamic Markov Coding</h3>
+
+Probabilistic models with a finite number of states can be described by a
+finite automate. A set of states S (i) and a set of probabilities of
+transition P(i,j) from the state i into the state J are called Markov's
+models. Markov's Dynamic Coding (DMC) is of practical interest, in that
+it works adaptively, starting from a simple initial model and adding,
+if necessary, new states. PPM technology is a particular case of the DMC
+approach. DMC allows the construction of context models not only for
+single symbols (as with PPM and consideration of letters of the alphabet),
+but also for phrases or lines. In this sense, ACB-compression can be
+classified as a variety of the DMC approach. I am not aware of software
+realizations of DMC algorithms; I would appreciate receiving any
+information on this issue (especially software realizations for the IBM_PC).
+<p>
+<h2>3. Comparison: ACB, PPM, LZ</h2>
+
+ACB.EXE v1.14a works only in a "solid" mode, in which all files being packed
+are lined in a solid stream; this allows the most effective use the advantages
+of a large frame. The least favourable data for this solid-mode test data.
+As a rule, various information is taken into the catalogue to conduct tests.
+However, the high adaptivity of ACB-compression reduces to a minimum the
+possible loss, and on real data, the solid mode gives gain in compression in
+99% cases. Below please find a comparative table (as test files, I have
+selected those transmitted by modem):
+<p>
+Compared: ACB v1.14a, X1 v0.93e, RAR v1.54b, ZIP v2.04g<br>
+DATA -  Borland_C++_v_3.1 and GS_system_(convertor for *.ps)<br>
+(exe,asm,c,cpp,h,hpp,obj,rtf,hlp,txt,doc,rc,res,bmp,lib,dll,wav,prj,ps,....)</br>
+<pre>
+       Regim (Options):
+ ACB - default ("TAUGHT CHANNEL"-mode is not used)
+ X1  - select mode with max compression (m1/m3/m4/m1-Solid/m3-Solid/m4-Solid)
+ RAR - all Solid, max compression
+ ZIP - max compression
+
+      ACB        PPM        LZ          LZ
+      *.ACB      *.X        *.RAR       *.ZIP
+TLIB  78,232     124,950    197,383     219,503
+LIB   551,153    798,122    1,020,380   1,157,399
+BGI   80,441     91,310     88,763      111,801
+DOC   145,801    157,010    193,922     209,196
+OWL   813,594    1,306,961  1,306,723   1,569,437
+EXMPL 413,790    568,216    565,897     837,843
+GS    605,931    653,809    671,410     725,455
+      2,688,942  3,700,378  4,044,478   4,830,634
+
+Time on OWL     Pentium-100  (486SX-33)
+ACB -           232 sec.     1057 sec.
+X1  -(m4-Solid) 190 sec.     710  sec.
+RAR -           101 sec.     341  sec.
+ZIP -           77  sec.     170  sec.
+</pre>
+The non-linear nature of the gain in speed in switching to a Pentium processor
+is explained by three reasons:
+<p><ol>
+<li>Time costs for disk operations in switching over to Pentium are not
+   substantially decreased; their share for ACB is very small.
+<li>Optimization of the code for Pentium.
+<li>More effective caching of RAM, which is very critical for ACB.
+</ol>
+
+The advantage of ACB-compression can be increased if ACB is tuned to some type
+of data, using the "TAUGHT CHANNEL" mode, having created in advance the
+context from relative information. Such a possibility is only a side effect of
+this mode. Something similar occurs in choosing options in order to obtain the
+maximum compression coefficient (external information about the data type).
+This approach is good if one wants to set the world records, but is of little
+practical application.
+<p>
+<h2>4. "TAUGHT CHANNEL"</h2>
+
+The idea: in compressing information transmitted by a channel of
+          communications, all of ALL!!! the information earlier transmitted by
+          this channel is tranmitted, so that any repetitions of the data
+          transmitted in the past through the channel will be used in
+          establishing the algorithm for compression.
+<p>
+Realization: The ACB-compression algorithm was implemented in the
+             archivator ACB.EXE for Dos-WIN95 (ACB_1.14a- the latest version);
+             it was fully written on Assembler (32_Protection-mode) and
+             optimized for the Pentium processor.
+             It supports the TAUGHT CHANNEL mode.
+<p>
+Innovations: The ACB-compression algorithm is the only algorithm of
+             compression, the compression coefficient of which asymptotically
+             increases with the growth of the sliding frame. Other algorithms
+             can track not more than 8-65 Kb of the channel's background,
+             depending on the types of the data, as compared with 820 Kb
+             in ACB_1.14a.
+<p>
+<h3>4.1 Testing with "taught channel" - mode</h3>
+
+Stream of data consists of two types of data:
+- ARCHIVE COMPARISON TEST (A.C.T.) Author: JEFF GILCHRIST
+  for June, July, August, September, October;
+- and *.exe files these are different version ACB.EXE:
+<pre>
+       Regim (Options):
+ ACB - "TAUGHT CHANNEL"-mode
+ X1  - aem#
+ RAR - all Solid, max compression
+ ZIP - max compression
+
+Stream: TXT --> EXE --> TXT --> EXE .... TXT --> EXE
+
+             ACB        PPM      LZ       LZ
+Stream       *.ACB      *.X     *.RAR    *.ZIP
+of data       size      size     size     size
+A.C.T_6.95   10323     10314    12201    12199
+ACB_1.10     35605     36713    37150    37605
+A.C.T_7.95    3976     11039    13118    13121
+ACB_1.11      7903     36751    37172    37620
+A.C.T_8.95    2120     10847    12855    12849
+ACB_1.12      6963     36977    37381    37853
+A.C.T_9.95    1905     11004    12962    12949
+ACB_1.13      6123     37036    37402    37886
+A.C.T_10.95   1847     11381    13465    13480
+ACB_1.14      6873     36201    36410    36978
+             83638    238263   250116   252540
+Time (sec.)    20        28       7        5
+</pre>
+Testing was conducted on Pentium-75.
+<p>
+I will write another article on the peculiarities of using the TAUGHT CHANNEL
+mode for telecommunications purposes: in this article, I will describe
+aspects of ACB.EXE v_1.14a.
+<p>
+<h2>5.  Conclusion</h2>
+
+Pentium-100 encourages the creation of new algorithms, one of which is
+ACB-compression.
+<p>
+If you are working on the problem of data compression for communications
+channels, ACB-compression is the most effective algorithm for compressing
+the stream of various information.
+<p>
+P.S. I would welcome comments or questions from those who have different
+     points of view.
+<p>
+George Buyanovsky
+<p>
+<hr>
+Buyanovsky George<br>
+Internet E-mail:  george@acb.alma-ata.su<br>
+fax:7_3272_623-856  tel:7_3272_271-317<br>
+<hr>
+Return to the <a href="index.html">Epsilon Compression Page</a>
+</body></html>

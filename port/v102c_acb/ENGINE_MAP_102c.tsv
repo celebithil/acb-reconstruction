@@ -1,0 +1,20 @@
+function	native_addr	sort	role	replaces	calls_out	called_by	status
+parse_key	0x3578	inherited	decimal key parser for bN/bfN: volume size in Kb, one unsigned divide by 10 per digit; 104 B	the 1.01a parser (0x3578, same body)		main	MEASURED
+main	0x4c98	inherited	CLI entry: argc<3 sink, parse argv[1], dispatch the b/r/l arms; 1314 B (the 1.01a entry is 1453 B)	the 1.01a entry (0x4c98)	0x3578,0x4a18,0x486c,0x53f8	-	MEASURED
+cmd_dispatch	0x53f8	container-delta	container operation: coder and model set-up, then cmd_b or cmd_r and the engine session; the port inlines it into main	the 1.01a operation (0x5478)	0x687e,0x8814,0x5fab,0x664c,0x51c8,0x3c98,0x87a0,0x58e8	main	MEASURED
+cmd_r	0x3c98	container-delta	restore: gate A (byte 1 bit 7, For decompressing use ACB 1.00a) then gate B (byte2>>3 != 2 -> For decompressing use ACB 1.0%d?); drives the decode	the 1.01a restore (0x3c08): the second gate is new	0x4798,0x35e0,0x7084,0x8760,0x41a8,0x687e,0x47f8,0x807d	cmd_dispatch, volume_writer	MEASURED
+cmd_l	0x4a18	container-delta	listing: calls the shared header gate, then prints the catalog	the 1.01a listing (0x4a18): the gate is now shared with cmd_r	0x4798,0x7084,0x3508,0x7038,0x41a8,0x47f8,0x351f,0x687e	main	MEASURED
+cmd_b	0x41c8	container-delta	compress: writes the 12-B catalog record and the payload; the disk-full guard references the Disk full! literal (site 0x42d0)	the 1.01a compress (0x41a8)	0x3b8e,0x34ec,0x7038,0x41a8,0x76db,0x687e,0x807d,0x36fe	cmd_dispatch, volume_writer	MEASURED
+scan_walk	0x38a8	inherited	catalog scanner: FindFirst/FindNext, 0x70c-byte prefix frame, 13-B record, 2048-file and 16-MB caps	the 1.01a scanner (0x3820)	0x8760,0x7038,0x687e,0x6770,0x41a8,0x8778,0x7703,0x7084	cmd_b_dir, self	MEASURED
+cat_cmp	0x364d	inherited	catalog comparator (177 B): key = extension after the first dot, then size_a-size_b; the body is byte-identical to the 1.01a comparator at 0x364d	the 1.01a comparator (0x364d, same 177 B)	qsort callback	cmd_b_dir (qsort call 0x4899)	MEASURED
+cmd_b_dir	0x486c	inherited	directory compress wrapper: scanner plus qsort (sort call at 0x4899)	the 1.01a wrapper (0x4868)	0x38a8,0x7410,0x7038,0x41a8,0x67aa,0x6770	main	MEASURED
+volume_writer	0x522e	inherited	per-volume writer: seeds the coder window with 0x2000 and enters cmd_b; the port inlines it into cmd_b	the 1.01a writer (0x52ae)	0x41c8,0x6630,0x664c,0x687e	cmd_dispatch	MEASURED
+coder_session	0x58e8	inherited	engine session: drives the encode loop and the decode loop; 307 B	the 1.01a session (0x5958)	0x5a1b,0x5c0f,0x6178,0x6664,0x64c8,0x522e,0x687e	cmd_dispatch	MEASURED
+encode_loop	0x5c0f	inherited	main_loop, encode direction: context walk, ctx_encode_decode, range_step; 722 B	the 1.01a loop (0x5d88, 706 B)	0x5ee8,0x6018,0x5f4a,0x5fab	coder_session	MEASURED
+decode_loop	0x6178	container-delta	decode direction: two decode calls on one shared code cursor; 577 B; the cursor cap moves to min((cat_len+256)*2, 8208)	the 1.01a loop (0x6309, 651 B): the cap formula is new	0x6018,0x63b9	coder_session	MEASURED
+measure_match_run	0x5ee8	inherited	match-run measurement; 98 B	the 1.01a body (0x604a, same 98 B)	-	encode_loop	MEASURED
+copy_match_run	0x5f4a	inherited	match-run copy; 97 B	the 1.01a body (0x60ac, same 97 B)	-	encode_loop	MEASURED
+range_step	0x6018	container-delta	range-coder step, five arguments; 351 B; the TPC weight step is a full 64-bit multiply and the f6 CRC guard is removed	the 1.01a step (0x617c, 397 B)	0x529d,0x65f0,0x65c8	encode_loop, decode_loop	MEASURED
+range_renormalize	0x529d	inherited	range renormalizer; 208 B	the 1.01a body (0x531d, same 208 B)	-	cmd_dispatch, range_step	MEASURED
+range_mul_div	0x65c8	inherited	32-bit range multiply/divide helper; 40 B (the 1.01a body is 48 B)	the 1.01a body (0x67d8)	-	range_step	MEASURED
+range_mul_div_cf	0x65f0	inherited	carry-flag variant of the multiply/divide helper; 62 B (the 1.01a body is 86 B)	the 1.01a body (0x6808)	-	range_step	MEASURED

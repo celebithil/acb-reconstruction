@@ -1,0 +1,52 @@
+# =============================================================================
+# re_acb — git attributes
+#
+# WHY THIS FILE EXISTS
+#  A byte-exact native capture must never be line-ending-normalised. Many tracked
+#  files are DOS text with `CR CR LF` (the native console dumps); a `* text=auto`
+#  convention or a `core.autocrlf=true` checkout would rewrite them and silently
+#  destroy every byte comparison made against them. So the capture classes are
+#  pinned `-text` (no conversion, ever) and the true binaries are pinned `binary`.
+# =============================================================================
+
+# --- true binaries: no diff, no merge, no text conversion ---------------------
+# reference archives, their expected restores, and the flat memory images
+*.ACB  binary
+*.acb  binary
+*.Z   binary
+*.z   binary
+*.AC  binary
+*.BIN  binary
+*.bin  binary
+*.flat binary
+# executables and disk images (mostly ignored, listed for a stray tracked copy)
+*.EXE  binary
+*.exe  binary
+*.COM  binary
+*.com  binary
+*.IMG  binary
+*.img  binary
+# the raw source material kept under materials/
+*.djvu binary
+*.pdf  binary
+*.gif  binary
+# the donor docs set (PNG page renders; Word-97 binary .DOC saves)
+*.png  binary
+*.DOC  binary
+*.zip  binary
+*.rar  binary
+# built port binaries (ignored by .gitignore, pinned here against a stray add)
+port/*/acb   binary
+port/*/ac    binary
+
+# --- byte-exact DOS captures: keep bytes as-is, but allow diffing -------------
+# `-text` is the load-bearing part: no CRLF/CR conversion on checkout. `.LST`
+# and `.LOG` are the native listings/logs the corpus reports compare against;
+# `.ACP` and `.OUT`/`.out` are console captures of the same kind.
+*.LST  -text
+*.lst  -text
+*.LOG  -text
+*.log  -text
+*.ACP  -text
+*.OUT  -text
+*.out  -text
