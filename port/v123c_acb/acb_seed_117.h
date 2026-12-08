@@ -26,24 +26,28 @@
  *   +0x58C "PATH"
  *   +0x5C8 "\nHeap is corrupted\n"; the two bytes 0xD1 0x8F after it belong to
  *          the following table, not to the string
+ *   +0x90C "\r\nStack Overflow\r\n$"
  * HOW IT IS CONSUMED: cell by cell, by absolute DS address -- the u32 census
  * finds one reference each for the ladder (0xC6B4) and for the five message
  * strings (0xC6DC/0xC6EF/0xC705/0xC722/0xC73A), while the island base
  * 0xC640 has no reference at all.  That is why the whole block must stay a
  * byte-exact image at the same layout.
- *   +0x90C "\r\nStack Overflow\r\n$"
  * Everything else is the Borland C++/DOS runtime's own .data: zero fills,
  * integer cells, and a nine-entry table at +0x1B8 of {u32 offset, u32
  * selector}.  All nine selectors are 0x2B (the DPMI flat code selector) and
  * the offsets step by 2 over DS 0x6E40..0x6E50: the nine two-byte
- * "push cs; pop ss" slots that precede the RTL x87-detect body (fninit ...
- * at 0x6E52, which writes the precision cell at island+0x11C).  The second
- * field is a SELECTOR, not the length 43, and the slots are code, not help
- * text.  The table base has no absolute XREF; the slot range is consulted by
- * the RTL's DPMI switcher at flat 0xDE7 ("sub edx, 0x6E40; cmp edx, 0x10;
- * jbe"), which all five rung images carry with their own slot base
- * (0x6B5C/0x6E40/0x73B0/0x70B0/0x70D0).  Nothing in the ACB coder reads it.
- * The region mixes strings, pointers and scalars, so it
+ * "push cs; pop ss" slots that fall through into the RTL x87-precision body
+ * (fninit ... at 0x6E52; the precise run leaves ecx=3, a forced no-FPU run
+ * leaves ecx=0, stored at DS 0xC75C).  The second field is a SELECTOR, not
+ * the length 43, and the slots are code, not help text.  Measured on the
+ * native at runtime, watchpoints armed at reset, positive control (DS:0xC6B4
+ * read by the rep movsd at flat 0x81B3) firing in the same interval: the
+ * table and the slots are read ZERO times, while the body is entered by one
+ * direct near call 0x6E52 from the C-runtime startup at runtime 0x13A, which
+ * bypasses them; the "sub edx, 0x6E40; cmp edx, 0x10" check at flat 0xDE7 is
+ * a stub-side value-provenance test, not a table read.  So in this build the
+ * table is orphaned RTL scaffolding.  The region mixes strings, pointers
+ * and scalars, so it
  * stays a raw snapshot: literals cannot preserve the non-string bytes, and
  * this array IS the native .data image at DS:0xC640. */
 static const unsigned char acb_seed_117_data[2352] = {
