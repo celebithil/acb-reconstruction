@@ -23,7 +23,15 @@
  * DS:0xC3D4 have ZERO references; the native's own config is a 154-byte
  * block at DS:0xC6B4 (10 weights {1427,308,153,94,30,18,9,5,2,1}, sum 2047,
  * then five strings), and DS:0xC3D4 holds 1.17a listing text.  So this
- * 100-byte blob is a port-only snapshot for the retained g113 engine. === */
+ * 100-byte blob is a port-only snapshot for the retained g113 engine.
+ * DYNAMIC (native 1.17a bf36f564..., one boot, -rtc 1997-04-25, -icount 10):
+ * a real "r C:\ARCH.ACB C:\RT1" decode (7335 B -> 26639 B, md5 273640ac...)
+ * wrote NOTHING to the 138-byte 1.13b block at DS:0xC3D4 -- 18 hardware Z2
+ * write watchpoints (len 8, covering 0xC3D4..0xC464) had zero hits from
+ * before the first stream read to the operation's " Time =" site, while a
+ * decode-phase control on the model total DS:0x1E154 fired.  The 160 bytes
+ * at DS:0xC3D4 are identical before and after and equal the 1.17a listing
+ * text ("Size ... Date ... Time ... Attr ... Name"). === */
 static const char acb_seed_v117_code[1745] =
     "                 Associative Coder by Buyanovsky\n"
     "ACB 1.13b Copyright(c) 1994-95 Buyanovsky Georgii & Nuserov Timur 8.22.1995\n"

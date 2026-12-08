@@ -65,10 +65,21 @@ pins are the release anchors"), reproduced bit-exactly with gcc 16.2.1 (the
 
 ## Seeds (`acb_seed*.h`)
 
-Frozen `.data` dumps of the native binaries — provenance artifacts. The seed
+Frozen `.data` images read off the native binaries — provenance artifacts, not
+invented tables. Three classes sit here: (1) the rung's DEC window (`0x2010` B
+of static `.data`, re-seeded from the seed before the coder runs — once per
+process on 1.01a/1.02c, at every API entry on 1.08b — because the twin uses
+the same cells as scratch); (2) the rung's own data island (`acb_seed_117.h` /
+`acb_seed_123.h`, 2352/2416 B: messages, the length model's initial-frequency
+ladder, Borland RTL cells); (3) the 1.13b-era text/config blobs, which only
+the retained `g113` twin consumes — measured, DS `0x9BA0`/`0xC3D4` have zero
+references in the 1.17a/1.23c/1.29b/2.00c images; the 1.29b/2.00c binaries
+refuse a 1.13b archive at the version gate, and a 1.17a run under the gdbstub
+wrote nothing into `DS:0xC3D4`, so re-seeding them is port-only. The seed
 headers are additive neighbours, not an include hierarchy: `acb_seed.h` (all
 rungs) + `acb_seed_117.h` (v117a+) + `acb_seed_123.h` (v123c+); v108b has no
-seed header — its five tables sit inline in `ac_port.c`. Byte-equal across
+seed header — its seed data sits inline in `ac_port.c` (the `0x2010` window,
+the six weights and the 512-entry template-init array). Byte-equal across
 rungs: v129b == v200c for all three seed headers.
 
 ## Census (engine layer `ac_port.c`, re-measured)
@@ -84,9 +95,9 @@ rungs: v129b == v200c for all three seed headers.
   binary-neutral but moves the source-text body hashes (6 TSV rows:
   `g123_ctx_encode_decode` / `g123_process_symbol` in v123c, v129b, v200c,
   each ×3).
-- Tree size (`wc -l`): `ac_port.c` **38 293** lines, `acb.c` **20 866**, seed
-  headers **38 326** — **97 485** tracked lines across those three layers (the
-  whole tracked `.c`+`.h` under `port/` is **99 402** lines; the excluded
+- Tree size (`wc -l`): `ac_port.c` **38 337** lines, `acb.c` **20 877**, seed
+  headers **4 499** — **63 713** tracked lines across those three layers (the
+  whole tracked `.c`+`.h` under `port/` is **65 658** lines; the excluded
   corpus inputs include `ref/SRC.C`, a `.C`-suffixed source outside this
   `.c`+`.h` total, so the number stands).
 - **52 % of the engine-layer function instances (475 of 914) belong to a group
