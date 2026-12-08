@@ -4,6 +4,36 @@
  * to the 1.23c flat image (67448 B, md5 10e1fd20b9d845a2407916047ff856cf, per
  * ENGINE_MAP_123c.md) at DS:0xCC00 (= flat 0xfe08); data md5
  * a8fade21f89bb9e394acf548660590fa. */
+/* DECODED MEANING (offsets are this array's own; the map describes bytes):
+ *   +0x000 " %-9u bits.\n"            (tail of a message cut by the island base)
+ *   +0x00D "Invalid password !!"
+ *   +0x021 "Found Error !!!  %u bits corrected !!!\n"
+ *   +0x049 "Error not found."
+ *   +0x05C "Context is saved."
+ *   +0x070 23 x u32 {2662,633,321,185,77,40,24,22,18,15,13,10,7,5,3,3,2,2,2,1,
+ *          1,1}, sum 4048 -- the template/LCP model's INITIAL FREQUENCIES: the
+ *          twin copies them from 52336 (= this island's base 52224 + 0x70) and
+ *          calls g123_tpl_adjust(i) cfg[i] times.  The SAME 23 values are
+ *          seeded separately on 1.29b/2.00c as acb_seed_129/200_config
+ *          (A_CONFIG), so that table is this island's ladder lifted out.
+ *   +0x0CC " Data size= %-10u\n"
+ *   +0x0DF "ACB.EXE CRC Error !!!"
+ *   +0x0F5 "Code size= %u  Ratio = %u%% "
+ *   +0x112 " Time = %d sec.            \n"
+ *   +0x138 "Passed... %-10u bytes\r"
+ *   +0x260 "Floating point not loaded"
+ *   +0x315 "(null)"
+ *   +0x324 "Floating point not loaded"
+ *   +0x5CC "PATH"
+ *   +0x608 "\nHeap is corrupted\n"; the two bytes 0x41 0x95 after it belong to
+ *          the following table, not to the string
+ *   +0x94C "\r\nStack Overflow\r\n$"
+ * Everything else is the Borland C++/DOS runtime's own .data: zero fills,
+ * integer cells, and a nine-pair (u32 DS-pointer, u32 43) table at +0x1F8
+ * (pointers 0x73B0..0x73C0 step 2, i.e. INTO the program text above the
+ * island, not into it).  The region mixes strings, pointers and scalars, so it
+ * stays a raw snapshot: literals cannot preserve the non-string bytes, and
+ * this array IS the native .data image at DS:0xCC00. */
 static const unsigned char acb_seed_123_data[2416] = {
     0x20,0x25,0x2d,0x39,0x75,0x20,0x62,0x69,0x74,0x73,0x2e,0x0a,0x00,0x49,0x6e,0x76,
     0x61,0x6c,0x69,0x64,0x20,0x70,0x61,0x73,0x73,0x77,0x6f,0x72,0x64,0x20,0x21,0x21,

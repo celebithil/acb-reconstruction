@@ -239,7 +239,7 @@ static void g113_exit_walk(void) { }
 /* was g113_seed_buffers */
 static void g113_seed_image_blobs(void) {
     memcpy(g113_mem + 39840, acb_seed_v117_code, sizeof(acb_seed_v117_code)); /* 1745 B */
-    memcpy(g113_mem + 50132, acb_seed_v117_config, sizeof(acb_seed_v117_config)); /* 100 B */
+    memcpy(g113_mem + 50132, &acb_seed_v117_config, sizeof(acb_seed_v117_config)); /* 100 B */
 }
 
 /* role: movsd_words (R32) - copy a run of dwords forward; the counter is in dwords
@@ -3908,7 +3908,19 @@ static void g123_seed_image_blobs(void) {
 
 }
 
-/* the 2.00c data island: the seed tables only the 2.00c engine reads (data, not a function) */
+/* The 2.00c seed tables, in the native .data layout (A_CONFIG 51580,
+ * shifts 51796, progress format 51808):
+ *   - config[23]  the template/LCP model's INITIAL FREQUENCY LADDER (23
+ *                 classes, sum 4048): g200_session_init copies it out
+ *                 and calls g200_length_model_update(i) cfg[i] times.
+ *                 The SAME 23 values sit in the 1.23c island at +0x70
+ *                 (that twin applies them with g123_tpl_adjust) --
+ *                 one distribution, two carriers.
+ *   - shifts[3]   {10,6,4}: a depth-indexed shift ladder (index =
+ *                 [A_DEPTH]>>5, applied as tmp >>= n in the coder's
+ *                 estimate path).
+ *   - ladfmt[]    "Passed... %-10u bytes\r": the encoder's progress line,
+ *                 printed every 2048 output bits with the byte count. */
 
 static const u32 acb_seed_200_config[23] = {
     2662, 633, 321, 185, 77, 40, 24, 22, 18, 15, 13, 10, 7, 5, 3, 3, 2, 2, 2, 1, 1, 1, 1

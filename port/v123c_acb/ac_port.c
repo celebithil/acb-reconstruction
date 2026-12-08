@@ -198,7 +198,7 @@ static void g113_exit_walk(void) { }
 /* was g113_seed_buffers */
 static void g113_seed_image_blobs(void) {
     memcpy(g113_mem + 39840, acb_seed_v117_code, sizeof(acb_seed_v117_code)); /* 1745 B */
-    memcpy(g113_mem + 50132, acb_seed_v117_config, sizeof(acb_seed_v117_config)); /* 100 B */
+    memcpy(g113_mem + 50132, &acb_seed_v117_config, sizeof(acb_seed_v117_config)); /* 100 B */
 }
 
 /* role: movsd_words (R32) - copy a run of dwords forward; the counter is in dwords

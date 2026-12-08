@@ -3,6 +3,34 @@
  * carried forward unchanged by this rung: byte-identical to the 1.17a flat
  * image (65912 B, md5 4eb64524155eab1f4d30d406730ee615, per ENGINE_MAP_117a.md)
  * at DS:0xC640 (= flat 0xf848); data md5 89c8993083666516ae141c8e9d14c2e7. */
+/* DECODED MEANING (offsets are this array's own; the map describes bytes):
+ *   +0x000 "u bits.\n"                (tail of a message cut by the island base)
+ *   +0x009 "Invalid password !!"
+ *   +0x01D "Found Error !!!  %u bits corrected !!!\n"
+ *   +0x045 "Error not found."
+ *   +0x060 "Context is saved."
+ *   +0x074 10 x u32 {1427,308,153,94,30,18,9,5,2,1}, sum 2047 -- the 1.17a
+ *          template/LCP model's INITIAL FREQUENCIES: the twin copies them from
+ *          50868 (= this island's base 50752 + 0x74) and calls
+ *          g117_tpl_adjust(i) cfg[i] times
+ *   +0x09C " Data size= %-10u\n"      (the five-string message block starts here)
+ *   +0x0AF "ACB.EXE CRC Error !!!"
+ *   +0x0C5 "Code size= %u  Ratio = %u%% "
+ *   +0x0E2 " Time = %d sec.       \n"
+ *   +0x0FA "Passed... %-2u %% \r"
+ *   +0x220 "Floating point not loaded"
+ *   +0x2D5 "(null)"
+ *   +0x2E4 "Floating point not loaded"
+ *   +0x58C "PATH"
+ *   +0x5C8 "\nHeap is corrupted\n"; the two bytes 0xD1 0x8F after it belong to
+ *          the following table, not to the string
+ *   +0x90C "\r\nStack Overflow\r\n$"
+ * Everything else is the Borland C++/DOS runtime's own .data: zero fills,
+ * integer cells, and a nine-pair (u32 DS-pointer, u32 43) table at +0x1B8
+ * (pointers 0x6E40..0x6E50 step 2, i.e. INTO the program text above the
+ * island, not into it).  The region mixes strings, pointers and scalars, so it
+ * stays a raw snapshot: literals cannot preserve the non-string bytes, and
+ * this array IS the native .data image at DS:0xC640. */
 static const unsigned char acb_seed_117_data[2352] = {
     0x75,0x20,0x62,0x69,0x74,0x73,0x2e,0x0a,0x00,0x49,0x6e,0x76,0x61,0x6c,0x69,0x64,
     0x20,0x70,0x61,0x73,0x73,0x77,0x6f,0x72,0x64,0x20,0x21,0x21,0x00,0x46,0x6f,0x75,

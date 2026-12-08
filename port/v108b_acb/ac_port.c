@@ -1792,6 +1792,18 @@ static u32 code_chunk_transfer(u32 bitpos) {
 
 static const u32 initial_tpl_weights[6] = {270, 33, 11, 3, 2, 1};
 
+/* The 1.08b TEMPLATE-MODEL seed, in the native .data order.  Entries 0..5 are
+ * the 6 initial frequencies {270,33,11,3,2,1} (sum 320), applied below as
+ * tpl_adjust_step6(i) entry[i] times.  The remaining 506 entries are the 1.08b
+ * .data TEXT BLOCK packed as dwords: measured, entries 6..511 are byte-for-byte
+ * the native 1.08b flat image at DS:0xBE3C (2024/2024 B).  Its first 114 bytes
+ * are exactly the 1.13b config's string block (" Data size= %-10u\n",
+ * "ACB.EXE CRC Error !!!", ...), and the rest continues with the RTL's own
+ * tables -- i.e. this is the region family the 1.13b twin splits into
+ * acb_seed_v113_code (text at DS:0x9BA0) and acb_seed_v113_config (weights +
+ * strings at DS:0xC3D4).  No code path reads past entry 5, yet `nm -S` shows
+ * the whole 2048-byte OBJECT emitted, so the tail is inert but part of the
+ * pinned image and must not be trimmed here. */
 static const u32 G108_TPL_INIT[512] = {
     270u, 33u, 11u, 3u, 2u, 1u, 1952531488u, 1769152609u, 540894586u, 808529189u, 1090521717u, 1160659523u, 1126188376u, 1159742290u, 1919906418u, 555819296u,
     1685013248u, 1769152613u, 540894586u, 538998053u, 1769234770u, 540876911u, 623211813u, 1411383328u, 543518057u, 1680154685u, 1667592992u, 538976302u, 538976288u, 1632632842u, 1684370291u, 539897390u,
