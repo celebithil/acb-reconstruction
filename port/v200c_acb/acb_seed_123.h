@@ -31,10 +31,17 @@
  *          the following table, not to the string
  *   +0x94C "\r\nStack Overflow\r\n$"
  * Everything else is the Borland C++/DOS runtime's own .data: zero fills,
- * integer cells, and a nine-pair (u32 DS-pointer, u32 43) table at +0x1F8
- * (pointers 0x73B0..0x73C0 step 2 -- the Borland RTL x87 FPU-precision
- * probe: push cs/pop ss x9, fninit/fnstcw/fld1/fldz; it writes the
- * precision cell at island+0x15C; NOT help text).  The region mixes strings, pointers and scalars, so it
+ * integer cells, and a nine-entry table at +0x1F8 of {u32 offset, u32
+ * selector}.  All nine selectors are 0x2B (the DPMI flat code selector) and
+ * the offsets step by 2 over DS 0x73B0..0x73C0: the nine two-byte
+ * "push cs; pop ss" slots that precede the RTL x87-detect body (fninit ...
+ * at 0x73C2, which writes the precision cell at island+0x15C).  The second
+ * field is a SELECTOR, not the length 43, and the slots are code, not help
+ * text.  The table base has no absolute XREF; the slot range is consulted by
+ * the RTL's DPMI switcher at flat 0xDE7 ("sub edx, 0x73B0; cmp edx, 0x10;
+ * jbe"), which all five rung images carry with their own slot base
+ * (0x6B5C/0x6E40/0x73B0/0x70B0/0x70D0).  Nothing in the ACB coder reads it.
+ * The region mixes strings, pointers and scalars, so it
  * stays a raw snapshot: literals cannot preserve the non-string bytes, and
  * this array IS the native .data image at DS:0xCC00. */
 static const unsigned char acb_seed_123_data[2416] = {

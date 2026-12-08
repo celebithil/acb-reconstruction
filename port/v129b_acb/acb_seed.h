@@ -24,7 +24,10 @@
  * DS:0xC3D4 have ZERO references on 1.17a/1.23c/1.29b/2.00c, so the re-seed
  * of these two blobs is port-only -- it feeds the retained g113 engine,
  * whose scratch they are; the rung's own engine is seeded from its own
- * tables. === */
+ * tables.  Confirmed dynamically on the released 1.29b and 2.00c binaries: a
+ * 1.13b archive is refused at the version gate ("For decompressing use ACB
+ * 1.13." / "Process aborted", version_gate/gate/byte_68.LOG), so the 1.13b
+ * decode path never runs there either. === */
 static const char acb_seed_v117_code[1745] =
     "                 Associative Coder by Buyanovsky\n"
     "ACB 1.13b Copyright(c) 1994-95 Buyanovsky Georgii & Nuserov Timur 8.22.1995\n"
