@@ -3911,7 +3911,12 @@ static void g123_seed_image_blobs(void) {
  *                 and calls g129_length_model_update(i) cfg[i] times.
  *                 The SAME 23 values sit in the 1.23c island at +0x70
  *                 (that twin applies them with g123_tpl_adjust) --
- *                 one distribution, two carriers.
+ *                 one distribution, two carriers.  Each unit is applied
+ *                 as +4 (the 0x93B0 class), so the seed leaves 4*cfg[i];
+ *                 sum 4048 <= ring 4096, so init never evicts.  A_CONFIG is
+ *                 a PORT-chosen flat address (51580 = 0xC97C): the native
+ *                 1.29b table is at DS:0xC95C, i.e. this twin runs on the
+ *                 2.00c map (+0x20, like its window 0xA0F0 -> 0xA110).
  *   - shifts[3]   {10,6,4}: a depth-indexed shift ladder (index =
  *                 [A_DEPTH]>>5, applied as tmp >>= n in the coder's
  *                 estimate path).

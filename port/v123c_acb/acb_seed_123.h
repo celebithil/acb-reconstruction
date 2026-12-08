@@ -13,7 +13,9 @@
  *   +0x070 23 x u32 {2662,633,321,185,77,40,24,22,18,15,13,10,7,5,3,3,2,2,2,1,
  *          1,1}, sum 4048 -- the template/LCP model's INITIAL FREQUENCIES: the
  *          twin copies them from 52336 (= this island's base 52224 + 0x70) and
- *          calls g123_tpl_adjust(i) cfg[i] times.  The SAME 23 values are
+ *          calls g123_tpl_adjust(i) cfg[i] times; each call adds +4 to the
+ *          class weight, so the seed leaves 4*W[i]; sum 4048 = ring
+ *          4096 - 48, so the init never evicts.  The SAME 23 values are
  *          seeded separately on 1.29b/2.00c as acb_seed_129/200_config
  *          (A_CONFIG), so that table is this island's ladder lifted out.
  *   +0x0CC " Data size= %-10u\n"
@@ -30,8 +32,9 @@
  *   +0x94C "\r\nStack Overflow\r\n$"
  * Everything else is the Borland C++/DOS runtime's own .data: zero fills,
  * integer cells, and a nine-pair (u32 DS-pointer, u32 43) table at +0x1F8
- * (pointers 0x73B0..0x73C0 step 2, i.e. INTO the program text above the
- * island, not into it).  The region mixes strings, pointers and scalars, so it
+ * (pointers 0x73B0..0x73C0 step 2 -- the Borland RTL x87 FPU-precision
+ * probe: push cs/pop ss x9, fninit/fnstcw/fld1/fldz; it writes the
+ * precision cell at island+0x15C; NOT help text).  The region mixes strings, pointers and scalars, so it
  * stays a raw snapshot: literals cannot preserve the non-string bytes, and
  * this array IS the native .data image at DS:0xCC00. */
 static const unsigned char acb_seed_123_data[2416] = {

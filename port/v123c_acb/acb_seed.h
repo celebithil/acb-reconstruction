@@ -19,7 +19,12 @@
  * 0xC90D/0xC9CB on 1.29b and 0xC92D/0xC9EB on 2.00c, so this blob cannot be
  * sourced from any rung's own image -- it is the twin's snapshot (the
  * self-CRC text block whose CRC must be 0xC73F38D3, plus the 6 template
- * weights {270,33,11,3,2,1}, sum 320, and the message strings). === */
+ * weights {270,33,11,3,2,1}, sum 320, and the message strings).
+ * Reference census on the rung's own image (u32 and u16): DS:0x9BA0 and
+ * DS:0xC3D4 have ZERO references on 1.17a/1.23c/1.29b/2.00c, so the re-seed
+ * of these two blobs is port-only -- it feeds the retained g113 engine,
+ * whose scratch they are; the rung's own engine is seeded from its own
+ * tables. === */
 static const char acb_seed_v117_code[1745] =
     "                 Associative Coder by Buyanovsky\n"
     "ACB 1.13b Copyright(c) 1994-95 Buyanovsky Georgii & Nuserov Timur 8.22.1995\n"

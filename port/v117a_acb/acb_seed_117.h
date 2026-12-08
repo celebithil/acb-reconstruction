@@ -12,7 +12,9 @@
  *   +0x074 10 x u32 {1427,308,153,94,30,18,9,5,2,1}, sum 2047 -- the 1.17a
  *          template/LCP model's INITIAL FREQUENCIES: the twin copies them from
  *          50868 (= this island's base 50752 + 0x74) and calls
- *          g117_tpl_adjust(i) cfg[i] times
+ *          g117_tpl_adjust(i) cfg[i] times; each call adds +4 to the class
+ *          weight (native 0x93B0), so the seed leaves 4*W[i]; sum 2047 =
+ *          ring 2048 - 1, so the init never evicts a class
  *   +0x09C " Data size= %-10u\n"      (the five-string message block starts here)
  *   +0x0AF "ACB.EXE CRC Error !!!"
  *   +0x0C5 "Code size= %u  Ratio = %u%% "
@@ -27,8 +29,9 @@
  *   +0x90C "\r\nStack Overflow\r\n$"
  * Everything else is the Borland C++/DOS runtime's own .data: zero fills,
  * integer cells, and a nine-pair (u32 DS-pointer, u32 43) table at +0x1B8
- * (pointers 0x6E40..0x6E50 step 2, i.e. INTO the program text above the
- * island, not into it).  The region mixes strings, pointers and scalars, so it
+ * (pointers 0x6E40..0x6E50 step 2 -- the Borland RTL x87 FPU-precision
+ * probe: push cs/pop ss x9, fninit/fnstcw/fld1/fldz; it writes the
+ * precision cell at island+0x11C; NOT help text).  The region mixes strings, pointers and scalars, so it
  * stays a raw snapshot: literals cannot preserve the non-string bytes, and
  * this array IS the native .data image at DS:0xC640. */
 static const unsigned char acb_seed_117_data[2352] = {

@@ -18,7 +18,12 @@
  * DS:0xC649/0xC6EF, not at the 1.13b 0xC369/0xC3FF, so this blob cannot be
  * sourced from the 1.17a image -- it is the twin's snapshot (the self-CRC text
  * block whose CRC must be 0xC73F38D3, plus the 6 template weights {270,33,11,
- * 3,2,1}, sum 320, and the message strings). === */
+ * 3,2,1}, sum 320, and the message strings).
+ * Reference census on the 1.17a image (u32 and u16): DS:0x9BA0 and
+ * DS:0xC3D4 have ZERO references; the native's own config is a 154-byte
+ * block at DS:0xC6B4 (10 weights {1427,308,153,94,30,18,9,5,2,1}, sum 2047,
+ * then five strings), and DS:0xC3D4 holds 1.17a listing text.  So this
+ * 100-byte blob is a port-only snapshot for the retained g113 engine. === */
 static const char acb_seed_v117_code[1745] =
     "                 Associative Coder by Buyanovsky\n"
     "ACB 1.13b Copyright(c) 1994-95 Buyanovsky Georgii & Nuserov Timur 8.22.1995\n"
