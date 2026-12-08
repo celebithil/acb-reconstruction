@@ -1671,12 +1671,20 @@ static u8 *acb_scan_build_text(u32 *out_total_len, u32 *out_cat_len) {
         {
             const char *ps = getenv("ACB_PRESORT");
             if (ps && *ps) {
-                u32 dst[ACB_SCAN_MAX_RECS];
-                u32 used[ACB_SCAN_MAX_RECS];
-                struct acb_scan_rec tmp[ACB_SCAN_MAX_RECS];
+        /* THE THREE TABLES ARE HEAP, NOT STACK. Avoids large stack frames that can
+         * overflow on runs with many files (e.g. TMF cases). */
+                u32 *dst = (u32 *)malloc((size_t)ACB_SCAN_MAX_RECS * sizeof *dst);
+                u32 *used = (u32 *)malloc((size_t)ACB_SCAN_MAX_RECS * sizeof *used);
+                struct acb_scan_rec *tmp = (struct acb_scan_rec *)
+                    malloc((size_t)ACB_SCAN_MAX_RECS * sizeof *tmp);
                 u32 n = 0, x;
                 const char *q = ps;
                 int bad = 0;
+                if (!dst || !used || !tmp) {
+                    fprintf(stderr, "acb: ACB_PRESORT refused: out of memory\n");
+                    free(tmp); free(used); free(dst);
+                    exit(64);
+                }
                 for (x = 0; x < ACB_SCAN_MAX_RECS; x++) used[x] = 0;
                 while (*q && n < ACB_SCAN_MAX_RECS) {
                     char *endp;
@@ -1689,17 +1697,20 @@ static u8 *acb_scan_build_text(u32 *out_total_len, u32 *out_cat_len) {
                 if (bad || n != acb_nrecs) {
                     fprintf(stderr, "acb: ACB_PRESORT refused: %s, indices %u, need %u",
                             bad ? "malformed or out of range" : "wrong count", n, acb_nrecs);
+                    free(tmp); free(used); free(dst);
                     exit(64);
                 }
                 for (x = 0; x < acb_nrecs; x++) {
                     if (used[dst[x]]) {
                         fprintf(stderr, "acb: ACB_PRESORT refused: index %u used twice", dst[x]);
+                        free(tmp); free(used); free(dst);
                         exit(64);
                     }
                     used[dst[x]] = 1;
                     tmp[dst[x]] = acb_recs[x];
                 }
                 memcpy(acb_recs, tmp, acb_nrecs * sizeof acb_recs[0]);
+                free(tmp); free(used); free(dst);
             }
         }
     acb_cat_qsort(acb_recs, acb_nrecs);
