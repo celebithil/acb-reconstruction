@@ -58,7 +58,7 @@ flowchart TD
     TRIE --> CHUNK["g113_code_chunk_transfer (R7): cursor over the chunk edge<br/>g113_range_renormalize (R6)"]
     CHUNK --> WP
     WP -.abort.-> WF["g113_walk_frame_save (R15) / g113_walk_unwind (R16)<br/>g113_walk_abort_clamp (R18) + ctx_aborted (R19)"]
-    WF -.-> exit_walk["exit_handler_walk (R38) -> g113_exit_walk"]
+    WF -.-> exit_walk["exit_handler_walk (R38; no-op in the port - the stub was dropped)"]
   end
   ENG --> FLUSH["final flush: g113_range_renormalize (R6) + g113_stream_write (R36)"]
   ENG -.-> CONS["console: g113_engine_vprintf (R39) / g113_engine_print_line (R40)<br/>progress; g113_dos_clock_seconds (R41) for the Time= field"]

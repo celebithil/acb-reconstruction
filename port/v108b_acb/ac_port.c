@@ -754,12 +754,6 @@ static u32 mem32(u32 offset) {
 static s32 mem32_signed(u32 offset) {
     return *(s32 *)(uintptr_t)offset;
 }
-/* role: (unlisted) memory accessor - write one dword at a flat-image offset
- * interface: offset = flat-image byte offset [in]; value = the dword to store [in];
- *            returns nothing. */
-static void mem32_set(u32 offset, u32 value) {
-    *(u32 *)(uintptr_t)offset = value;
-}
 
 /* role: movsd_words (R32) - copy a run of dwords forward; the counter is in dwords
  * interface: dst = destination [out]; src = source [in]; ndwords = dword count [in]; returns nothing. */
@@ -1789,8 +1783,6 @@ static u32 code_chunk_transfer(u32 bitpos) {
 /* ===========================================================================
  * INITIALIZATION & MAIN ENTRY POINTS
  * =========================================================================== */
-
-static const u32 initial_tpl_weights[6] = {270, 33, 11, 3, 2, 1};
 
 /* The 1.08b TEMPLATE-MODEL seed, in the native .data order.  Entries 0..5 are
  * the 6 initial frequencies {270,33,11,3,2,1} (sum 320), applied below as

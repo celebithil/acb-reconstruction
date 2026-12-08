@@ -51,7 +51,7 @@ static const char acb_seed_v113_code[1745] =
     "        S.W.I.F.T: ABKZKZKX, AT YR ALMATY BRANCH ACCOUNT 015117018\n"
     "                press any key to continue ......";
 unsigned int acb_seed_v113_code_len = 1745;
-/* decoded: +0 u32 tpl_weights[6] (== v108b initial_tpl_weights) = [270, 33, 11, 3, 2, 1],
+/* decoded: +0 u32 tpl_weights[6] (== v108b G108_TPL_INIT[0..5]) = [270, 33, 11, 3, 2, 1],
  * the 1.13b template-model initial frequencies (sum 320);
  * +24 114-byte message-string block, five NUL-terminated strings:
  *      +24 " Data size= %-10u\n" (18)   +43 "ACB.EXE CRC Error !!!" (21)

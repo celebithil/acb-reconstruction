@@ -185,12 +185,6 @@ static void g113_walk_abort_clamp(void) { g113_write_dword(118268, 0x35); g113_c
 
 static void g113_walk_frame_save(void) { }
 
-/* role: exit_handler_walk (R38) - exit handler table walk (no-op in port)
- * interface: no parameters; returns nothing; a no-op in the port -- the native walks its exit
- *            handler table here (R38). */
-
-static void g113_exit_walk(void) { }
-
 /* role: seed_image_blobs (R37) - re-seed of the .data image blobs at API entry
  * interface: no parameters; returns nothing; copies the two .data image blobs (code buffer at
  *            39840, config at 50132) back into the flat image at every API entry (R37). */

@@ -135,14 +135,6 @@ static void g113_bit_toggle(u32 bitmap, u32 bitnum) {
     g113_mem[off] ^= (u8)(1u << (bitnum & 7));
 }
 
-/* role: (unlisted) bit helper - test one bit of the 32-bit-form bit dword
- * interface: bitmap = flat-image byte offset of the 32-bit bit word [in]; bitnum = bit index,
- *            LSB-first inside that dword (taken mod 32) [in]; returns the bit value 0/1. */
-static int g113_bit_test32(u32 bitmap, u32 bitnum) {
-    u32 w;
-    memcpy(&w, g113_mem + bitmap, 4);
-    return (int)((w >> (bitnum & 31u)) & 1u);
-}
 /* role: (unlisted) bit helper - complement one bit of the 32-bit-form bit string
  * interface: bitmap = flat-image byte offset of the bit string base [in]; bitnum = bit index,
  *            WORD-SCALED exactly as the native `btc dword [base], reg` does it
@@ -221,12 +213,6 @@ static void g113_walk_abort_clamp(void) { g113_write_dword(118268, 0x35); g113_c
  *            frame here (R15). */
 
 static void g113_walk_frame_save(void) { }
-
-/* role: exit_handler_walk (R38) - exit handler table walk (no-op in the port)
- * interface: no parameters; returns nothing; a no-op in the port -- the native walks its exit
- *            handler table here (R38). */
-
-static void g113_exit_walk(void) { }
 
 /* role: seed_image_blobs (R37) - re-seed the image .data blobs at API entry
  * interface: no parameters; returns nothing; copies the two .data image blobs (code buffer at
@@ -6850,27 +6836,6 @@ static void g129_fill_ff_bytes(u32 base, u32 nbytes) {
     memset(g113_mem + base, 0xff, (size_t)nbytes);
 }
 
-/* role: (unlisted) image CRC - bit-derived reflected checksum (poly 0xFFFFFFF7) over a byte buffer
- * interface: data = host pointer to the byte buffer [in]; nbytes = byte count [in]; returns the
- *            32-bit reflected checksum accumulated bit by bit with polynomial 0xFFFFFFF7 (the
- *            image CRC). */
-static u32 g129_checksum32(const u8 *data, u32 nbytes) {
-    u32 acc = 0;
-    for (u32 k = 0; k < nbytes; k++) {
-        u32 cur = data[k];
-        for (int s = 0; s < 8; s++) {
-            u32 carry_bit = (cur >> 7) & 1u;
-            cur = (cur * 2) & 0xFFu;
-            u32 cr = (0u - carry_bit);
-            u32 c = (acc >> 31) & 1u;
-            acc = (acc * 2) & 4294967295u;
-            cr = (cr + 0u + c) & 4294967295u;
-            if (cr) acc ^= 4294967287u;
-        }
-    }
-    return acc;
-}
-
 /* -- g129 coder core: chunk transfer + renorm (129b) ------------------------ */
 /* role: code_chunk_transfer (R7) - transfer the bit cursor across the 0x10000-bit chunk edge
  * interface: bitpos = code bit cursor just past the 0x10000-bit chunk edge [in]; returns the
@@ -9195,8 +9160,7 @@ static u32 g129_engine_session(u32 file_size) {
  * g129_* session directly.  The 1.29b gate builds from this source and scores
  * TOTAL 66/0 with every ENC/DEC/LIST/CONS cell byte-exact against the native
  * 1.29b staircase captures; the 1.29b gate-of-gates scores the version gate
- * 22/0; and `make` warns only about g129_checksum32, never about
- * g129_engine_session. */
+ * 22/0; and `make` builds with no warnings. */
 
 static u32 g129_last_bits;
 /* role: (unlisted) public API - return the bit count of the last encode

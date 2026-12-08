@@ -66,16 +66,16 @@ cell-for-cell equal.
 | pair | only old | only new | common | identical |
 |---|---|---|---|---|
 | v101a→v102c | 2 | 3 | 42 | 25 |
-| v102c→v108b | 3 | 31 | 42 | 28 |
-| v108b→v113b | 67 | 65 | 6 | 2 |
-| v113b→v117a | 16 | 47 | 55 | 41 |
-| v117a→v123c | 16 | 45 | 86 | 79 |
-| v123c→v129b | 16 | 109 | 115 | 98 |
-| v129b→v200c | 63 | 63 | **161** | **161** |
+| v102c→v108b | 3 | 31 | 41 | 27 |
+| v108b→v113b | 66 | 65 | 6 | 2 |
+| v113b→v117a | 16 | 47 | 54 | 40 |
+| v117a→v123c | 16 | 45 | 85 | 78 |
+| v123c→v129b | 16 | 107 | 114 | 97 |
+| v129b→v200c | 62 | 62 | **159** | **159** |
 
 Reading: v108b→v113b — a change of the NAMING regime and a rewrite
 (almost no matching bodies); v117a→v123c and v123c→v129b — new engines are ADDED, the old ones
-are carried almost untouched; v129b→v200c — 161 common names and ALL 161 with equal
+are carried almost untouched; v129b→v200c — 159 common names and ALL 159 with equal
 bodies: 2.00c is 1.29b with a renamed family (see §3.8) plus a new
 CLI/container.
 
@@ -153,11 +153,14 @@ the rewritten layer).
 
 ### 3.7 1.29b — the v129b port (+109)
 
-The largest birth: the `g129_*` core (63) rewritten around a shared walker:
+The largest birth: the `g129_*` core (62; the dead `g129_checksum32` copy was
+dropped) rewritten around a shared walker:
 `g129_walk`, `g129_walk_filter`, `g129_descend`, `g129_ladder`(+`_hi`/`_lo`),
 `g129_sift_down`/`g129_sift_up`, `g129_emit`/`g129_emit_dec`,
-`g129_frame_save`, `g129_walk_unwind`, `g129_checksum32`, `g129_missing`,
+`g129_frame_save`, `g129_walk_unwind`, `g129_missing`,
 the probes `g129_probe`/`g129_probe_dec`/`g129_dump`/`g129_trace`(+`_open`).
+(The `g129_checksum32` copy of the native 0x7475 checksum was dead in the port and
+was dropped.)
 Plus a layer of cell accesses `acb_*` (44: `acb_mode`, `acb_bitlim`,
 `acb_range_low`… each with a `_w` variant), the gates `acb129_gate_depth/fmt/set`,
 the public API `acb129_core_*`. 113b: +5/−3 (46 common, 38 bodies match —
@@ -165,10 +168,11 @@ the public API `acb129_core_*`. 113b: +5/−3 (46 common, 38 bodies match —
 
 ### 3.8 2.00c — the v200c port (+63)
 
-The `g129_*` family becomes `g200_*` (63 names in each). Of them 41 differ only by
+The `g129_*` family becomes `g200_*` (62 names in each; the dead `g129_`/`g200_`
+checksum copies were dropped). Of them 41 differ only by
 the prefix; the rest are renamed (`g129_emit`/`g129_emit_dec` →
 `g200_emit_funnel_slot_dec`/`_enc`), and the API becomes `acb129_*` → `acb200_*`.
-**All 161 engine names common with v129b have identical bodies** — the new 2.00c
+**All 159 engine names common with v129b have identical bodies** — the new 2.00c
 code lives in the container/CLI (the gate cells `acb200_gate_depth/fmt/set`, the
 19-bit geometry, the 16B catalog, the `cli__*` pieces), while the archive's bytes
 are written by the 2.00c engine.
@@ -179,12 +183,12 @@ are written by the 2.00c engine.
 |---|---|---|---|---|---|---|---|---|---|---|
 | v101a | 44 | – | – | – | – | – | – | – | – | 44 |
 | v102c | – | 45 | – | – | – | – | – | – | – | 45 |
-| v108b | – | 52 | 21 | – | – | – | – | – | – | 73 |
-| v113b | – | – | – | 52 | – | – | – | – | 19 | 71 |
-| v117a | – | – | – | 49 | 47 | – | – | – | 6 | 102 |
-| v123c | – | – | – | 49 | 31 | 45 | – | – | 6 | 131 |
-| v129b | – | – | – | 51 | 31 | 32 | 63 | – | 47 | 224 |
-| v200c | – | – | – | 51 | 31 | 32 | – | 63 | 47 | 224 |
+| v108b | – | 51 | 21 | – | – | – | – | – | – | 72 |
+| v113b | – | – | – | 51 | – | – | – | – | 19 | 70 |
+| v117a | – | – | – | 48 | 47 | – | – | – | 6 | 101 |
+| v123c | – | – | – | 48 | 31 | 45 | – | – | 6 | 130 |
+| v129b | – | – | – | 49 | 31 | 32 | 62 | – | 47 | 221 |
+| v200c | – | – | – | 49 | 31 | 32 | – | 62 | 47 | 221 |
 
 ("port" in v113b — 19 non-family names: `acb113_*` ×11, `acb_core_*` ×6,
 `acb_trace`, `session_init`. In v117a+ — the non-family plumbing: the cell accesses

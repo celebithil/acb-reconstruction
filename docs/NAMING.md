@@ -64,7 +64,7 @@ that has the role, **unchanged**.
 | match-length coder weight table | `TPL` + `tpl_total_weight` | same place, `InitTabAH(&SL,...,SmL,StepL)` |
 | table C step-adjust ring | `SC` / `tpc_ring_{max,count,buf_ptr}` | capacity 2048 = `STC` |
 | table L step-adjust ring | `SL` / `tpl_ring_{max,count,buf_ptr}` | capacity 1024 = `STL` |
-| TPL initial weights | `initial_tpl_weights` | `{270,33,11,3,2,1}`, the last = `VT`=270 |
+| TPL initial weights | `initial_tpl_weights` (v101a/v102c); the first six entries of `G108_TPL_INIT` (v108b) | `{270,33,11,3,2,1}`, the last = `VT`=270 |
 
 ### 2.2 Window, trie, funnel
 

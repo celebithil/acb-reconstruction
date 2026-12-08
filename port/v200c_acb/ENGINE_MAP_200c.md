@@ -123,8 +123,8 @@ radare2 reading**:
 2. `0xa01e` is **not** `0xa039`'s prologue. It is a **standalone 24-byte shared epilogue**, and
   `0xa02a` is a **second entry into its middle**, skipping the first 12 bytes. Also `0xa039` has
   **10** call sites.
-3. `0x7475` (the address behind `g200_checksum32`) **writes nothing to memory** and returns a
-  bit-derived `EAX` consumed at all 37 call sites; `g200_checksum32` is **dead code, 0 calls**.
+3. `0x7475` **writes nothing to memory** and returns a bit-derived `EAX` consumed at all 37
+  call sites; the port's `g200_checksum32` (that body, dead code, 0 calls) has been dropped.
 4. **The magic is recomputable from the image.** Re-executing the native body over the image gives
    `F7475(0x5e1, DS:0xa110) = 0x64e09a0f` - exactly the magic the native demands at `0x7fa4`. What the port cannot reproduce is the native image's own banner text at
    `DS:0xa110`, which is why the hard seed stays (item 2), not a claim that the value is
@@ -172,8 +172,8 @@ gives 4323 body bytes, matching Ghidra's `bodyBytes=4323` exactly.
   FIRST statement of the port's loop body, plus a count that closes exactly: on REPSRC51,
   `840 = 125 + 3 + 712`. The cells read `READ=0` in the port over 10 of 10 members.
 2. **`g200_checksum32` - address right, body is a CHECKSUM, not an allocator, and the function is dead (0 calls).**
-  The port body is the real checksum; the binary stays byte-identical because gcc discards an
-  unused `static`. **The hard seed `0x64e09a0f` STAYS, and for a measured reason:** `DS:0xa110`
+  The port body was the real checksum; the binary stayed byte-identical because gcc discarded an
+  unused `static`. The body has now been dropped from the port (byte-neutral). **The hard seed `0x64e09a0f` STAYS, and for a measured reason:** `DS:0xa110`
   is the native image's banner-text region, which is **ABSENT** from the port's memory model -
   all zeros on the first, second and third engine call - so a recomputation would yield
   `0x00000000`, `0xc6ab15e2`, `0x54c7a0e7` and the `0x7fa4` gate would go red on every archive.
@@ -212,8 +212,9 @@ gives 4323 body bytes, matching Ghidra's `bodyBytes=4323` exactly.
 * The command letters in the entry-point table are `inferred`.
 * The equivalence of the `g200_Fa243` stub rests on the cell census and the count closure above,
  not on a direct byte comparison of the two outputs.
-* Whether the dead `g200_checksum32` (the body of `0x7475`) is equivalent is not applicable:
- it has 0 calls, which is a different question from whether its body is right.
+* Whether the dead `g200_checksum32` (the body of `0x7475`; since dropped from the port) is
+ equivalent is not applicable: it had 0 calls, which is a different question from whether its
+ body is right.
 * The 155 native functions outside the engine core are enumerated and their boundaries proven,
  but their roles are not attributed. The completeness measure does not need them: the boundary
  is set by the call graph.

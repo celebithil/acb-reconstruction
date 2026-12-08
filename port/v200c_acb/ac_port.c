@@ -131,14 +131,6 @@ static void g113_bit_toggle(u32 bitmap, u32 bitnum) {
     g113_mem[off] ^= (u8)(1u << (bitnum & 7));
 }
 
-/* role: (unlisted) bit helper - test one bit of the 32-bit-form bit dword
- * interface: bitmap = flat-image byte offset of the 32-bit bit word [in]; bitnum = bit index,
- *            LSB-first inside that dword (taken mod 32) [in]; returns the bit value 0/1. */
-static int g113_bit_test32(u32 bitmap, u32 bitnum) {
-    u32 w;
-    memcpy(&w, g113_mem + bitmap, 4);
-    return (int)((w >> (bitnum & 31u)) & 1u);
-}
 /* role: (unlisted) bit helper - complement one bit of the 32-bit-form bit string
  * interface: bitmap = flat-image byte offset of the bit string base [in]; bitnum = bit index,
  *            WORD-SCALED exactly as the native `btc dword [base], reg` does it
@@ -225,12 +217,6 @@ static void g113_walk_abort_clamp(void) { g113_write_dword(118268, 0x35); g113_c
  *            frame here (R15). */
 
 static void g113_walk_frame_save(void) { }
-
-/* role: exit_handler_walk (R38) - exit handler table walk (no-op in the port)
- * interface: no parameters; returns nothing; a no-op in the port -- the native walks its exit
- *            handler table here (R38). */
-
-static void g113_exit_walk(void) { }
 
 /* role: seed_image_blobs (R37) - re-seed the image .data blobs at API entry
  * interface: no parameters; returns nothing; copies the two .data image blobs (code buffer at
@@ -6848,27 +6834,6 @@ static void g200_fill_ff_bytes(u32 base, u32 nbytes) {
     memset(g113_mem + base, 0xff, (size_t)nbytes);
 }
 
-/* role: (unlisted) image CRC - bit-derived reflected checksum (poly 0xFFFFFFF7) over a byte buffer
- * interface: data = host pointer to the byte buffer [in]; nbytes = byte count [in]; returns the
- *            32-bit reflected checksum accumulated bit by bit with polynomial 0xFFFFFFF7 (the
- *            image CRC). */
-static u32 g200_checksum32(const u8 *data, u32 nbytes) {
-    u32 acc = 0;
-    for (u32 k = 0; k < nbytes; k++) {
-        u32 cur = data[k];
-        for (int s = 0; s < 8; s++) {
-            u32 carry_bit = (cur >> 7) & 1u;
-            cur = (cur * 2) & 0xFFu;
-            u32 cr = (0u - carry_bit);
-            u32 c = (acc >> 31) & 1u;
-            acc = (acc * 2) & 4294967295u;
-            cr = (cr + 0u + c) & 4294967295u;
-            if (cr) acc ^= 4294967287u;
-        }
-    }
-    return acc;
-}
-
 /* -- g200 coder core: chunk transfer + renorm (200c) ------------------------ */
 /* role: code_chunk_transfer (R7) - transfer the bit cursor across the 0x10000-bit chunk edge
  * interface: bitpos = code bit cursor just past the 0x10000-bit chunk edge [in]; returns the
@@ -7971,8 +7936,8 @@ static u32 g200_main_loop(u32 *codepos_ptr, u32 total_bits, u32 text_bitpos) {
  * register holds pos>>3 and the CPU applies the implicit 4*(index/32) scaling.  Same defect and
  * same fix as g113_btc32 above.  This is the READ side, and it is reached on the primed path:
  * acb200_ctx_carry's 0x736b call runs the trie rebuild FROM the loaded bitmap, so an aliasing
- * read here corrupts every chained member's model.  g113_bit_test32() (the 1.13b twin, above)
- * still carries the pre-fix body and has ZERO call sites (dead), left untouched on purpose. */
+ * read here corrupts every chained member's model.  The 1.13b twin g113_bit_test32 carried the
+ * pre-fix body with ZERO call sites; it was dead and has been dropped from this tree. */
 static int g200_bit_test(u32 bitmap, u32 bitnum) {
     u32 w, off = bitmap + 4u * (bitnum >> 5);
     memcpy(&w, g113_mem + off, 4);
@@ -8595,9 +8560,9 @@ static int g200_skip_init;
  * interface: p = bytes [in]; n = byte count [in]; returns the 32-bit remainder.
  * MSB first, one bit at a time:  crc = 0; per byte, per bit from bit 7:
  *     c = bit ^ (crc >> 31); crc <<= 1; if (c) crc ^= 0xfffffff7.
- * The same law as 1.23c's 0x70ad and as this file's own g200_checksum32 (the
- * polynomial is unchanged across the ladder, and 2.00c's own image CRC uses
- * it); the 2.00c code shape is `add dl,dl / sbb esi,esi / adc esi,edi / and
+ * The same law as 1.23c's 0x70ad (the polynomial is unchanged across the
+ * ladder, and 2.00c's own image CRC uses it); the 2.00c code shape is
+ * `add dl,dl / sbb esi,esi / adc esi,edi / and
  * esi,0xfffffff7 / xor eax,esi`.  Hand anchors: crc(00..) == 0 and
  * crc(80) == 0x640. */
 u32 acb200_crc70ad(const u8 *p, u32 n)
@@ -9204,8 +9169,7 @@ static u32 g200_engine_session(u32 file_size) {
  * All 17 kernel functions have bodies and the acb200_core_* bodies call the
  * g200_* session directly.  The byte gate builds from this source and scores
  * TOTAL 90/0 with all 71 byte cells byte-exact against the committed native
- * oracles, and `make` warns only about g200_checksum32, never about
- * g200_engine_session. */
+ * oracles, and `make` builds with no warnings. */
 
 static u32 g200_last_bits;
 /* role: (unlisted) public API - return the bit count of the last encode
