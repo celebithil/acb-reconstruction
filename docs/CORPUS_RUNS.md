@@ -84,6 +84,12 @@ out of repository by design: the tree carries the link, not the bytes.
 Each row counts the cells of that port's own report and links to it.
 The findings below are the analysis layer over all nine reports.
 
+The `v129b_acb` row's md5 (`e0d0a6d6…`) is the binary its run actually
+invoked. The current release anchor is `3f421eb2…` (size unchanged) — the
+difference is the 2026-12-08 `ACB_PRESORT` stack→heap change, behaviour-neutral
+(`run_gate_129b.sh` 66/0, `run_gate_129b_gate.sh` 22/0); see
+[`corpus_runs/v129b_acb.md`](corpus_runs/v129b_acb.md).
+
 ## Findings
 
 * **The v0 kernel's two cells are the original's own straddle defect, reproduced

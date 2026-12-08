@@ -1,7 +1,7 @@
 # v129b_acb — algorithm (ACB 1.29b)
 
 Rung **v129b** = **ACB 1.29b** (banner `ACB ver.1.29b (Shareware) … 11.30.1996`),
-format code `byte2>>3` in {29,30,31} (±1 window; NORMAL writes 30). Port binary pin `e0d0a6d624061b9b8425f7313451ee10` (size 145 948 B; `./build.sh` checks this anchor).
+format code `byte2>>3` in {29,30,31} (±1 window; NORMAL writes 30). Port binary pin `3f421eb2ba03d1048344e2c90b566f52` (size 145 948 B; `./build.sh` checks this anchor).
 
 **Fork parent = `v200c_acb` (2.00c), NOT `v123c_acb` (1.23c).** The engine core is 91.9 %
 same-address identical against 2.00c and 3.7 % against 1.23c (`ENGINE_MAP_129b.md`). The tree is v200c's tree under a

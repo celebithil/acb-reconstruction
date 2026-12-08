@@ -90,7 +90,7 @@ declare -A PIN=(
   [port/v113b_acb/acb]=64528f13878e624448689d897ab8aaf4
   [port/v117a_acb/acb]=e8e186db3249cb1059e612a2425a62cb
   [port/v123c_acb/acb]=635d666bb2c5c1d34583736d84b426dd
-  [port/v129b_acb/acb]=e0d0a6d624061b9b8425f7313451ee10
+  [port/v129b_acb/acb]=3f421eb2ba03d1048344e2c90b566f52
   [port/v200c_acb/acb]=ed0020bb45ff92d8e45a6605a2018d2f
 )
 

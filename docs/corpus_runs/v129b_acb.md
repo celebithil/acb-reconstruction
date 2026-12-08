@@ -8,9 +8,18 @@ Run of `v129b_acb` over all 58 data files of the pinned corpus (the corpus
 repository's own [README.md](https://github.com/zlib-ng/corpora/blob/fd01e05b0e8d1736e7178427297f3790402d4bf4/README.md)
 is not a member of the run), made
 with the rung's own build over that commit. The run binary is the rung's
-release anchor `e0d0a6d624061b9b8425f7313451ee10`, the value
+release anchor `e0d0a6d624061b9b8425f7313451ee10` — the binary this run
+actually invoked.
+
+**Current anchor (2026-12-08):** `3f421eb2ba03d1048344e2c90b566f52`, size
+unchanged (145 948 B), the value
 [`port/v129b_acb/README.md`](../../port/v129b_acb/README.md) records and
-`./build.sh` checks.
+`./build.sh` checks. The difference to the run binary is one change:
+`acb_scan_build_text()` now allocates the three `ACB_PRESORT` scratch tables
+(`dst`/`used`/`tmp`) on the heap instead of the stack, with `free` on every
+exit path. It is behaviour-neutral: on the new build the rung's gates are
+`run_gate_129b.sh` **TOTAL 66/0** and `run_gate_129b_gate.sh` **GATE 22/0**.
+The table below is left with the md5 of the build the run really used.
 
 Per member the run compresses (`acb b ARCH FILE`, success rc=0), restores
 (`acb r ARCH RTDIR`, rc=0) and byte-compares the result with the input; the

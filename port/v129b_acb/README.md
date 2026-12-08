@@ -10,7 +10,7 @@ the ladder. It is a **fork of `port/v200c_acb` (2.00c)** — not of
 | | |
 |---|---|
 | Canonical build | `make -C port/v129b_acb acb` — **`gcc -m32`** |
-| Pin (release anchor) | `e0d0a6d624061b9b8425f7313451ee10` — `md5sum port/v129b_acb/acb`, size 145 948 B; `./build.sh` checks this anchor |
+| Pin (release anchor) | `3f421eb2ba03d1048344e2c90b566f52` — `md5sum port/v129b_acb/acb`, size 145 948 B; `./build.sh` checks this anchor |
 | Gate | the 1.29b gate — **TOTAL 66/0** |
 | Gate | the 1.29b gate-of-gates — **GATE 22/0** |
 | Gate | the 1.29b context gate — **CTX-129B 26/0** (context container: reader/tag, priming, renewal writer, carry) |

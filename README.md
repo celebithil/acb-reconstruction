@@ -106,7 +106,7 @@ make dist     # a tarball of the tree (see Makefile)
 then checks the pin table — the md5 of each rebuilt binary against the stored
 value (the pin set is
 `c596fc9a v101a · 8a50e2c3 v102c · 7ae6e966 v108b · 64528f13 v113b ·
-e8e186db v117a · 635d666b v123c · e0d0a6d6 v129b · ed0020bb v200c`).
+e8e186db v117a · 635d666b v123c · 3f421eb2 v129b · ed0020bb v200c`).
 `make check` rebuilds the port and verifies the release anchors (`./build.sh`).
 
 ## Entry points for reading

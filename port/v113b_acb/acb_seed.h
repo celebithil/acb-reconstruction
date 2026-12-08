@@ -4812,7 +4812,7 @@ static const unsigned char acb_seed_101a_bitmap[76896] = {
     0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 };
 
-/* === v108b (1.13b) seeds: the two .data image blobs re-seeded at every API entry - 1745-byte code-buffer blob (CRC self-test source) and 138-byte config/help strings blob; the native blob addresses are not recorded in this tree === */
+/* === 1.13b seeds: the two .data image blobs re-seeded at every API entry (g113_seed_image_blobs) - 1745-byte code-buffer blob (CRC self-test source) and 138-byte config/help strings blob; the native blob addresses are not recorded in this tree === */
 static const unsigned char acb_seed_v113_code[] = {
   0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
   0x20, 0x20, 0x20, 0x20, 0x20, 0x41, 0x73, 0x73, 0x6f, 0x63, 0x69, 0x61,

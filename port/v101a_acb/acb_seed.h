@@ -1,6 +1,8 @@
-/* ACB 1.01a static trie-seed bitmap, 0x12C60 bytes.
- * Source: running image VA 0x7255b0 (seed memcpy src in coder_init).
- * Extracted from mem32 phys dump; md5 b8daf9f54e3cd73d9cd3c7252f04bfda
+/* ACB 1.01a static trie-seed bitmap, 0x12C60 bytes (76896).
+ * The seed source of the original's coder_init, running image VA 0x7255b0.
+ * No consumer in this port: the array is kept as a version-ladder
+ * reference.  Extracted from mem32 phys dump; md5
+ * b8daf9f54e3cd73d9cd3c7252f04bfda
  */
 static const unsigned char acb_seed_7255b0[0x12C60] = {
     0x00,0x00,0x00,0x00,0x80,0xff,0xff,0x00,0x80,0xff,0xf8,0xff,0xff,0xff,0xff,0xff,
