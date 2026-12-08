@@ -1,8 +1,9 @@
 /* acb_seed_123_data: 1.23c runtime data island: 2416 bytes, re-seeded
  * at every g123 API entry by g123_seed_image_blobs (the encode/
- * decode stream entries in ac_port.c).  The native dump base, its verified
- * anchors and the disasm quotes are not recorded in this tree; the bytes
- * themselves are what this file fixes. */
+ * decode stream entries in ac_port.c).  It is the 1.23c island: byte-identical
+ * to the 1.23c flat image (67448 B, md5 10e1fd20b9d845a2407916047ff856cf, per
+ * ENGINE_MAP_123c.md) at DS:0xCC00 (= flat 0xfe08); data md5
+ * a8fade21f89bb9e394acf548660590fa. */
 static const unsigned char acb_seed_123_data[2416] = {
     0x20,0x25,0x2d,0x39,0x75,0x20,0x62,0x69,0x74,0x73,0x2e,0x0a,0x00,0x49,0x6e,0x76,
     0x61,0x6c,0x69,0x64,0x20,0x70,0x61,0x73,0x73,0x77,0x6f,0x72,0x64,0x20,0x21,0x21,

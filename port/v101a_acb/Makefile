@@ -21,11 +21,11 @@ LDFLAGS  = -lm
 # self-sufficient sources; there is no shared piece tree, so there are no
 # cat-regeneration rules and no composition-check tool.
 # ----------------------------------------------------------------------------
-acb: acb.c ac_port.c
-	$(CC) -m32 $(CFLAGS) -o $@ $^ $(LDFLAGS)
+acb: acb.c ac_port.c $(wildcard acb_seed*.h)
+	$(CC) -m32 $(CFLAGS) -o $@ $(filter %.c,$^) $(LDFLAGS)
 
-acb-64: acb.c ac_port.c
-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+acb-64: acb.c ac_port.c $(wildcard acb_seed*.h)
+	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^) $(LDFLAGS)
 
 clean:
 	rm -f acb acb-64
