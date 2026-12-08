@@ -26,6 +26,11 @@
  *   +0x58C "PATH"
  *   +0x5C8 "\nHeap is corrupted\n"; the two bytes 0xD1 0x8F after it belong to
  *          the following table, not to the string
+ * HOW IT IS CONSUMED: cell by cell, by absolute DS address -- the u32 census
+ * finds one reference each for the ladder (0xC6B4) and for the five message
+ * strings (0xC6DC/0xC6EF/0xC705/0xC722/0xC73A), while the island base
+ * 0xC640 has no reference at all.  That is why the whole block must stay a
+ * byte-exact image at the same layout.
  *   +0x90C "\r\nStack Overflow\r\n$"
  * Everything else is the Borland C++/DOS runtime's own .data: zero fills,
  * integer cells, and a nine-entry table at +0x1B8 of {u32 offset, u32

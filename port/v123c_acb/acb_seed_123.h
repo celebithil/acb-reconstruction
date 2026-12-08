@@ -29,6 +29,12 @@
  *   +0x5CC "PATH"
  *   +0x608 "\nHeap is corrupted\n"; the two bytes 0x41 0x95 after it belong to
  *          the following table, not to the string
+ * HOW IT IS CONSUMED: cell by cell, by absolute DS address -- the u32 census
+ * finds one reference each for the ladder (0xCC70) and for the two checked
+ * messages (0xCC0D invalid-password, 0xCCDF self-CRC error), while the island
+ * base 0xCC00 has no code reference (the `push 0xcc00` calls at 0x7c8b/0x84cf
+ * are the index-workspace SIZE in dwords, a number that merely coincides with
+ * the island address).
  *   +0x94C "\r\nStack Overflow\r\n$"
  * Everything else is the Borland C++/DOS runtime's own .data: zero fills,
  * integer cells, and a nine-entry table at +0x1F8 of {u32 offset, u32

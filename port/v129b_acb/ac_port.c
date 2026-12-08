@@ -3916,7 +3916,10 @@ static void g123_seed_image_blobs(void) {
  *                 sum 4048 <= ring 4096, so init never evicts.  A_CONFIG is
  *                 a PORT-chosen flat address (51580 = 0xC97C): the native
  *                 1.29b table is at DS:0xC95C, i.e. this twin runs on the
- *                 2.00c map (+0x20, like its window 0xA0F0 -> 0xA110).
+ *                 2.00c map (+0x20, like its window 0xA0F0 -> 0xA110).  The
+ *                 content is right: the 92 bytes at 0xC95C (1.29b) and at
+ *                 0xC97C (2.00c) are identical -- 23 values, sum 4048 -- so
+ *                 only the address is the 2.00c one.
  *   - shifts[3]   {10,6,4}: a depth-indexed shift ladder (index =
  *                 [A_DEPTH]>>5, applied as tmp >>= n in the coder's
  *                 estimate path).
