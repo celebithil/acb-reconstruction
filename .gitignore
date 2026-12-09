@@ -35,3 +35,7 @@ port/*/*.[Bb][Ii][Nn]
 
 # derived flat images of the native EXEs (regenerable from the natives)
 materials/flat/
+
+# python build products of the tracked tools
+__pycache__/
+*.pyc
