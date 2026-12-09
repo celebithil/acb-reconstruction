@@ -39,3 +39,45 @@ materials/flat/
 # python build products of the tracked tools
 __pycache__/
 *.pyc
+
+# scratch: v0_dos run logs and one-off captures
+materials/v0_dos/dosbox*.out
+materials/v0_dos/dosbox.out
+materials/v0_dos/dosbox3.out
+materials/v0_dos/gdbg.out
+materials/v0_dos/gf.out
+materials/v0_dos/gsrc.out
+materials/v0_dos/gw.out
+materials/v0_dos/gx.out
+materials/v0_dos/gz.out
+materials/v0_dos/*.lnk
+materials/v0_dos/**/ABN.TXT
+materials/v0_dos/**/SMALL.TXT
+materials/v0_dos/**/SRC.C
+materials/v0_dos/gsrc/SRC.C
+
+# scratch: v0_symc build/run artifacts
+materials/v0_symc/*.OBJ
+materials/v0_symc/**/*.OBJ
+materials/v0_symc/*.map
+materials/v0_symc/**/*.map
+materials/v0_symc/ow32/AC32
+materials/v0_symc/ow32/AC32D
+materials/v0_symc/qemu/*.new
+materials/v0_symc/qemu/RUN.BAT
+materials/v0_symc/qemu/qout
+materials/v0_symc/qout
+materials/v0_symc/qout2
+materials/v0_symc/HELLO.C
+materials/v0_symc/file
+materials/v0_symc/BIN
+materials/v0_symc/LIB
+materials/v0_symc/CORPUS/ABN.TXT
+materials/v0_symc/CORPUS/SMALL.TXT
+materials/v0_symc/CORPUS/SRC.C
+materials/v0_dos/guest/T_MIN.OUT
+
+# scratch: port/v0_ac ref copies (do not duplicate tracked refs)
+port/v0_ac/ref/ABN.TXT
+port/v0_ac/ref/SMALL.TXT
+port/v0_ac/ref/SRC.C
