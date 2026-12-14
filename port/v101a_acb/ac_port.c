@@ -10,7 +10,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <unistd.h>
-#include "acb_seed.h"
 
 /* -- types ---------------------------------------------------------------- */
 typedef uint32_t u32;
@@ -1355,18 +1354,28 @@ static const u32 initial_tpl_weights[6] = {270, 33, 11, 3, 2, 1};
  * interface: file_size = input byte size, which drives the window and text-bit bounds [in];
  *            returns nothing; initialises the byte/LCP models, the rings, the range coder
  *            and the first code chunk. */
-/* One-time installation of the DEC window's static image.  The native
- * leaves DS:0x6770 as the loader loaded it (the 1709-byte banner, then zeros) and
- * 1.01a re-enters the whole init COLD for both passes, so nothing ever
- * re-initialises the window: seed it ONCE, before the first read of the process.
- * Measured: the native 1.01a truncation captures, tail == the flat image at 7674/7674
- * and 6711/6711 B.  The ENC branch below zeroes the window anyway. */
+/* One-time zeroing of the DEC window.  The native leaves DS:0x6770 as the
+ * loader loaded it (the 1709-byte banner text, then zeros) and 1.01a
+ * re-enters the whole init COLD for both passes, so nothing ever
+ * re-initialises the window.  The port deliberately does NOT replay that static
+ * image: it zeroes the window ONCE, before the first read of the process.
+ * Consequence (accepted): on a TRUNCATED archive the decoder runs past the
+ * real code into this window's tail, where the native still held banner bytes
+ * -- the 1500-byte cut of the §F8.64 gate therefore no longer reproduces the
+ * native capture (the port output is the recorded zero-window value
+ * 29d057f0..); the 1712/3000/4000 cuts still match native, their tail being
+ * zeros on both sides.  The ENC branch below zeroes the buffer regardless. */
 static int window_seeded;
+
 
 static void coder_init(u32 file_size)
 {
     if (!window_seeded) {
-        memcpy(code_buf_dwords, acb_seed_101a_window, sizeof acb_seed_101a_window);
+        /* 1.01a: the native left the DEC window as the loader loaded it; the port
+         * treats it as a work buffer and zeroes it once per process instead of
+         * replaying the native static image.  Divergence from the native snapshot
+         * is confined to truncated archives that decode into this window's tail. */
+        memset((unsigned char *)code_buf_dwords, 0, 0x2010);
         window_seeded = 1;
     }
 
