@@ -39,17 +39,14 @@
  * "push cs; pop ss" slots that fall through into the RTL x87-precision body
  * (fninit ... at 0x6E52; the precise run leaves ecx=3, a forced no-FPU run
  * leaves ecx=0, stored at DS 0xC75C).  The second field is a SELECTOR, not
- * the length 43, and the slots are code, not help text.  Measured on the
- * native at runtime, watchpoints armed at reset, positive control (DS:0xC6B4
- * read by the rep movsd at flat 0x81B3) firing in the same interval: the
- * table and the slots are read ZERO times, while the body is entered by one
- * direct near call 0x6E52 from the C-runtime startup at runtime 0x13A, which
- * bypasses them; the "sub edx, 0x6E40; cmp edx, 0x10" check at flat 0xDE7 is
- * a stub-side value-provenance test, not a table read.  So in this build the
- * table is orphaned RTL scaffolding.  The region mixes strings, pointers
- * and scalars, so it
- * stays a raw snapshot: literals cannot preserve the non-string bytes, and
- * this array IS the native .data image at DS:0xC640. */
+ * the length 43, and the slots are code, not help text.  Measured (runtime, 1.17a): see
+ * Measured (runtime, 1.17a, QEMU/RSP instrumentation recorded in local worktree notes, not committed):
+ * 0 Z3 read watchpoints on the table and on DS:0x6E40 in normal and forced-no-FPU boots; positive control
+ * DS:0xC6B4 fired; body entered by a direct near call 0x6E52 from C-runtime startup (bypassing slots/table).
+ * The stub check `sub edx,0x6E40; cmp edx,0x10` is value-provenance, not a table read.  Status:
+ * orphaned RTL scaffolding (not read on observed paths).  The region mixes strings, pointers and
+ * scalars, so it stays a raw snapshot: literals cannot preserve the non-string bytes, and this
+ * array IS the native .data image at DS:0xC640. */
 static const unsigned char acb_seed_117_data[2352] = {
     0x75,0x20,0x62,0x69,0x74,0x73,0x2e,0x0a,0x00,0x49,0x6e,0x76,0x61,0x6c,0x69,0x64,
     0x20,0x70,0x61,0x73,0x73,0x77,0x6f,0x72,0x64,0x20,0x21,0x21,0x00,0x46,0x6f,0x75,

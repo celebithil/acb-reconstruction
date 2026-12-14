@@ -11,10 +11,11 @@
  * Both blobs are the 1.13b island CARRIED FORWARD, and that is measured, not
  * assumed: acb_seed_v117_code is byte-identical to acb_seed_v113_code and
  * occurs verbatim in NO 1.17a/1.23c/1.29b/2.00c image (only in the 1.13b image
- * at DS:0x9BA0, where it is the first 1745 bytes of the DEC window);
- * acb_seed_v117_config is the 1.13b 138-byte block cut inside " Time " and
- * occurs in the 1.08b/1.13b images at DS:0xBE24/0xC3D4, never in 1.17a+.  The
- * 1.17a .data moved: its "Invalid password"/"ACB.EXE CRC Error" strings sit at
+ * at DS:0x9BA0, where it is the first 1745 bytes of the DEC window).
+ * acb_seed_v117_config is treated as the 1.13b 138-byte block cut inside " Time "
+ * (prefix v113_config[:100] == v117_config byte-verified against 108b/113b flat context in this repo).
+ * **Not proven** as a native 1.17a on-disk block extracted separately (the 2352-B island is seeded independently).
+ * This is an assumption/inheritance note.  The 1.17a .data moved: its "Invalid password"/"ACB.EXE CRC Error" strings sit at
  * DS:0xC649/0xC6EF, not at the 1.13b 0xC369/0xC3FF, so this blob cannot be
  * sourced from the 1.17a image -- it is the twin's snapshot (the self-CRC text
  * block whose CRC must be 0xC73F38D3, plus the 6 template weights {270,33,11,
