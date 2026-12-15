@@ -86,7 +86,7 @@ static int acb_trace(void) {
  * 6 u32 template-model weights {270,33,11,3,2,1} (sum 320; applied as
  * g113_tpl_adjust per unit = the model's initial frequencies), then five
  * NUL-terminated message strings at +24/+43/+65/+94/+118. === */
-/* Provenance: byte-identical to first 1745B of acb_seed_v113_window / materials/flat/113b_flat1409.bin [0x3208+0x9BA0 .. +1745]. */
+/* Provenance: byte-identical to first 1745B of acb_seed_v113_window / native 113b flat image [0x3208+0x9BA0 .. +1745]. */
 static const char acb_seed_v113_code[1745] =
     "                 Associative Coder by Buyanovsky\n"
     "ACB 1.13b Copyright(c) 1994-95 Buyanovsky Georgii & Nuserov Timur 8.22.1995\n"
@@ -120,7 +120,7 @@ unsigned int acb_seed_v113_code_len = 1745;
  *      +24 " Data size= %-10u\n" (18)   +43 "ACB.EXE CRC Error !!!" (21)
  *      +65 "Code size= %u  Ratio = %u%% " (28)
  *      +94 " Time = %d sec.       \n" (23)   +118 "Passed... %-2u %% \r" (19) */
-/* Provenance: materials/flat/113b_flat1409.bin [0x3208+0xC3D4 .. +138] (DS:0xC3D4, 138B). Byte-identical. */
+/* Provenance: native 113b flat image [0x3208+0xC3D4 .. +138] (DS:0xC3D4, 138B). Byte-identical. */
 static const struct __attribute__((packed)) {
     unsigned int tpl_weights[6];   /* [270,33,11,3,2,1], sum 320 */
     char data_size[19];            /* " Data size= %-10u\n" */
@@ -170,7 +170,7 @@ unsigned int acb_seed_v113_config_len = 138;
  * The ENC branch zeroes [39840,48048) right after the seed, so the seed is
  * inert there.
  */
-/* Restored from materials/flat/113b_flat1409.bin [0x3208+0x9BA0 .. +0x2010] (DS:0x9BA0, 8208B). Byte-identical. */
+/* Restored from native 113b flat image [0x3208+0x9BA0 .. +0x2010] (DS:0x9BA0, 8208B). Byte-identical. */
 static const unsigned char acb_seed_v113_window[0x2010] = {
     0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
     0x20,0x41,0x73,0x73,0x6F,0x63,0x69,0x61,0x74,0x69,0x76,0x65,0x20,0x43,0x6F,0x64,

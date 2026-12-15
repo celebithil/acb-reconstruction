@@ -4400,14 +4400,14 @@ static void g123_seed_image_blobs(void) {
  *   - ladfmt[]    "Passed... %-10u bytes\r": the encoder's progress line,
  *                 printed every 2048 output bits with the byte count. */
 
-/* Provenance: materials/flat/200c_flat1409.bin [0x3208+0xC97C .. +92] (DS:0xC97C, 92B). Byte-identical. (Content also identical in 129b flat at DS:0xC95C.) */
+/* Provenance: native 200c flat image [0x3208+0xC97C .. +92] (DS:0xC97C, 92B). Byte-identical. (Content also identical in 129b flat at DS:0xC95C.) */
 static const u32 acb_seed_200_config[23] = {
     2662, 633, 321, 185, 77, 40, 24, 22, 18, 15, 13, 10, 7, 5, 3, 3, 2, 2, 2, 1, 1, 1, 1
 };
-/* Provenance: materials/flat/200c_flat1409.bin [0x3208+0xCA54 .. +12] (DS:0xCA54, 12B). Byte-identical. */
+/* Provenance: native 200c flat image [0x3208+0xCA54 .. +12] (DS:0xCA54, 12B). Byte-identical. */
 static const u32 acb_seed_200_shifts[3] = { 10, 6, 4 };
 
-/* Provenance: materials/flat/200c_flat1409.bin [0x3208+0xCA60 .. +23] (DS:0xCA60, 23B incl NUL). Byte-identical. */
+/* Provenance: native 200c flat image [0x3208+0xCA60 .. +23] (DS:0xCA60, 23B incl NUL). Byte-identical. */
 static const char acb_seed_200_ladfmt[] = "Passed... %-10u bytes\r";
 
 /* the 2.00c DEC window's INITIAL CONTENT: DS:0xA110, the FULL 0x2010 bytes.
@@ -4425,7 +4425,7 @@ static const char acb_seed_200_ladfmt[] = "Passed... %-10u bytes\r";
  * MEASURED under the gdbstub: after the 542-byte catalogue read the tail equals
  * this image at 7666/7666 B, after the 8208-requested/2967-transferred data
  * read at 5241/5241 B.  Nothing here is a CRC source (2.00c's self-CRC is preset). */
-/* Restored from materials/flat/200c_flat1409.bin [0x3208+0xA110 .. +0x2010] (DS:0xA110, 8208B). Byte-identical. */
+/* Restored from native 200c flat image [0x3208+0xA110 .. +0x2010] (DS:0xA110, 8208B). Byte-identical. */
 static const u8 acb_seed_v200_window[0x2010] = {
     0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
     0x20,0x41,0x73,0x73,0x6F,0x63,0x69,0x61,0x74,0x69,0x76,0x65,0x20,0x43,0x6F,0x64,

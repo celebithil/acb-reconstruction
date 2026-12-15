@@ -106,7 +106,7 @@ unsigned int acb_seed_v117_code_len = 1745;
  *      +24 " Data size= %-10u\n" (18)   +43 "ACB.EXE CRC Error !!!" (21)
  *      +65 "Code size= %u  Ratio = %u%% " (28)
  *      +94 " Time " (6, NO terminator: the seed ends here) */
-/* Provenance: byte-identical to materials/flat/113b_flat1409.bin [0x3208+0xC3D4 .. +100] (DS:0xC3D4, 100B, first 100B of 113b config block). NOT from 117a flat: 117a flat at DS:0xC3D4 contains different text; this is a carried-forward 113b snapshot (see notes above). */
+/* Provenance: byte-identical to native 113b flat image [0x3208+0xC3D4 .. +100] (DS:0xC3D4, 100B, first 100B of 113b config block). NOT from 117a flat: 117a flat at DS:0xC3D4 contains different text; this is a carried-forward 113b snapshot (see notes above). */
 static const struct __attribute__((packed)) {
     unsigned int tpl_weights[6];   /* the 6 template-model initial frequencies */
     char data_size[19];            /* " Data size= %-10u\n" */
@@ -349,7 +349,7 @@ static const unsigned char acb_seed_117_data[2352] = {
  * jumping over the whole init block (0x8118 jne 0x8367).  The ENC branch zeroes
  * [40576,48784) right after the seed, so the seed is inert there.
  */
-/* Restored from materials/flat/117a_flat1409.bin [0x3208+0x9E80 .. +0x2010] (DS:0x9E80, 8208B). Byte-identical. */
+/* Restored from native 117a flat image [0x3208+0x9E80 .. +0x2010] (DS:0x9E80, 8208B). Byte-identical. */
 static const unsigned char acb_seed_v117_window[0x2010] = {
     0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
     0x20,0x41,0x73,0x73,0x6F,0x63,0x69,0x61,0x74,0x69,0x76,0x65,0x20,0x43,0x6F,0x64,

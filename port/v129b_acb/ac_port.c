@@ -4399,14 +4399,14 @@ static void g123_seed_image_blobs(void) {
  *   - ladfmt[]    "Passed... %-10u bytes\r": the encoder's progress line,
  *                 printed every 2048 output bits with the byte count. */
 
-/* Provenance: materials/flat/129b_flat1409.bin [0x3208+0xC95C .. +92] (DS:0xC95C, 92B). Byte-identical. (Content also identical in 200c flat at DS:0xC97C.) */
+/* Provenance: native 129b flat image [0x3208+0xC95C .. +92] (DS:0xC95C, 92B). Byte-identical. (Content also identical in 200c flat at DS:0xC97C.) */
 static const u32 acb_seed_129_config[23] = {
     2662, 633, 321, 185, 77, 40, 24, 22, 18, 15, 13, 10, 7, 5, 3, 3, 2, 2, 2, 1, 1, 1, 1
 };
-/* Provenance: materials/flat/129b_flat1409.bin [0x3208+0xCA34 .. +12] (DS:0xCA34, 12B). Byte-identical. */
+/* Provenance: native 129b flat image [0x3208+0xCA34 .. +12] (DS:0xCA34, 12B). Byte-identical. */
 static const u32 acb_seed_129_shifts[3] = { 10, 6, 4 };
 
-/* Provenance: materials/flat/129b_flat1409.bin [0x3208+0xCA40 .. +23] (DS:0xCA40, 23B incl NUL). Byte-identical. */
+/* Provenance: native 129b flat image [0x3208+0xCA40 .. +23] (DS:0xCA40, 23B incl NUL). Byte-identical. */
 static const char acb_seed_129_ladfmt[] = "Passed... %-10u bytes\r";
 
 /* the 1.29b DEC window's INITIAL CONTENT: DS:0xA0F0, the FULL 0x2010 bytes.
@@ -4427,7 +4427,7 @@ static const char acb_seed_129_ladfmt[] = "Passed... %-10u bytes\r";
  * carries the values the native's tail carries.  First 0x11 bytes are the tag
  * spaces before the banner; nothing here is a CRC source (the 1.29b
  * self-CRC cell 0x50844 is preset, not recomputed). */
-/* Restored from materials/flat/129b_flat1409.bin [0x3208+0xA0F0 .. +0x2010] (DS:0xA0F0, 8208B). Byte-identical. */
+/* Restored from native 129b flat image [0x3208+0xA0F0 .. +0x2010] (DS:0xA0F0, 8208B). Byte-identical. */
 static const u8 acb_seed_v129_window[0x2010] = {
     0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
     0x20,0x41,0x73,0x73,0x6F,0x63,0x69,0x61,0x74,0x69,0x76,0x65,0x20,0x43,0x6F,0x64,
