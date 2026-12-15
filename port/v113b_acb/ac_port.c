@@ -120,7 +120,7 @@ unsigned int acb_seed_v113_code_len = 1745;
  *      +24 " Data size= %-10u\n" (18)   +43 "ACB.EXE CRC Error !!!" (21)
  *      +65 "Code size= %u  Ratio = %u%% " (28)
  *      +94 " Time = %d sec.       \n" (23)   +118 "Passed... %-2u %% \r" (19) */
-/* Provenance: 1.13b config block (DS:0xC3D4, 138B) — values preserved as native snapshot. */
+/* Provenance: materials/flat/113b_flat1409.bin [0x3208+0xC3D4 .. +138] (DS:0xC3D4, 138B). Byte-identical. */
 static const struct __attribute__((packed)) {
     unsigned int tpl_weights[6];   /* [270,33,11,3,2,1], sum 320 */
     char data_size[19];            /* " Data size= %-10u\n" */

@@ -106,6 +106,7 @@ unsigned int acb_seed_v117_code_len = 1745;
  *      +24 " Data size= %-10u\n" (18)   +43 "ACB.EXE CRC Error !!!" (21)
  *      +65 "Code size= %u  Ratio = %u%% " (28)
  *      +94 " Time " (6, NO terminator: the seed ends here) */
+/* Provenance: byte-identical to materials/flat/113b_flat1409.bin [0x3208+0xC3D4 .. +100] (DS:0xC3D4, 100B, first 100B of 113b config block). NOT from 117a flat: 117a flat at DS:0xC3D4 contains different text; this is a carried-forward 113b snapshot (see notes above). */
 static const struct __attribute__((packed)) {
     unsigned int tpl_weights[6];   /* the 6 template-model initial frequencies */
     char data_size[19];            /* " Data size= %-10u\n" */

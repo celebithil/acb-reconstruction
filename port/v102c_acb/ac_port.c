@@ -1186,6 +1186,7 @@ static const u32 initial_tpl_weights[6] = {270, 33, 11, 3, 2, 1};
 /* Inlined from acb_seed.h (removed): 0x2010-byte DEC window image. */
 /* Clean reconstruction of v102c DEC window (byte-identical to native .data snapshot). */
 /* Layout: banner[1710] + banner[1710] (dup at +1710) + zeros to 8208 (from offset 3420). */
+/* Provenance: materials/flat/102c_flat1409.bin [0x3208+0x6540 .. +0x2010] (DS:0x6540, 8208B). Byte-identical. */
 static const unsigned char acb_seed_102c_window[0x2010] = {
     /* +0: 1710 bytes banner (first copy) */
     0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,

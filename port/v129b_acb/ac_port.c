@@ -96,6 +96,7 @@
  * 1.13b archive is refused at the version gate ("For decompressing use ACB
  * 1.13." / "Process aborted", version_gate/gate/byte_68.LOG), so the 1.13b
  * decode path never runs there either. === */
+/* Provenance: byte-identical to acb_seed_v113_code (1.13b, first 1745B of 113b window flat slice). */
 static const char acb_seed_v117_code[1745] =
     "                 Associative Coder by Buyanovsky\n"
     "ACB 1.13b Copyright(c) 1994-95 Buyanovsky Georgii & Nuserov Timur 8.22.1995\n"
@@ -4398,11 +4399,14 @@ static void g123_seed_image_blobs(void) {
  *   - ladfmt[]    "Passed... %-10u bytes\r": the encoder's progress line,
  *                 printed every 2048 output bits with the byte count. */
 
+/* Provenance: materials/flat/129b_flat1409.bin [0x3208+0xC95C .. +92] (DS:0xC95C, 92B). Byte-identical. (Content also identical in 200c flat at DS:0xC97C.) */
 static const u32 acb_seed_129_config[23] = {
     2662, 633, 321, 185, 77, 40, 24, 22, 18, 15, 13, 10, 7, 5, 3, 3, 2, 2, 2, 1, 1, 1, 1
 };
+/* Provenance: materials/flat/129b_flat1409.bin [0x3208+0xCA34 .. +12] (DS:0xCA34, 12B). Byte-identical. */
 static const u32 acb_seed_129_shifts[3] = { 10, 6, 4 };
 
+/* Provenance: materials/flat/129b_flat1409.bin [0x3208+0xCA40 .. +23] (DS:0xCA40, 23B incl NUL). Byte-identical. */
 static const char acb_seed_129_ladfmt[] = "Passed... %-10u bytes\r";
 
 /* the 1.29b DEC window's INITIAL CONTENT: DS:0xA0F0, the FULL 0x2010 bytes.
